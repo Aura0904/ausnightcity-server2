@@ -1,0 +1,1 @@
+-- Loader dependency marker for the client resource host.

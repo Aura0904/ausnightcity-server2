@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCPD Wardrobe</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; }
+  main { position: fixed; inset: 0; display: grid; place-items: center start; padding-left: 4vw; background: linear-gradient(90deg, #060b11a8, transparent 55%); }
+  main[hidden] { display: none; }
+  section { width: min(30rem, 40vw); padding: 1.5rem; border: 1px solid #386272; border-top: 3px solid #61d6ec; background: #101922; box-shadow: 0 12px 44px #0009; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  h1 { margin: 0; font-size: 1.35rem; }
+  button { font: inherit; color: #ecf7fa; background: #1c2d3a; border: 1px solid #3d5260; padding: .65rem .85rem; cursor: pointer; }
+  button:hover, button:focus-visible { outline: 2px solid #61d6ec; outline-offset: 2px; }
+  .uniform { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem; align-items: center; margin-top: .7rem; }
+  .uniform button[aria-pressed="true"] { border-color: #61d6ec; }
+  p { min-height: 1.3em; margin-bottom: 0; color: #b8ccd3; }
+  #garage-options button { width: 100%; text-align: left; margin-top: .65rem; }
+  .wardrobe-option[hidden] { display: none; }
+  #fitting-room { max-height: 70vh; overflow-y: auto; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: .55rem; margin: .75rem 0; }
+  .clothing-slot { display: grid; grid-template-columns: 1fr minmax(9rem, 1fr); gap: .75rem; align-items: center; padding: .6rem 0; border-top: 1px solid #284150; }
+  select { width: 100%; font: inherit; color: #ecf7fa; background: #1c2d3a; padding: .45rem; }
+  input { min-width: 0; flex: 1; font: inherit; color: #ecf7fa; background: #1c2d3a; border: 1px solid #3d5260; padding: .45rem; }
+  button:disabled { opacity: .55; cursor: default; }
+  small { display: block; color: #b8ccd3; margin-top: .25rem; }
+</style>
+<script defer src="uniform.js"></script>
+</head>
+<body>
+<main hidden>
+  <section role="dialog" aria-modal="true" aria-labelledby="title">
+    <header><h1 id="title">NCPD Wardrobe</h1><button type="button" id="close">Close <kbd>Esc</kbd></button></header>
+    <div class="wardrobe-option" id="fitting-room">
+      <div class="preset-row">
+        <button type="button" id="patrol-preset">Patrol preset</button>
+        <button type="button" id="maxtac-preset">MaxTac preset</button>
+      </div>
+      <label for="saved-presets">Saved presets</label>
+      <select id="saved-presets" disabled><option>Loading presets</option></select>
+      <div class="preset-row">
+        <input id="preset-name" maxlength="32" aria-label="Preset name" placeholder="Preset name">
+        <button type="button" id="save-preset" disabled>Save preset</button>
+      </div>
+      <p id="preset-status" role="status" hidden></p>
+      <div id="clothing-slots"></div>
+      <div class="preset-row">
+        <button type="button" id="equip-look">Equip selected</button>
+      </div>
+      <p id="preview-status" role="status"></p>
+    </div>
+    <div id="garage-options" hidden></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,3840 @@
+{
+  "version": "2.50.0+op77.261",
+  "runtime": "win-x64",
+  "clientVersion": "2.50.0+op77.248",
+  "baseCommit": "215ac93b424519805808c02f9e2803a524246109",
+  "workingTreeSnapshot": false,
+  "defaultTemplate": "freeroam",
+  "resources": {
+    "polyzone": "polyzone",
+    "open77_contextmenu": "system/open77_contextmenu",
+    "open77_admin": "system/open77_admin",
+    "open77_shell": "system/open77_shell",
+    "open77_pause": "system/open77_pause",
+    "open77_watermark": "system/open77_watermark",
+    "open77_chat": "system/open77_chat",
+    "open77_voice": "system/open77_voice",
+    "open-voice": "system/open-voice",
+    "open77_weather": "system/open77_weather",
+    "open77_nameplates": "system/open77_nameplates",
+    "open77_blips": "system/open77_blips",
+    "open77_notifications": "system/open77_notifications",
+    "open77_death": "system/open77_death",
+    "open77_appearance": "system/open77_appearance",
+    "open77_creator": "system/open77_creator",
+    "open77_cyberware": "system/open77_cyberware",
+    "open77_prediction": "system/open77_prediction",
+    "open77_dash": "system/open77_dash",
+    "open77_reflex": "system/open77_reflex",
+    "open77_cyberware_lab": "gamemodes/open77_cyberware_lab",
+    "open77_effects": "system/open77_effects",
+    "open77_equipment": "open77_equipment",
+    "open77_wardrobe": "open77_wardrobe",
+    "open77_wardrobe_ui": "system/open77_wardrobe_ui",
+    "open77_perspective": "system/open77_perspective",
+    "open77_animations": "system/open77_animations",
+    "open77_prevention": "system/open77_prevention",
+    "open77_player_interactions": "system/open77_player_interactions",
+    "open77_vehicles": "system/open77_vehicles",
+    "open77_vehicle_siren": "system/open77_vehicle_siren",
+    "open77_traffic": "system/open77_traffic",
+    "open77_pedestrians": "system/open77_pedestrians",
+    "open77_elevators": "system/open77_elevators",
+    "open77_doors": "system/open77_doors",
+    "open77_weapons": "system/open77_weapons",
+    "open77_props": "system/open77_props",
+    "open77_tv": "system/open77_tv",
+    "open77_remote_camera": "system/open77_remote_camera",
+    "open77_interactions": "system/open77_interactions",
+    "open77_scenes": "system/open77_scenes",
+    "open77_quickhack": "system/open77_quickhack",
+    "open77_braindance": "system/open77_braindance",
+    "open77_worldui": "system/open77_worldui",
+    "open77_zones": "system/open77_zones",
+    "op77_map3d": "standalone/op77_map3d",
+    "freeroam": "gamemodes/freeroam",
+    "open77_freeroam": "gamemodes/open77_freeroam"
+  },
+  "files": [
+    {
+      "path": "GameNetworkingSockets.dll",
+      "size": 1643008,
+      "sha256": "1d60801e8692ae06c90262651327e74a845e5fad7a4fce78ff48940037913e14"
+    },
+    {
+      "path": "LICENSE",
+      "size": 4705,
+      "sha256": "fb1cef6722132ff7b709a10aee1c95aa33569a0842e6e8de04f0ac07a3981727"
+    },
+    {
+      "path": "Open77.Platform.dll",
+      "size": 1918464,
+      "sha256": "f4b428990309f6f5944721b5655e6ec66697b9578cfcd1d0a55e697fecfd88d5"
+    },
+    {
+      "path": "Open77.Server.exe",
+      "size": 38817280,
+      "sha256": "705b97c7f6a1af43f4fe8e9664e6057efa72c76513bba550a17eb6d46fca4916"
+    },
+    {
+      "path": "README.txt",
+      "size": 5827,
+      "sha256": "9171fb6ea31e09689f36650c973b201527db686d4f272436f4f32cb559f6ee72"
+    },
+    {
+      "path": "Start.cmd",
+      "size": 67,
+      "sha256": "34e88af8dfa4940662fe5f066c1b28ae7f590cadd65c67bc270362f7a3b5b8da"
+    },
+    {
+      "path": "config/server.schema.json",
+      "size": 36483,
+      "sha256": "70032738fb05751a29b4062274bb1c791ed73d4752942e0a6ea2a9b00eec991e"
+    },
+    {
+      "path": "docs/server-configuration.md",
+      "size": 31135,
+      "sha256": "17ec3ab163fd66711cd78c7e7eec8e2ad040f4152ebf8929c755e631a87dc0b9"
+    },
+    {
+      "path": "libsodium.dll",
+      "size": 462848,
+      "sha256": "64a1f143868309069f0a0a3c8141c0853c4f17243ddf734e92b11c5411739771"
+    },
+    {
+      "path": "licenses/GameNetworkingSockets.LICENSE",
+      "size": 1515,
+      "sha256": "6dd96e4552e5ba087a7701427321d659440882c7b872f2dd0aeb1d16327cda82"
+    },
+    {
+      "path": "licenses/protobuf.LICENSE",
+      "size": 1763,
+      "sha256": "e987d9ed1ffec82a50b7f049ba5ff43280e3c3e40885698248fb83584f8d931c"
+    },
+    {
+      "path": "licenses/rust-crates.txt",
+      "size": 11602,
+      "sha256": "d5a65602739feb8d9471edbecdb8813cd1d47b91ce1d2b90f44449e969a19747"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/README.md",
+      "size": 24520,
+      "sha256": "05767b05ce60c35a653626f693a80fdeebfcd13fc211611b69634bf14a21ca95"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/animations.lua",
+      "size": 8846,
+      "sha256": "f67803b39cc25062dd9943ee29b503b07ae090cd4a8d297be081f6eb86d395a8"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/camera.lua",
+      "size": 3499,
+      "sha256": "409cf00d921f2d608b1ec6ec96c0e2b1a4c23ec0ea6a9e209effd256e57f5af4"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/context.lua",
+      "size": 3057,
+      "sha256": "bbc57287b6c8270ca4f80210978ec711ffb133c94ece2e1d3cc1b211013b0e16"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/hud.lua",
+      "size": 15203,
+      "sha256": "93f2e76b746e178fe4ee582301f52a2a9cb2df45619c8da2e3740fa99630dc19"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/idles.lua",
+      "size": 3092,
+      "sha256": "6887a71ad80611c321a6e71d356e8b1406e61be61e8d76e08a400fe4ff0361ba"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/killfeed.lua",
+      "size": 2420,
+      "sha256": "e543ce1849fa6b9094dbad797a42d66bda9a669cfa4ff2bb7cffc905ac3179b2"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/main.lua",
+      "size": 25259,
+      "sha256": "6ed831f43e7b0fcfa2ff6dc62de7b6428296fae087be60a6781f51dfdba80822"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/map3d.lua",
+      "size": 4194,
+      "sha256": "29500d68950b334d24989a4456f4028dcaa74312d64c613ab4b7cd173b4eb473"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/prediction.lua",
+      "size": 1156,
+      "sha256": "41123fa5f65d730776b38e024979607fd140fef42ff537d1cd672ef374de7c5d"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/client/scoreboard.lua",
+      "size": 12669,
+      "sha256": "2ed08149b4fd5cddc45c4e694924a9b708c354f52f937a926988fae503cb9ba5"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/open77.lua",
+      "size": 3582,
+      "sha256": "8c0fe0924f82da700638dfd60b3ec8f846f149b188cafa5979ee4fa554246e31"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/README.md",
+      "size": 5516,
+      "sha256": "efffa2bd65c68958f656d62902f8270b5f88e648f27359ed945653a5e7ae5b9e"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/client/bounds.lua",
+      "size": 15443,
+      "sha256": "dbc799aed6a987b9ed8c6bc1db94f6bb68bea16308ba0b5563c3d3eb351f760e"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/client/main.lua",
+      "size": 6661,
+      "sha256": "52601c97afe3e1852da5ee4730469a5353e8796755efe50b898ae576a3540f4b"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/arena.lua",
+      "size": 103912,
+      "sha256": "322f56e0b9572b3202da4a5ad2db12aee44428990cced4964bfb82e385b12e39"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/bots.lua",
+      "size": 224130,
+      "sha256": "8e73cd5bdcef4a962b6cb96210602b17b96488c52866f19b571de1ecf442c002"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/bounds.lua",
+      "size": 35170,
+      "sha256": "8b0e7aced1301213d129b16fc3913c01284daa2813590e6b9072c855cf65e7b4"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/freeroam.lua",
+      "size": 10167,
+      "sha256": "5d3259b36262c8c2cc45e61f12a9156d9f0b233250af97a0ef850b181c3cbdd3"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/instances.lua",
+      "size": 50880,
+      "sha256": "51fb09cbc2cef64f3d3c01f18cc242fcb62f2cefb7d11e0b423a946ddedef2a8"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/loadout.lua",
+      "size": 79981,
+      "sha256": "101d2a5065bf8de70e686eef062703fb42e9f1aafcca73200e6eb746c0e6f179"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/main.lua",
+      "size": 57935,
+      "sha256": "a69db521da98f040f598dee6cb54033d00bdd294f2b84bb41c0757b85d4223c9"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/mapstore.lua",
+      "size": 90123,
+      "sha256": "42d69f6a4d1e801abcee8b6993ac2768f69d7de5250582edb1d5450c6678e6b6"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/ranked.lua",
+      "size": 84335,
+      "sha256": "27305db3b74f01e4240ae8239daa7d3e5803247f879054c6a83a699a844e06b8"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/rating.lua",
+      "size": 24170,
+      "sha256": "b2c69a0bbb516a86a036e6e8fd70f7395eab4f57e33d8af350919492823c8a96"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/round.lua",
+      "size": 61725,
+      "sha256": "9329e443b8467a16e3892d876a79e00c94b6422f3d6319bbbbb6bb6287d0dfee"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/scoring.lua",
+      "size": 49975,
+      "sha256": "df51613cb7fa3304357ae58128f24305d36b28b7e95314efa955f71000740527"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/server/survey.lua",
+      "size": 44885,
+      "sha256": "e95d78f0e5145a44b95b6297fe8d46306b2488e440366631771cc65b0e10c321"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/shared/config.lua",
+      "size": 116551,
+      "sha256": "95a88785aa176c3d0e9fe42aa361c571a24135ca49198477a78ac133c8c96853"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/shared/freeroam.lua",
+      "size": 5773,
+      "sha256": "958d092bacfa945de01ae174dec9e62a5eaad406405d0a8e7928b1c1b711cc73"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/shared/kabuki.lua",
+      "size": 33710,
+      "sha256": "4f1aaed0006addc5f49975e6a1a03495ce19325501303580f1881cdb49a80157"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/pvp/shared/wire.lua",
+      "size": 1833,
+      "sha256": "9a4ad530e09d3f2c9cfa1080ce1050c99a4033da3e16c8c3a3a95ccefca5502e"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/README.md",
+      "size": 19906,
+      "sha256": "cf2a9f0dbdad0d8409e65975428fece9d024d0ab7d68d4fde74906650b6523f0"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/client/checkpoints.lua",
+      "size": 4506,
+      "sha256": "650aea156562a8c2a0feb17cb6c24ed956f425d8c0118ce4ea9779c4f8f70796"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/client/foot_markers.lua",
+      "size": 867,
+      "sha256": "7f6e45253fe89ca0672f3b000812a5c464c1319e3f81eb53a8980e27482c4e9d"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/client/main.lua",
+      "size": 42800,
+      "sha256": "1ed73973b7c8c8f25a7cf723e41304dfb6d0ed6b79e4fe6696f09cfef5a0d823"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/server/courses.lua",
+      "size": 20511,
+      "sha256": "07dc82525256a4516de759ebcf2ef38c4d1fb52de5d6327bc16cebcedb6bcefe"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/server/main.lua",
+      "size": 108921,
+      "sha256": "e56284fcdf47f5e228e8c4cee9600d9a2d877533dd71c8e0ea30bf2b1757749c"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/server/state_delivery.lua",
+      "size": 3146,
+      "sha256": "543bf4a40d05baf87a591d190dc18ef9d27af8ceb29f090d565248345377038d"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/shared/checkpoints.lua",
+      "size": 1729,
+      "sha256": "9e104f24547263b168d5f13fae89209022da48e1af587af56520db0b664f75c9"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/shared/config.lua",
+      "size": 8928,
+      "sha256": "78d2632d893918cdf8bd3d68e84d9da0ad3ad879d0e73afef8e60eeb514366b7"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/race/shared/grid.lua",
+      "size": 618,
+      "sha256": "ca0335673af23e73932cf44795cc71260b467eb539f61d76557b716a83ad2db9"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/activities.lua",
+      "size": 378,
+      "sha256": "680a4b966f547a38a3bf602bed72267e5c30e8a2a519e90baed219dfe59e9354"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/combat.lua",
+      "size": 7912,
+      "sha256": "9c88164b0cc39a324a85381001ae20bd36bb3a0a03c36c8eaf40c5d8132f1d21"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/context.lua",
+      "size": 2278,
+      "sha256": "920172c222144fda0fa3aba06900d95862dbb94c7b868b2ab293839def7cc514"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/creator.lua",
+      "size": 1292,
+      "sha256": "6a3ae8254591509def95436cc5fdd080a6972e41d572d3e40d2392e9463465b3"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/main.lua",
+      "size": 54854,
+      "sha256": "41f0c7fcb8a57b28b134cae9ef7069692d60e88fae3c660d575474b5c97a187b"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/server/playtest.lua",
+      "size": 6173,
+      "sha256": "712626ee7434ca13652d661aca856ad8028baec75649fe81d119dc884ce968bf"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/shared/config.lua",
+      "size": 20265,
+      "sha256": "aba03f27297ae01627e570235301a70fbea6093927ad3c48e8f296e34f0bd7ad"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/shared/roster.lua",
+      "size": 141,
+      "sha256": "b8f635d989e1e0ac68bf3a6383ef43e57c9b0f5d1f468061958b5af5c645e531"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/ui/hud.rcss",
+      "size": 9596,
+      "sha256": "186198dc9d2484727e3429740ed3d405af90987efb7d0187d484014bc833a7f3"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/ui/hud.rml",
+      "size": 3266,
+      "sha256": "d6f8617c90d24bd673cb02e34e62c8e108b01dc93874b77416fb69c2f62c0fb9"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/ui/scoreboard.rcss",
+      "size": 6620,
+      "sha256": "f3a6b59a25be67a9943025b4b146922cb00d722621d62e360db5e13ddaa39fa8"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/ui/scoreboard.rml",
+      "size": 1721,
+      "sha256": "98184686c263358d2121af8eed468f16ad18bf0696e6b7796da71f2a289bdf6c"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/ui/speedo.rml",
+      "size": 1461,
+      "sha256": "93ac111b9004a565ec95066cf136fcc99233d7196c4a3f1da7b4f4c2e74cb2de"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/app.js",
+      "size": 15177,
+      "sha256": "5c45a2794fe1f01d939f3a9ad0beaab6636d4abbed6d81c74bdcf8629252658b"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/banks.js",
+      "size": 542832,
+      "sha256": "69cf78552db16f93a19a525910542f0091cfdefffc84ee179c3366a27fd37c20"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/catalog.js",
+      "size": 6226,
+      "sha256": "2857e0027d067d7b7bbf4269487332ca7d9a17661b0ae8563c7efd4ce04eb019"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/idle.css",
+      "size": 3469,
+      "sha256": "ca28889bea017b3750a1d91304e127e9f0683f5aa9674b6e3a5caa2ad8fb05c9"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/idle.js",
+      "size": 5700,
+      "sha256": "524ca20223c08e3d3727291ea240eb56b8768dfe21620338adb83196543a597d"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/animations/theme.css",
+      "size": 9366,
+      "sha256": "6c6e434d80ea1fcfd2dd39659324aa5b1fd6a3b3f7fd884d6a9579592514339f"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/app.css",
+      "size": 18438,
+      "sha256": "12d1fad6d46af4025f2990ca65a61d99c581288f984ab8f4f5c90a45cfb07827"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/app.js",
+      "size": 22338,
+      "sha256": "2c4b92c863c66b9fe2e20b88ac10818b952d7fafa6c1c7523f0cfe027a8e4191"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/design-system.css",
+      "size": 7800,
+      "sha256": "bc0bb60bbfc8b4992918b3b3cd1e6252bca63baed0f7f519b2b05b170710b6ab"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/index.html",
+      "size": 39230,
+      "sha256": "506d8c302d1503a78c28cde62e779e9936f03a23ad4acbf485781abc277f2637"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/killfeed.css",
+      "size": 2913,
+      "sha256": "21fd71d50ba480a8c268692d7bccfe6358f50da2cbeef92168133081adccf948"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/killfeed.html",
+      "size": 672,
+      "sha256": "40dd33f3c99d6259f5dc746856a5cf2154edf6c777b8e3c39c70146441463022"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/killfeed.js",
+      "size": 2795,
+      "sha256": "91799ea10f9cda8850cc9c259fe597c378bcc11c374431a81aa8499eaa36df47"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/pvp/app.js",
+      "size": 12415,
+      "sha256": "e1d836c2a5dfcf284319e97ff41894ce6bbc84ba3b5d316620a75aaec65aaf83"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/pvp/theme.css",
+      "size": 11140,
+      "sha256": "37e11bed31b82e15b6d51af886d05350274501d7c5227a98acadb6ac8ff76766"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/race/app.js",
+      "size": 53004,
+      "sha256": "303888087c37899f9cfbe0bf06759b0764cf792bfed8b878671e6565157d7d30"
+    },
+    {
+      "path": "resources/gamemodes/freeroam/web/race/theme.css",
+      "size": 33268,
+      "sha256": "4dea18e33d088200142f2a0cf026504613583b13073419c25846b618fcfb0eae"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/README.md",
+      "size": 23264,
+      "sha256": "6dfe432eaeb31dd05d541a4a0acae1a2602fa10a50e2dc0e6ad0483ffed98124"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/client/main.lua",
+      "size": 11697,
+      "sha256": "f03bc5e5a5bd282926103058bba11836371c054007cccce1ee99968681666da8"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/client/panel.lua",
+      "size": 7889,
+      "sha256": "691a73fccac09571b63c50c8688d1c15395c889631a8dcffc9fa2154f14d9e0e"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/open77.lua",
+      "size": 1434,
+      "sha256": "2718e8b38b0d563f5dcb872561a800c3b728c25be5a7be8c64a586a2a8c4dd4a"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/authority.lua",
+      "size": 2096,
+      "sha256": "8545cd294a95bd37ead42918ff2baa8efd88d9f45c08559e98459a6697d298b6"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/config.lua",
+      "size": 3188,
+      "sha256": "e9714867d7b6377ffb9895287172425bc0f32befc957ac53bf89103267be3043"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/dash.lua",
+      "size": 7323,
+      "sha256": "4fd2cd526ea6cbbc4b7ae54b3e563d2a891179aa265d1537fe51dcdd7f759d37"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/freeroam.lua",
+      "size": 3271,
+      "sha256": "86878dbf2148449d6712092f3ccc59cbea8ab098f84546d64d42263126d8eff8"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/ground-slam.lua",
+      "size": 10965,
+      "sha256": "226dd197c3964be671796e13fe8b388c4b319881e6f50add6c8979173cf7f4c6"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/jackets.lua",
+      "size": 4673,
+      "sha256": "4ccd27a7ddc5073a33bed7cf23a9bb9a6f3a58f15f204976e6a085bfad9fa050"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/load.lua",
+      "size": 4019,
+      "sha256": "0fa1f6044b7dbec2e516c5f1acb852f84f8d2d23993f15edf75449d32dc7399e"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/main.lua",
+      "size": 20745,
+      "sha256": "157f62d048ce510251dee190f19028252b77622cde65b862f5732a38b9e8f4eb"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/panel.lua",
+      "size": 9054,
+      "sha256": "5905e7e43d98be2a3349c10d16e51a3127cfe35cc8d78ab565dde020689619a1"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/server/reflex.lua",
+      "size": 10056,
+      "sha256": "b9547f1160788b9c3881e5df40ea9d08c8b236b00962d45e17f22f1e93e4c916"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/web/app.css",
+      "size": 9686,
+      "sha256": "4d6573b628fbf649066aa1294b58a308a5be75597f8e489d082be559223db920"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/web/app.js",
+      "size": 27530,
+      "sha256": "aa1aef2d69796cdcd0f1f9124cd6a350afaf607e8527937935f8dd839ca0de6b"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/web/design-system.css",
+      "size": 7800,
+      "sha256": "bc0bb60bbfc8b4992918b3b3cd1e6252bca63baed0f7f519b2b05b170710b6ab"
+    },
+    {
+      "path": "resources/gamemodes/open77_cyberware_lab/web/index.html",
+      "size": 2411,
+      "sha256": "f86a45c1d2bac79f654aa9d3df215bc24362e46bd679c4cb4fb5bb83f644d8a8"
+    },
+    {
+      "path": "resources/gamemodes/open77_freeroam/README.md",
+      "size": 2690,
+      "sha256": "6da9155552b8272da1fc41df0c84af1e041346bf2494c0a820392876546c60f6"
+    },
+    {
+      "path": "resources/gamemodes/open77_freeroam/open77.lua",
+      "size": 294,
+      "sha256": "bee091697d3516a5903a82fc111fb4f22b56fc88e81dcc8455aee2fc03e237ca"
+    },
+    {
+      "path": "resources/gamemodes/open77_freeroam/server/persistence.lua",
+      "size": 11450,
+      "sha256": "261ecd97131d1555b993c0ee605cdff2303dbd0bf486059a9b1120cd7db960ac"
+    },
+    {
+      "path": "resources/open77_equipment/README.md",
+      "size": 2211,
+      "sha256": "3f6634ebc1da7b5cef0a4df450ea503b7d4c0fb3c0977c905e974aa7449547b4"
+    },
+    {
+      "path": "resources/open77_equipment/client/main.lua",
+      "size": 12803,
+      "sha256": "31cc9573ca26be1b58cc438f7eef3a921ea3bf93b96d145285e935d45ef8df2c"
+    },
+    {
+      "path": "resources/open77_equipment/config.lua",
+      "size": 193,
+      "sha256": "37dfc988d7d0cc27ccdf2c39fd3f2d9df5b2704ff112c5cafc01bfb1f960cd42"
+    },
+    {
+      "path": "resources/open77_equipment/open77.lua",
+      "size": 357,
+      "sha256": "502789ea98ae9ef15ad9b0224169a71d39c1a3146a511fc1006d6cd22ddc205c"
+    },
+    {
+      "path": "resources/open77_wardrobe/README.md",
+      "size": 1735,
+      "sha256": "5c00b41c6677ba772f175ee4c9e4582641c7f77d434f0ea80e069c7b2d28ed05"
+    },
+    {
+      "path": "resources/open77_wardrobe/client/main.lua",
+      "size": 9311,
+      "sha256": "0973900f463350ee9d2e1dd4fa2c95990dfd06cf6455b303e070b33b480fcc5e"
+    },
+    {
+      "path": "resources/open77_wardrobe/open77.lua",
+      "size": 312,
+      "sha256": "a2114ec3d673ba4543e474243642d0626d7265e3a98543b79d5b679351904c9f"
+    },
+    {
+      "path": "resources/polyzone/BoxZone.lua",
+      "size": 62,
+      "sha256": "bc743fd900853442e4db5558003a63548271194824bf70ebcbbf9476b94ff111"
+    },
+    {
+      "path": "resources/polyzone/CircleZone.lua",
+      "size": 65,
+      "sha256": "de5d8825d97b4213f415950b415478a3e943f508944cae60898d406eb38731f8"
+    },
+    {
+      "path": "resources/polyzone/ComboZone.lua",
+      "size": 64,
+      "sha256": "3c3cdb9be603356deb29361a32200888f90ae1f52620703117b47fb918e7af9d"
+    },
+    {
+      "path": "resources/polyzone/EntityZone.lua",
+      "size": 65,
+      "sha256": "3eabe00d8eb7ce97387c1ba40540a7dcdffec7bcbf6fcdcf992cf847ac106f6a"
+    },
+    {
+      "path": "resources/polyzone/LICENSE",
+      "size": 1096,
+      "sha256": "09b7627c7d4610de3180212f7f0d3e15100dbddf5fa52bcc2db0efca39d5717a"
+    },
+    {
+      "path": "resources/polyzone/README.md",
+      "size": 3157,
+      "sha256": "914936584eaa81ed5fad99801c51e0a51a83d7d8c4e3c6163ed06fd8c3d08718"
+    },
+    {
+      "path": "resources/polyzone/client.lua",
+      "size": 63,
+      "sha256": "29fcf806ce6e6e191be0796ac93a079f331c831463b380216e8b8ed82d77e9b4"
+    },
+    {
+      "path": "resources/polyzone/client/main.lua",
+      "size": 8605,
+      "sha256": "99ec8573feba34ca7266b9b42f37f1525ce1a9b6d3a3043875f729ebeb79dd68"
+    },
+    {
+      "path": "resources/polyzone/debug.lua",
+      "size": 2874,
+      "sha256": "53a0dd74f98a6ebd46ddf04cec2a904015e6a1a102772523ff821d65fed03d49"
+    },
+    {
+      "path": "resources/polyzone/geometry.lua",
+      "size": 3838,
+      "sha256": "21253dc17857c1fef57fe820fa5993dce2c4a13bea80bc0a0d08d2ed6860fef2"
+    },
+    {
+      "path": "resources/polyzone/init.lua",
+      "size": 28263,
+      "sha256": "125fc7a5e26c5e1e04c15e073bf4f807c42379c50c701a5ce6e9f69fc1e6c6d1"
+    },
+    {
+      "path": "resources/polyzone/open77.lua",
+      "size": 709,
+      "sha256": "bbcb9f87a7053509a20b8e2ed63e25d239f1b5c73d14cfda9b29d7a739f5fd20"
+    },
+    {
+      "path": "resources/polyzone/serialize.lua",
+      "size": 1802,
+      "sha256": "735a6894ea6a54df620f88aec62e2cf7077b03683f98ee65758b5414fc7d0793"
+    },
+    {
+      "path": "resources/polyzone/server/main.lua",
+      "size": 2160,
+      "sha256": "eeac8664f43525fa132751629a30e63522e621aa1a3c86807065b19d61161e9f"
+    },
+    {
+      "path": "resources/polyzone/web/editor.css",
+      "size": 2481,
+      "sha256": "cd7f840206ed5868f77ba36ced9af20ccf982106332d269e5922f1b57e7aa1a7"
+    },
+    {
+      "path": "resources/polyzone/web/editor.js",
+      "size": 1927,
+      "sha256": "0ae365f571c2cd9d7e144af2c4e36a7cdfa2e114c556ec50629aaeb775c7cc83"
+    },
+    {
+      "path": "resources/polyzone/web/index.html",
+      "size": 2290,
+      "sha256": "6ed9e80a09377014c76ea4610c6475d561a52ba9e5190b3f0606a63ab581fa88"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/README.md",
+      "size": 12144,
+      "sha256": "851f522ad438a865ad5020b98a25ab23213323aca430ca55e11e8dbb097c108b"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/client/main.lua",
+      "size": 35527,
+      "sha256": "2de98bdc7dd8c6351c286ea71f9d7be44b291980fc2e251444b7b9cc8ce3e35b"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/open77.lua",
+      "size": 1659,
+      "sha256": "e1ab96fddb8991f44e4f720586195a87e8566accccba19a285fdefd4c51c8b19"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/server/main.lua",
+      "size": 7902,
+      "sha256": "a53b412636b23baa01a18faf92d016696b34e628c75441bb1a928d23bd9eec6d"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/shared/blip.lua",
+      "size": 3188,
+      "sha256": "2c9ed69e308d0b9b6009b067fd73eab8d6782598e2c90343c0e8dfa6731fc627"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/shared/config.lua",
+      "size": 4365,
+      "sha256": "dbff2d60c1ca56f22de41eda61586e878e3015b82de4054a759e78889c092ba8"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/shared/jam.lua",
+      "size": 1773,
+      "sha256": "11ee970d9b731cb6b6b045861b3e6b48d19d641d88c04c562b099d1615f187ae"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/chakra-petch-500-latin-BR1ody1F.woff2",
+      "size": 9956,
+      "sha256": "36ad966cb653de70ba37355c41003b02de8940b2df6cbcd46480a6ad8cadd65d"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/chakra-petch-600-latin-DVQm9bgb.woff2",
+      "size": 9968,
+      "sha256": "a5888696e9eb1b4bbbecc8eb3922b8369f49d4bddb72263e033cbd17f399be76"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/chakra-petch-700-latin-CnDBPjkL.woff2",
+      "size": 9900,
+      "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/index-B2X6E52C.js",
+      "size": 651804,
+      "sha256": "126741b849eff1aae8159c23d06479d9ee1776f383942356a5d586d575bc4508"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/index-BEJBihcY.css",
+      "size": 19678,
+      "sha256": "8dd9c86047057fe2e9872f2377ca41aa79f97229d45f3600df7b6d3b3ce2d1ca"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/share-tech-mono-400-latin-CCqdbj5z.woff2",
+      "size": 13500,
+      "sha256": "41e6b9f297f7d9a2df2aaa274092f76d2f72711a15ca455f7f4f4f92caf16b72"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/assets/zen-dots-400-latin-BZdwNeW0.woff2",
+      "size": 13856,
+      "sha256": "aaad72a24e4047bf39cac4bca3c5de075c83b11476b3b162e2a3939b9fe5fceb"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/data/buildings.bin",
+      "size": 4088512,
+      "sha256": "1c32470a97409f8b44a27c1a092602402f582934af6de683d8fe705b1c0c50a0"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/data/manifest.json",
+      "size": 5904,
+      "sha256": "6ba17e56ced8b1c2204d6d73c3bb6b3ff50513c9a37b99df55d9c439fc9f276c"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/data/roads.bin",
+      "size": 1813448,
+      "sha256": "7b36dd4de0fa75c7a49b1c6f4a507d3c1942b640d1ecff75ec511cc5da7cf080"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/data/world.glb",
+      "size": 4829684,
+      "sha256": "05959e99bc036758a3efe25f02a419b3952cc30db70ce20295f5ed4544a7f12c"
+    },
+    {
+      "path": "resources/standalone/op77_map3d/web/index.html",
+      "size": 407,
+      "sha256": "5879c813a0d4a1b2a9f80289e7944c5fe072dc8c899f55fb3980061f17b01d5d"
+    },
+    {
+      "path": "resources/system/open-voice/README.md",
+      "size": 3726,
+      "sha256": "c28f723be040674d3cdb7872c9e70ef7d1ae45299f826197ac29c72ce2e2b829"
+    },
+    {
+      "path": "resources/system/open-voice/client/main.lua",
+      "size": 8931,
+      "sha256": "f5421c1d2cba6e76b566e92c5e0882319f778d5f6446ee322ee0dd40dbd62156"
+    },
+    {
+      "path": "resources/system/open-voice/client/ui.lua",
+      "size": 9998,
+      "sha256": "c25698dc5a45255afccde97ef27a58824856bdfcb3c4b2e9fa2d7a77e5276aa1"
+    },
+    {
+      "path": "resources/system/open-voice/open77.lua",
+      "size": 601,
+      "sha256": "60636679ad05d57f4fd6ecebe3408aa31b545b6d5a1c333cd3179f11efb33c52"
+    },
+    {
+      "path": "resources/system/open-voice/server/config.lua",
+      "size": 398,
+      "sha256": "4def50532ba7832bc5bd19696472a573ff50e0be47cdd6ac4da43172b8b36217"
+    },
+    {
+      "path": "resources/system/open-voice/server/main.lua",
+      "size": 6646,
+      "sha256": "dd0520089e6c14723bd70b9d7cb8a34dd046982a4f8df97c8a878e8c709eccf6"
+    },
+    {
+      "path": "resources/system/open-voice/ui/voice.rcss",
+      "size": 8907,
+      "sha256": "0d18561e86d44ab84edd52b3848b5e6857c0f5b38f57e7820acc711662c9c933"
+    },
+    {
+      "path": "resources/system/open-voice/ui/voice.rml",
+      "size": 3621,
+      "sha256": "9e4ccd3fdc205448829e434f6e5694d6f9d3ba6cf8091e28faf0f04137dae109"
+    },
+    {
+      "path": "resources/system/open77_admin/README.md",
+      "size": 53937,
+      "sha256": "17a592ee3381e98dde7a9553af4d0455ddd9ebaf4708ea7b946638a79969cf7f"
+    },
+    {
+      "path": "resources/system/open77_admin/acl-roles.example.jsonc",
+      "size": 7669,
+      "sha256": "3712bb169486b0cc1d7b162a94e8fcc710ca6297e7f97076dd49671647e62020"
+    },
+    {
+      "path": "resources/system/open77_admin/client/context.lua",
+      "size": 5092,
+      "sha256": "b4ae7802a015ad2f2dafbdd91fe846b5e338a65acc86c871ae44016270ad6a1d"
+    },
+    {
+      "path": "resources/system/open77_admin/client/coordinates.lua",
+      "size": 1487,
+      "sha256": "4a8d133bc2c4d74a2c735117a774a9ee8b013acacf5ec07822505d5a2962d959"
+    },
+    {
+      "path": "resources/system/open77_admin/client/doors.lua",
+      "size": 6528,
+      "sha256": "55a1724f9edb1b068491504102e1573dd360854df702788bcf9f44ef846e80c7"
+    },
+    {
+      "path": "resources/system/open77_admin/client/main.lua",
+      "size": 49830,
+      "sha256": "af0a7d5033754ceb390f35862f5e1ce4574c8f9d7a9212145d2466c1b93196cc"
+    },
+    {
+      "path": "resources/system/open77_admin/client/menu.lua",
+      "size": 89199,
+      "sha256": "1f368fcfe6f10672686e39f19315753d9e636dda2f75d50f25042939d4a0b871"
+    },
+    {
+      "path": "resources/system/open77_admin/client/noclip_hud.lua",
+      "size": 2754,
+      "sha256": "28c2c8ccd56d551fa159f86526311153ba72257a568c733f71515a950fa17f37"
+    },
+    {
+      "path": "resources/system/open77_admin/open77.lua",
+      "size": 8032,
+      "sha256": "73c87623ff747d158c698e4a58ecc92a64c2765e818eea54fdaa2ad7f3c7389e"
+    },
+    {
+      "path": "resources/system/open77_admin/server/bulk.lua",
+      "size": 10465,
+      "sha256": "a7fa38163784b30d152546d79bda864ae74f6c34a429f9fa83e7f4339005b580"
+    },
+    {
+      "path": "resources/system/open77_admin/server/developer.lua",
+      "size": 2843,
+      "sha256": "204c3ad62f7e1a115f98e1eb0a90f22da3abf89b2c63921e07b2b82956d72237"
+    },
+    {
+      "path": "resources/system/open77_admin/server/main.lua",
+      "size": 30093,
+      "sha256": "d34e8bc7f7f40b004ee5995d00a4af97a6d9a6fe139ce31aefaa34e2bfd3a6af"
+    },
+    {
+      "path": "resources/system/open77_admin/server/models-data.lua",
+      "size": 458804,
+      "sha256": "17092a4e324af9ee01ce03f00d4603f3707a9d5aa49126613801944f7443d616"
+    },
+    {
+      "path": "resources/system/open77_admin/server/models.lua",
+      "size": 6122,
+      "sha256": "f2048bed3a910ecf056f76435d0477d82d9a88c03198af05407f6a1a2a0fc7e0"
+    },
+    {
+      "path": "resources/system/open77_admin/server/players.lua",
+      "size": 35958,
+      "sha256": "cdd6a9e907d5025120916f5bcd212c4c988a2bb4234ef6b038871f05b589eeb1"
+    },
+    {
+      "path": "resources/system/open77_admin/server/props.lua",
+      "size": 68786,
+      "sha256": "6015ee23fec83c5959d7060b119323025bd66cdc72099efb7d1e101686e18290"
+    },
+    {
+      "path": "resources/system/open77_admin/server/public.lua",
+      "size": 1244,
+      "sha256": "4a59eed769c93177eb1f1ad030ce5e9f83745358b8b5c7bf4ea91bde3c8d2a7f"
+    },
+    {
+      "path": "resources/system/open77_admin/server/vehicles.lua",
+      "size": 40790,
+      "sha256": "97dfe7bb3d6618dba0450bd1046595217b540ec2fd51ec770357aafb08cdb206"
+    },
+    {
+      "path": "resources/system/open77_admin/server/weapons.lua",
+      "size": 40873,
+      "sha256": "ab873e59c5536a2b53a1ef71da1e475be43e0daf17a7d891cb70f6dfdbed8e47"
+    },
+    {
+      "path": "resources/system/open77_admin/server/world.lua",
+      "size": 14612,
+      "sha256": "1d23a3c62e9741a9a94897b57e95529b4b8e13ef702080026a9c61111c22a974"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-attributes.lua",
+      "size": 12332,
+      "sha256": "e79f545d82764213fc90b3758af7b8d59e4febc25accd44f503e8dc83feccbd5"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-index-1.lua",
+      "size": 621,
+      "sha256": "d2d02aad098b4390b9a86f88afb082cfd6c82d184c17988a9d2518056f84617a"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-index-2.lua",
+      "size": 1164,
+      "sha256": "4f2a085729fb6d67b7ed76bbce709b7a72b30615fc768cd311b779455861b3c5"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-names.lua",
+      "size": 42787,
+      "sha256": "0d05c2366f7bc01f7f3ecbf433b87a8657ccc0ab13c241a78a2416a82048379a"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-records.lua",
+      "size": 60489,
+      "sha256": "456a61c481e5cec64b408658eb2f29e51d57e4f5a9d492d1f0f5529372205bc6"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog-taxonomy.lua",
+      "size": 20989,
+      "sha256": "14b23b9de681ca163414847e6d3a708e7e422aa233cc1736068ae3fad557c3c2"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/catalog.lua",
+      "size": 14186,
+      "sha256": "764853e2366e4479d41d0b32a287ad940eb9826664a54030961a2707e9c27c39"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/config.lua",
+      "size": 53361,
+      "sha256": "b728a9c539875ebdf428ab3bb009b0f9cd35fac93cb1836bfafb60740baf4ee5"
+    },
+    {
+      "path": "resources/system/open77_admin/shared/weapons.lua",
+      "size": 14880,
+      "sha256": "7ead5f8860045bb87aba1dd9d20052ab558ade259849af40287395d739aa9677"
+    },
+    {
+      "path": "resources/system/open77_admin/ui/noclip.rcss",
+      "size": 3909,
+      "sha256": "7f259c86f22a9821b585cf9305406a1b445790b2d71266527467715bc221fcb1"
+    },
+    {
+      "path": "resources/system/open77_admin/ui/noclip.rml",
+      "size": 1230,
+      "sha256": "c01db178e5b445b5e69d91eb38c6c84412fa78b071f4bbb2f66fd6e4eada8375"
+    },
+    {
+      "path": "resources/system/open77_admin/web/app.css",
+      "size": 22144,
+      "sha256": "a44025bd7ddbcbbb81765aad5033f191a75301f2a101106a777f0f1c373a5e51"
+    },
+    {
+      "path": "resources/system/open77_admin/web/app.js",
+      "size": 77120,
+      "sha256": "52d2fd79581b1563b873c690995787c34fe32792b11a76828113a470894e43e4"
+    },
+    {
+      "path": "resources/system/open77_admin/web/index.html",
+      "size": 19837,
+      "sha256": "65e44be6dfb21889db6a510905b9cafd990e434bbc61940ebaeebf6f63bd719d"
+    },
+    {
+      "path": "resources/system/open77_admin/web/logo.png",
+      "size": 48464,
+      "sha256": "ce1a65f46e88b0f2e4595f40358863cb957b2dc974e3414ddd73ad29d2a3bff7"
+    },
+    {
+      "path": "resources/system/open77_admin/web/menu.css",
+      "size": 7690,
+      "sha256": "354cb61fa8a711af82ae76800e411292d3bac530a296fbc50b22b0c24e14d361"
+    },
+    {
+      "path": "resources/system/open77_admin/web/menu.html",
+      "size": 2784,
+      "sha256": "62bcd72e3c0f9625d2bdbd30e02b627b6efa3dc58ce67bf4608b3b158c28a695"
+    },
+    {
+      "path": "resources/system/open77_admin/web/menu.js",
+      "size": 10840,
+      "sha256": "78d6682a9273100c3cff808994d7c5c23f882181910babf35c0a56689b62d40f"
+    },
+    {
+      "path": "resources/system/open77_admin/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_animations/README.md",
+      "size": 1720,
+      "sha256": "bd00c29b861f23c34f1e3a58eef666e81aecb4546a60b0b3a907cd06aca3722a"
+    },
+    {
+      "path": "resources/system/open77_animations/client/controller.lua",
+      "size": 24940,
+      "sha256": "81b8aed4683a86b179a44a0d841e80867520393045ead57f9d9bb13285a35290"
+    },
+    {
+      "path": "resources/system/open77_animations/client/idle-controller.lua",
+      "size": 7361,
+      "sha256": "0632a36776f4a2efac5b6578d6518df0583b0e1361cd398f14ec922b2316e9a7"
+    },
+    {
+      "path": "resources/system/open77_animations/client/main.lua",
+      "size": 6069,
+      "sha256": "0c1642a8b29a8ea6cb74f7c01be57592c4b7b132d2a397268248ea1156a7ee46"
+    },
+    {
+      "path": "resources/system/open77_animations/open77.lua",
+      "size": 354,
+      "sha256": "551cf7c1681928c7ae8c62195a5fb27b3350906badf451ddbed12a1c662d2214"
+    },
+    {
+      "path": "resources/system/open77_animations/server/main.lua",
+      "size": 4313,
+      "sha256": "44e30aec3a6be41e92e915be641e5e6642bf72dbb4e3b59f1752c994bb0a7296"
+    },
+    {
+      "path": "resources/system/open77_animations/shared/catalog.lua",
+      "size": 182285,
+      "sha256": "127f363f577edcd8a3e8c7ba4a27e2ce6b558c34e0c3cb7ddd3939b54bd13a46"
+    },
+    {
+      "path": "resources/system/open77_appearance/README.md",
+      "size": 8627,
+      "sha256": "3214d33dc32ca5f841c8bf7a5450299d974892f1bc6ba9ea7094c4bab8212d53"
+    },
+    {
+      "path": "resources/system/open77_appearance/client/main.lua",
+      "size": 45766,
+      "sha256": "598e1faccf2f0373720a7694fd3d670c564b0336068ac4ec1fcf768f1eb36eef"
+    },
+    {
+      "path": "resources/system/open77_appearance/open77.lua",
+      "size": 635,
+      "sha256": "48e64a22cebf1a990592f293ef4cdca63dc15f2fae1358260f694cf7d72bcdcd"
+    },
+    {
+      "path": "resources/system/open77_appearance/server/catalog.lua",
+      "size": 143620,
+      "sha256": "10221cbf916fb4e46d593349960c1c5659d158cd7057079a5ee12d55b60e81d9"
+    },
+    {
+      "path": "resources/system/open77_appearance/server/main.lua",
+      "size": 62192,
+      "sha256": "64f9f9072ee6f99bb5f7057703e3aecace1ab9245d83b6369e77baaa73908984"
+    },
+    {
+      "path": "resources/system/open77_appearance/server/presentation.lua",
+      "size": 37932,
+      "sha256": "f1025ea66acaef7dd92558e1da742c913fd80c8f7971688fa489d7a1ec194b36"
+    },
+    {
+      "path": "resources/system/open77_appearance/shared/outfit_slots.lua",
+      "size": 5303,
+      "sha256": "48de0a56ee82ddef80d811cf413e10be62e8071164a0c74dbd86cf26f0b10501"
+    },
+    {
+      "path": "resources/system/open77_appearance/sql/001_appearance.sql",
+      "size": 1713,
+      "sha256": "3f39be2710ec42cf1aeb6a488ebaf1f2650f3bb33b7fe61606489c013376129e"
+    },
+    {
+      "path": "resources/system/open77_appearance/sql/002_presentation.sql",
+      "size": 664,
+      "sha256": "362f337bcdec3a9549d173db44875d7820c008251fe95583e7f6db7e59bae831"
+    },
+    {
+      "path": "resources/system/open77_blips/README.md",
+      "size": 1073,
+      "sha256": "8fa48169bc330c8ff485548ece1a427b3ffe23e6a179c5f5c6d8c5b3dc096d73"
+    },
+    {
+      "path": "resources/system/open77_blips/client/main.lua",
+      "size": 744,
+      "sha256": "5f8b723e9874b3540d510017f51dd44574fd61317b3351e41c829b11eb3080ee"
+    },
+    {
+      "path": "resources/system/open77_blips/open77.lua",
+      "size": 255,
+      "sha256": "49fba1e53395a09e80300b751ffa5a0dd69ac1440dd88e37bd77a4d84791bdd9"
+    },
+    {
+      "path": "resources/system/open77_blips/web/index.html",
+      "size": 2605,
+      "sha256": "78df4cd51b47b6863ee6f84788e6b4b1cfe52c6c8aa080f7655804b8842f657d"
+    },
+    {
+      "path": "resources/system/open77_braindance/client/main.lua",
+      "size": 13465,
+      "sha256": "cb7e955ae28a51bc2d3e3fc2a98c760403407908acee9f987b6f7394ff158a93"
+    },
+    {
+      "path": "resources/system/open77_braindance/client/vision.lua",
+      "size": 8184,
+      "sha256": "3a871b5b2035c9b7560fa4ad5de515c949c63ed4b434bc99e16609366b67b90b"
+    },
+    {
+      "path": "resources/system/open77_braindance/open77.lua",
+      "size": 1900,
+      "sha256": "6e1b9fc899d31fe31eee59657da7db963c29513ecab0baf4e3a29c5807ae1b56"
+    },
+    {
+      "path": "resources/system/open77_braindance/server/main.lua",
+      "size": 9881,
+      "sha256": "77521d14efdf393f861616fa30cf6169bb73ed79c7dc43f358026e457f9c981a"
+    },
+    {
+      "path": "resources/system/open77_braindance/server/vision.lua",
+      "size": 4478,
+      "sha256": "0bd2a1f94e7d028d1774ba5532ef440a259ed817891ba88043d351c1702bd72b"
+    },
+    {
+      "path": "resources/system/open77_braindance/shared/sequence.lua",
+      "size": 17581,
+      "sha256": "4774c8f11a430d45eaa3ef64b2a86907d53436431c870c389d2b343534b54f79"
+    },
+    {
+      "path": "resources/system/open77_chat/README.md",
+      "size": 5048,
+      "sha256": "eb28a3559dcd157806e31711f3331417b875478c35da3a6e157ef3190962637a"
+    },
+    {
+      "path": "resources/system/open77_chat/client/main.lua",
+      "size": 13599,
+      "sha256": "76b45396a292799bb805918723eaf7f2ff76cb7aa0319eaf56d859ad997650d4"
+    },
+    {
+      "path": "resources/system/open77_chat/client/native.lua",
+      "size": 19914,
+      "sha256": "e88bd24cc7f132e6a229ae19ccf41306fa01435808c90fb2806105dfb3b3b063"
+    },
+    {
+      "path": "resources/system/open77_chat/open77.lua",
+      "size": 379,
+      "sha256": "aa54dd1e6b925f565a12925507833247709b5a061381c8100d742ab09c518fa6"
+    },
+    {
+      "path": "resources/system/open77_chat/server/main.lua",
+      "size": 4756,
+      "sha256": "ddc590f9262d091b840bad7a0a8745a700647769c2349a78170d6e8cc9ec4f44"
+    },
+    {
+      "path": "resources/system/open77_chat/ui/chat.rcss",
+      "size": 9032,
+      "sha256": "88789dbcf8527a79a53d8c5c90aca141acbc5f5764895c170bd93d486eaf4ee5"
+    },
+    {
+      "path": "resources/system/open77_chat/ui/chat.rml",
+      "size": 1599,
+      "sha256": "ce028974814c11a19ae44e1cb7caf3c40f446e97c4f6fec216723d872ce19d3e"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/README.md",
+      "size": 4941,
+      "sha256": "e9a71d4a77ad3a972af5eaf4c98d89486ddfb60a8d8f202bd8d1cd8463970152"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/client/main.lua",
+      "size": 15490,
+      "sha256": "670601561ab4a2eaa94acaa9f19a244ef760dffbf3df0c0d18dca11986677683"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/client/registry.lua",
+      "size": 13229,
+      "sha256": "ba9bd40cabeb8d79a2f38290553c0529f9c7c9d4e8d068be813fa364faa5436d"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/client/ui.lua",
+      "size": 24351,
+      "sha256": "a1b606eefe16c740720af8405e895c2022dff567ce17a5104324e37288dfaeb3"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/open77.lua",
+      "size": 435,
+      "sha256": "42414fb4c9c96e6d4febe476a58b268db61a9ba30ea5bcad6d1b8949d9678426"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/shared/config.lua",
+      "size": 691,
+      "sha256": "732d72d302181ae8f832ae9548cad381bc373dded0ef8d7cd27359759cbe13ba"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/ui/contextmenu.rcss",
+      "size": 8035,
+      "sha256": "83661feacda552e2a6f7f806c704c43731c453aa01e20bcb7ce69cb3c2cf0108"
+    },
+    {
+      "path": "resources/system/open77_contextmenu/ui/contextmenu.rml",
+      "size": 2341,
+      "sha256": "eca7b47c1558da40861b4e947139c47861c1ec07d37967176dc5deb7fcb0c0c5"
+    },
+    {
+      "path": "resources/system/open77_creator/README.md",
+      "size": 3703,
+      "sha256": "2ae42bc564c1c1fc888f1999c106976ddad4658343e7d50dfd22ce95283f5634"
+    },
+    {
+      "path": "resources/system/open77_creator/client/effects.lua",
+      "size": 5228,
+      "sha256": "8b8a7493a744279d490fcb448cfda53090b9c50c907ae9b38d770e93a869fd8f"
+    },
+    {
+      "path": "resources/system/open77_creator/client/main.lua",
+      "size": 48553,
+      "sha256": "55dbfc4e3439c3027624f4698d6621b788895b1172b85de57a260eeeebd4210d"
+    },
+    {
+      "path": "resources/system/open77_creator/open77.lua",
+      "size": 1475,
+      "sha256": "a2ace23b2fa1a0414fcf8491a5953227c425662a0432445cdd7178daa9e1feee"
+    },
+    {
+      "path": "resources/system/open77_creator/server/main.lua",
+      "size": 9753,
+      "sha256": "a8512e2d9158a065d7dce42c367dea062e3279776b08454e472d43d3c8e6570d"
+    },
+    {
+      "path": "resources/system/open77_creator/shared/config.lua",
+      "size": 4818,
+      "sha256": "89c67b6b73c85b9f3712516b751dc08e5c6816480c8af43e64819932847c550a"
+    },
+    {
+      "path": "resources/system/open77_creator/shared/locale.lua",
+      "size": 4171,
+      "sha256": "aa8682abcb5b7a2b464c44cb6c1b04f355bd90f9cb93d213d2de5472ca31aed9"
+    },
+    {
+      "path": "resources/system/open77_creator/shared/thumbs.lua",
+      "size": 31410,
+      "sha256": "08555a5742c7d16f9db8f1e2ce4ffa042cb4dd336328eeda0544c32e8069791f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/creator.rcss",
+      "size": 17387,
+      "sha256": "072f41bc2a69af7305000d337aa353ec2bfd9fcda66df9f59bd9d54f4b23e03b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/creator.rml",
+      "size": 7810,
+      "sha256": "081d8aa55e0435efe3a8252203f10f5285b179b58e410235a3192cbf60b59ce3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/looks/corpo.png",
+      "size": 151225,
+      "sha256": "45dff53ff62b4992dd94d96721eb21f57f5904a0ff2042bd09794c73228861c9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/looks/nomad.png",
+      "size": 156488,
+      "sha256": "e19462c6d0c957bc44bca2f65f482dc89a1a2d772ac86dc23ca596c8b7303f88"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/looks/street.png",
+      "size": 219082,
+      "sha256": "5e46b2dc9851a3f83979c63c4e8faddaa5dd1cbf9bdd0c3974d0dec0f6cfa5cd"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_black.png",
+      "size": 2287,
+      "sha256": "d3844b2a63d913e5e6673a45c5490e303705aadb5ed26eb1a60df13d4dc81ca9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_brown.png",
+      "size": 6675,
+      "sha256": "edfc5054e4710a5b5e8ae996066be5716d75a77a7e21be4f4a8ee147e10e1fbc"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_default.png",
+      "size": 5046,
+      "sha256": "4864cbfeda6b0745a2c38e6ba94f150cc684f3b8671ed954595951f0d1b82e3f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_light1.png",
+      "size": 4538,
+      "sha256": "e9c9c97849d16ed9eeaafd035859c29f7c41b46b7f9479a619037451a9974515"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_light2.png",
+      "size": 4052,
+      "sha256": "855e87ab8c4f630bc1bd0afbe58cd74e48e9503041fb76b098d476f085178b1f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_blemishes_red.png",
+      "size": 888,
+      "sha256": "dc13a45eb4f9c824d2bba28bfab931cdf5c8acfce4a77e08d577116b9b9fb596"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_black.png",
+      "size": 6097,
+      "sha256": "c33c6b4ce02d4920e9438de14d3372af60dced1fb3d4b079cb11d91e124885ba"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_blue.png",
+      "size": 5528,
+      "sha256": "2e2e0b6106d4e95cda6f6688ce7fba25eb418cc5be36d51a94ae8d852d4368bc"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_gold.png",
+      "size": 1074,
+      "sha256": "faa65a93aa0bab9f025589f4f55cfe38d1fc6924190d9cbfaf889c54f5dcab73"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_green.png",
+      "size": 767,
+      "sha256": "4f3802daeb5a8c1a89d10ed39e7b87e9271ba46dd16a9193354974462520f8a2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_pink.png",
+      "size": 831,
+      "sha256": "eae3ea0a509519b444eb1b95a80a10b4dc0fd77ee3574514d8f122118d021461"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_red.png",
+      "size": 750,
+      "sha256": "f19958e2a269cf31817b76ea8be89fe25ace549271e08835314451f8d83a914f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_violet.png",
+      "size": 806,
+      "sha256": "c83db1f222a6874026eaee9a9958992d3692e5e3a63921f9999cecd1b66db7f0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_white.png",
+      "size": 818,
+      "sha256": "21946745d9cc4a0b49c5ae531b9ff4b7a4d318c78074bc5e828e8bbe16d20417"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeup_lip_color_yellow.png",
+      "size": 901,
+      "sha256": "e048ab05b5a00816ff5f1ec7f59f64f5f1a501ad26b80a72375675ebac589e01"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_black.png",
+      "size": 3668,
+      "sha256": "5f534574bc9bfff2122804cac415638299c9220f3c028bbf7b0297d7c44cae66"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_blue.png",
+      "size": 517,
+      "sha256": "b12e28d5490e4bd41b0b99915ff8526fa33c287d48099c4b390d35ba18186db2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_gold.png",
+      "size": 636,
+      "sha256": "bb1b4675e093c7a9d9f9a0f4ee9036c421ad38ca972df66c90483409417bbfdb"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_green.png",
+      "size": 623,
+      "sha256": "9e53da48f9fbc85931eeabf49d1635747e3cdc4bbef4e4fe8b22c9d57bc33509"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_pink.png",
+      "size": 599,
+      "sha256": "78492c0a3338cc611f9860bee369ce102f437fe61242b44c080eb9bd69891e72"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_red.png",
+      "size": 660,
+      "sha256": "e282d613051c87643840854f6772ebc8261db09eb9818344d4d54177c0531d5a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_violet.png",
+      "size": 578,
+      "sha256": "053fc20c0afcb39cead958ae1aeeda961e9d59ed88a46135a5fff2725548d3dc"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_white.png",
+      "size": 858,
+      "sha256": "f311c96ca4896080868e19767f967f3e4661fc0b7b86ee51d9f5b0fc25d72f38"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_makeupcolor_yellow.png",
+      "size": 742,
+      "sha256": "196616e14ed3b76cdce7ce7148c871d4d496fc1ba586d53ee8e48e65696c8e55"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_copper.png",
+      "size": 1016,
+      "sha256": "a1715dcb611512933bce69ca2872bee49c722e8541435b3408ca565b81524fd3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_gold.png",
+      "size": 1068,
+      "sha256": "7bcedd7fd24b7a0c2091abfbd4ec9a4de74db47003104d6503543636d2c21707"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_pearl.png",
+      "size": 1141,
+      "sha256": "c929532519b012abf879b115796ccd34abb2b116f3c7e0f364cc47fd254ff89c"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_plastic_black.png",
+      "size": 806,
+      "sha256": "c4a531190a432b718d34658654d83f2bc54737e7c94db65ccc67dbc4d46e9fcf"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_plastic_pink.png",
+      "size": 955,
+      "sha256": "024f35a7a725d266315e0c8e26c176335cbee81286e5afef8537f409d03651ae"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_plastic_red.png",
+      "size": 737,
+      "sha256": "a003c2234969909f35adeb3a1115d103caf59e24d852b8fe7a271a48b4481685"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_piercing_plastic_silver.png",
+      "size": 1072,
+      "sha256": "7fe25b87240bae5e69cb96317aeaae9403e4deca2b405c29398938b27d5d27d6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_pubes_black.png",
+      "size": 668,
+      "sha256": "18666c85cf56ae5405c7a6f595ad6834e51c6e80a7ae58de16bb4b8af7cac670"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_pubes_blonde.png",
+      "size": 938,
+      "sha256": "01a03944a9cd368e0c2bff6c47c91196dcc8cf5652a416b0e675e9902dabb8d9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_pubes_ginger.png",
+      "size": 828,
+      "sha256": "d884b055449e451c6c9afcc889a1874094df02e96cb85e636111d863c36e40da"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_pubes_green.png",
+      "size": 833,
+      "sha256": "6767753d2e22cf27908397cdc0717c32d5a7e88bc9e45817c309b94058b35afa"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_pubes_pink.png",
+      "size": 963,
+      "sha256": "7f66692463d5f425fae745dfede30392826e01e0cb5530e6c937200ebbc9c4b5"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_teeth_copper.png",
+      "size": 1245,
+      "sha256": "a12fecd3554f9c7903962ae54a1f087f5bd257ce738e0a90c425c981b00f2d26"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_teeth_gold.png",
+      "size": 1163,
+      "sha256": "398f591ff8e17f4c02b778b378c5976f65ce1c019d44487d2c7ecd80c1ffd0f5"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_teeth_pink.png",
+      "size": 1022,
+      "sha256": "927c3f6a36fd5a07cc7f4da0c33c8a05c826bf75de8bc3fdd9f06211215384ea"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_teeth_silver.png",
+      "size": 1230,
+      "sha256": "2da75842375d85a6a1ca369664d994efb4840f6acc29d84d5f45c6ff2ee74754"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_02_mox__multilayer.png",
+      "size": 16836,
+      "sha256": "213b4857bf8df8dd5eabe028fb8df479dd70b1f036fdd37c37f040fa74c807a0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_02_valentinos__multilayer.png",
+      "size": 12890,
+      "sha256": "8f5aa232367a68eead589a74ba15f99ff26ca1afa958c271ea7b1e030cec4898"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_6th_street__multilayer.png",
+      "size": 7077,
+      "sha256": "b199f0e5a2e9f72882b08d16a7f39340393ab442834bf3371aeb2e13cb645649"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_arasaka__multilayer.png",
+      "size": 6634,
+      "sha256": "8d10421f932e1f6103331d222bcece3253bcb67eb4f2619d05e10af0f129faa6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_barghest__multilayer.png",
+      "size": 18364,
+      "sha256": "fd664edf3a54fc7c0650fda71a3c8511fa4418d6c3f1b7dfd1696415d42faeff"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_jinguji__multilayer.png",
+      "size": 4403,
+      "sha256": "dd8c72434789bf809724e4ae599cc0efaf40a7a523cbeb8d5aef7c1b11e192d5"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_maelstrom__multilayer.png",
+      "size": 17445,
+      "sha256": "75c4cdaaee7e5e2c2a64b3d01b09deff55a53c4d6c2fd2fd5225942c20261ab8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_nicola__multilayer.png",
+      "size": 7049,
+      "sha256": "24ebe6c9561a9012454ec0b26a9db6d1b89ef986603385a9b04226e533c594bd"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_sovoil__multilayer.png",
+      "size": 7280,
+      "sha256": "0e3a7fcc7dd28b57844f28d25b458088c11ab7c1b89e6be87e299bf59a84d8e9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_tiger_claws__multilayer.png",
+      "size": 8602,
+      "sha256": "9a5ac43262afdb4325a70e7a032b0c8b873db16fea70ea5697161b2898080d95"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_tsunami__multilayer.png",
+      "size": 6139,
+      "sha256": "1fc3b0c48af1043a6bd7c5585cf7e1b96d9a785d3b091652127866b6ccbe5baa"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_voodoo_boys__multilayer.png",
+      "size": 16735,
+      "sha256": "4ac58178d680f40c85092f1758f3882c4db1276796bae45e816f5bdce7ba0044"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_03_warning_signs__multilayer.png",
+      "size": 4996,
+      "sha256": "654090e48b4d4a55d970aa27c29a479dd313656262cfcf35d3e6d910645af92f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_04_neokitsh_lines__multilayer.png",
+      "size": 15649,
+      "sha256": "21245978a4941d80695ce94d143bcb7268d2f18bbc2d1cd85bb6f351d8b34377"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_04_nude__multilayer.png",
+      "size": 7691,
+      "sha256": "bb3c17b3b0c24afc53ca0230ba9bfd04ad7fbf99a30c8a47588069da81832af4"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_04_relic_multilayer.png",
+      "size": 6257,
+      "sha256": "cb51f04f5c442d7ce4bb17694e87bbbf2d6f0f78a4817d7798949b1ecfc33c0d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_04_trauma_multilayer.png",
+      "size": 6274,
+      "sha256": "e3fdcaba24e12b10a05b174e1a069086b72695e53a7a1e4bd481140d487c2b03"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_black.png",
+      "size": 2724,
+      "sha256": "83b8297b9374cf233044a4c070f8a8da8d37023209430fbaf61f22f0abe21929"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_brown.png",
+      "size": 7404,
+      "sha256": "87ba7468b8aacd5370808df730e4be5e5b447175c961dd9833526810ebb7e251"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_crimson.png",
+      "size": 3584,
+      "sha256": "0b181a1d43607e695a91159e0bbbd860d56e169ac8c3c6fbff8c04c1fc0f75a4"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_gradient_black_red-duplicate.png",
+      "size": 8234,
+      "sha256": "09b8689c28a20ed58b49299725e6523b9c5a6302303f86fe2a73ac91dd6e317a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_gradient_gold-duplicate.png",
+      "size": 10996,
+      "sha256": "5e1bee072ee9ac48403ecca6bf463ae41f2d59a54813e230823db61fea0e5fab"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_gradient_turquoise.png",
+      "size": 8389,
+      "sha256": "f85aa9c4d2459cef6bcbb6303215049c394ea90430d0637967bd538f76271417"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_green.png",
+      "size": 16100,
+      "sha256": "395cf5123e3d9e6d9cd4485e265650ff0ac614c12fb5ea1ea8eb7fe96d2676e7"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_pink.png",
+      "size": 5439,
+      "sha256": "2918c492702141962b7d62153189c54da3ece365e793f43b1abfdcb1488dd316"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_purple.png",
+      "size": 5641,
+      "sha256": "f7287b47973c4ebe064784706d3e3659ad429691d30452aa03c1de3373f6e02d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_red.png",
+      "size": 5773,
+      "sha256": "44f5bccb20806c01a2b23f4b0c1cbe2df97d1baf86b394a67a30ac8d3921728d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_white.png",
+      "size": 2958,
+      "sha256": "96871a67cdac31d8f3eeb95cd342fa0dfc78a0cad4187c2e162113e7031d50ba"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_all_yellow.png",
+      "size": 4579,
+      "sha256": "f832a452fcc0131fa34896b0de6f39e984f79bc356847016069445344d96a435"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_black_gold.png",
+      "size": 12725,
+      "sha256": "42ad544220999ccb9fa62ac893a6dd1ed66d2e855b40954c1c5e32919c221862"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_blue_silver.png",
+      "size": 9338,
+      "sha256": "f4457c7baa59a94eacd5e03658d39338a7ca030c9d1117510a128dca3ead3883"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_chrome_and_black.png",
+      "size": 5663,
+      "sha256": "2809b5f4166be1ed992bf22b1f9474432f93329d98785d4be3ac1e28977dc2de"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_chrome_and_white.png",
+      "size": 5499,
+      "sha256": "2cf086d8add856a22f5d753e6e9504c5def61581fc87e03951cad63535a81120"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_chrome_strap.png",
+      "size": 7213,
+      "sha256": "ca4b55b4fd195f47b186e008e594adb4bac3e11cd262163fadabe7de3fda4acb"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_color_end.png",
+      "size": 4322,
+      "sha256": "81d72111222f60d8d15104b10fc68acc836bb2c881c4d2c8b4a7b959f4508579"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_five_colors.png",
+      "size": 4851,
+      "sha256": "212212844eec78b3f549105c89bf294caa645348ca7cff9d593d9a36961fbc52"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_gradient_chrome.png",
+      "size": 8909,
+      "sha256": "6b9941b38bd04ea62f4fba9de638d63e44349dac9a2ba78a45789fbe9fc10bf2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_green_heart.png",
+      "size": 9851,
+      "sha256": "ffa4da78c9dc9d2f75caf99defd48b358806db30ede89064698ffeca338877e1"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_ragged_black.png",
+      "size": 6200,
+      "sha256": "92949c5a33fb91b6c5c5f1a1cb76abf48d364d01eb829f57d8b2a512affd731f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_ragged_pink.png",
+      "size": 7708,
+      "sha256": "d5b3b7c5801583b0c7a2cea875e92bfc4f4f4ece7a1b696a30411f0db052be43"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_red_gold.png",
+      "size": 6886,
+      "sha256": "46c36ced853fdd8e61da822fec66abc27daeb5f4925772075b4e53c9b6c83a46"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_red_heart.png",
+      "size": 8974,
+      "sha256": "91185542da292ba58cf7672cfd92817275622e1c8922a7e9faa7a0298fd022ab"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_white_strap.png",
+      "size": 9117,
+      "sha256": "e5d39a42328ea783255af85c09cb7d5de3b1e8e67d358528be634aca7b2ebf2f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_01_zygzag.png",
+      "size": 12368,
+      "sha256": "971f6180cf56df0787fb76cfccbe2c6ccd755dd170489907c9aa1b59f4473041"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_02_blue.png",
+      "size": 14832,
+      "sha256": "db6d9148217286a59d8d583ce2ddfbd91948a11f90154981e1c55b80c0de0f0a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_02_default-duplicate.png",
+      "size": 14570,
+      "sha256": "077a2579a365831908db5f73d8eb037e6417f0188d83b1114000518d449e462f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_02_default_02-duplicate.png",
+      "size": 13527,
+      "sha256": "db56a497666e10711525934cba3df892fbf9aa52809ee03e29ecf5c89c9a0a2e"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_02_fire.png",
+      "size": 12308,
+      "sha256": "6cb42f86e80609d44185fbafc4a8d32b448b8f2200139bdc387eb86afd1ee6c8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_03_default.png",
+      "size": 9053,
+      "sha256": "a6a88572e9bed3030811b1990f31ad8e9c3ba66303bb5a7306ebd36a0b9b0610"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_beige.png",
+      "size": 6208,
+      "sha256": "bbb9508eacbec20323398bd204c60f9510dc8026a496c2613250cfe84f5438b1"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_beige_dark.png",
+      "size": 6029,
+      "sha256": "5c53aeeb4abb8119508d8cfed2e9a64edbf6614cada428838f681a70c408ea3a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_checker.png",
+      "size": 8613,
+      "sha256": "65849d647909a7470a68eabc1e69bee1126258c9e88033864cb72cb80a86fa5d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_dots_01.png",
+      "size": 6473,
+      "sha256": "3ec369870dbd87b48533238f39b362518a2afca275949ba825e7670774315eb7"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/00_thumb_nail_gray_light.png",
+      "size": 4398,
+      "sha256": "97ed68ef4cd4451dc11a746c63edea32e7da20ec71cfc7308329b7af0b14537e"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/01_blonde_platinum.png",
+      "size": 9626,
+      "sha256": "74cea5950691ce22a863071b6e61870ab6bbb0403383519a92ef0485475e82df"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/02_red_merlot.png",
+      "size": 5419,
+      "sha256": "2fb32d6c2945ba89fbbe72c8278b4a958531f0a696e6770dfa9fb6498c498a4f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/03_ginger_copper.png",
+      "size": 5808,
+      "sha256": "2fbd0188b361963265816291bd9f99d157241ab379a3714dae976110296d422b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/04_teal_ombre.png",
+      "size": 5975,
+      "sha256": "dc6bcfc0db9929cfa18faf0fa3a9fa0f5c58ef827e33440bf85a5333131da4b3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/05_brown_liquorice.png",
+      "size": 6503,
+      "sha256": "dffa852080b83e57f688424b2fa307cbe67e7e1d00894ae74663f22bf24d904b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/06_black_carbon.png",
+      "size": 4421,
+      "sha256": "5a2464e5f9c5ae35f6c812f18dc767128e78a0d0d22a46c981dce4bedab6dd63"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/07_blonde_golden.png",
+      "size": 9206,
+      "sha256": "f7fa27170eeeb6427264a1f992d13fea1dfa5c0b8230d6ec338c3d3c05dd17a6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/08_blonde_dishwater.png",
+      "size": 8464,
+      "sha256": "5f32d4f7be0f2074aff485b7fd82a91485fb0bc702d05dcaf864bcc1689a963d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/09_blue_sapphire.png",
+      "size": 6880,
+      "sha256": "74f64f298325a98d00553ef75f4fa83a906c97ea5bfd496f681711351e4d9f10"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/10_brown_ombre.png",
+      "size": 7400,
+      "sha256": "865d172e232d6b71666e6e47dc21ea8de31b0a02df53ee04da06542b91269635"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/11_red_apple.png",
+      "size": 8260,
+      "sha256": "bea470ba1faa0515d1fc8955c51b5a55390ad70b0ead0c91a0a33946aa6589ce"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/12_gray_gunmetal.png",
+      "size": 7220,
+      "sha256": "c6d72451ca12addf9640c037551ffe6542e58e42462e75570ed64c4522a6a439"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/13_ginger_strawberry.png",
+      "size": 8724,
+      "sha256": "6f4b19fbc373e472dc9dd55a4e47aa81db886cd598ca8d5ee238b5f795bd2232"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/14_teal_ash.png",
+      "size": 7366,
+      "sha256": "1f3b69857594b8f1700f9f9290e4f0efaeaa610351526f74606b2208c0e03e36"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/15_pink_magenta.png",
+      "size": 8723,
+      "sha256": "cadd7d102b8fbd490fda4af8792733014e64c69f255ae485839efa806d124f61"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/16_pink_rose.png",
+      "size": 7661,
+      "sha256": "cf9ed7eb0fc8fcfd12db7d186d4659f32587973ab0d8202941590a86873156e0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/17_blue_steel.png",
+      "size": 9994,
+      "sha256": "e540eebb78ce1412da3288d3f60c90415daefd79cc246a0582473c4c514e5159"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/18_blue_red_ombre.png",
+      "size": 5411,
+      "sha256": "3e6322e15b55119ec2ed24bee27147642222e47778771e741635620cc17b3e3f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/19_cold_white.png",
+      "size": 7663,
+      "sha256": "cd1c28a4ccd3ddbb26a5d37100a5e92df19285490ec7957d7da0f1f2b3958cd8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/1_blue.png",
+      "size": 23140,
+      "sha256": "7570c4363c1a8b8a163813482d5c25885757734e226c4a641572540e3875fa83"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/20_cyberpunk_yellow.png",
+      "size": 9891,
+      "sha256": "d496b49dee5855dbb9422220a3258dce5319e67d838aed953df300c15312793f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/21_goblin_green.png",
+      "size": 4567,
+      "sha256": "aa28c6016bec4ad571c846b930a99771b49bc3d07b75e727c7ac2b70ccc3ece0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/22_liliac.png",
+      "size": 9001,
+      "sha256": "6f34e99315d80b114a089eb836138a77ffe387e84bec0c20c322176cfe615777"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/23_mermaid_aquamarine.png",
+      "size": 7896,
+      "sha256": "4a92bb1b06c5fba7b67b992fe1def3decb925d4fac4a7b22687f91f5a1ee4d56"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/24_purple_ombre.png",
+      "size": 8299,
+      "sha256": "81a3e162178e3806ce1505c25a177b6eb528031db79edf7895bd81f76c0ac2e2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/25_black_salt_n_pepper.png",
+      "size": 6833,
+      "sha256": "04c54e9e409c998693d74d091c99a16d5963fb96e62d49f53069acb19ee20a92"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/26_green_toxic.png",
+      "size": 8909,
+      "sha256": "c2083ddc84fee29fdc35fbca292012810edca65abd8e798dd24494874fda9397"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/27_brown_medium.png",
+      "size": 6293,
+      "sha256": "4ed3195131e7fbdb951d9e5763a9353615a6790b5ca69e3414e4837e828d1956"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/28_blue_sky.png",
+      "size": 9918,
+      "sha256": "d55ed6416c53aed7a32123245a73416cf461dcfe029847cde98d301f61dcac17"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/29_citrus_yellow.png",
+      "size": 9458,
+      "sha256": "d4f9686f61a2d23c1b8968bbe6d750dfb2eebe2f630792acda75abb514341e27"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/2_mixed.png",
+      "size": 21218,
+      "sha256": "56def73af0ba4be81a2868e859728e73ca1763571f37fcfde68c304facf66776"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/30_dark_purple.png",
+      "size": 7118,
+      "sha256": "c6cd23e4853e74066479c1de664ba999df6eca7d0be7c755166cc4b8b5d1b9b3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/31_green_orange.png",
+      "size": 8735,
+      "sha256": "0b1b46427c4a63535be4e806046c540f8db3bc685c6563bca86ef8818893af74"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/32_liliac_ombre.png",
+      "size": 9013,
+      "sha256": "d7d4c27ecbfcb65962b6fdc448df19f8695045e12acaaa919bbc3977333dda9b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/33_phoenix_fire.png",
+      "size": 8088,
+      "sha256": "e30493a869d01376d2e03854eb8a4235aca601a0f8590c885a2aa8e1c17bea01"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/34_purple_blonde.png",
+      "size": 9564,
+      "sha256": "bb6bf016d510e12074062b1b8df1b7663e55ddaa5839ac0967de21a5acb6e4c6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/35_silver_rose.png",
+      "size": 9061,
+      "sha256": "ed3d36d9cbfd969d5b56a73963949915a2263adc12fbfdbb40393cf66481aff6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/3_mixed2.png",
+      "size": 20479,
+      "sha256": "586db3f676faa1e1d71b24b566fd63749789d375ba174db544e6fcb3041d9da0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/4_neon_teal.png",
+      "size": 11379,
+      "sha256": "2bf699266eaa65ea57f76a248ab4502e1b3de93f7aa615cc33f6687c9f5c29a8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/5_pink_metalic.png",
+      "size": 25501,
+      "sha256": "22f4dc074350399a9a54e44fb2ec4f8ffbdf0d72496f11174151229b621c8637"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/6_rainbow.png",
+      "size": 21224,
+      "sha256": "b5f86c8cc6c8a5916bfa7cc5c32da88ba0d7717c2e09e2ef4556d593a599ad6d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/7_rose_gold.png",
+      "size": 10662,
+      "sha256": "50401a47f30f2f652b7492ba13430c733de108076ba03bb2523636371a1a8d35"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/8_steel.png",
+      "size": 18192,
+      "sha256": "281600e4c2e374f1b9e5ecd3f060549dd43dcb1a950146dc30d923ae4fc52089"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/9_wood.png",
+      "size": 16322,
+      "sha256": "a106d7e31abe9f02a122f828f1cd116a23477c3a4046a97b79186e157ad076cb"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient__green.png",
+      "size": 20059,
+      "sha256": "abc63a47839bdbd248fa74c3c26134cdd13b4e29d199ae756b934203ae1d9d09"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_black.png",
+      "size": 19437,
+      "sha256": "b73fed366657d840b5cec8bf8697e151650ed94f12d1b1fbefce9bbfeb04ad0f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_blue.png",
+      "size": 20340,
+      "sha256": "64f13e94bc00c2132e65af149e66c69b79d2386ff568a3d37e6051804088e4b1"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_brown.png",
+      "size": 19633,
+      "sha256": "4ae3c5dd33416201148eaf9ac942101b5f78ace23c5a6030ea7f95c7b38723e9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_grey.png",
+      "size": 20301,
+      "sha256": "490c65fcbdad268ffe7a3d4a0417d09f3ac8b9a858ef85c3b821b16354aefb32"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_red.png",
+      "size": 19848,
+      "sha256": "1f633d1671ed8f32f82849f1070acb7d5f212873eac99a9d9bd33127d2e684c9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_violet.png",
+      "size": 20618,
+      "sha256": "365768ddc8c4f522d6047271d024163a27dc331021350c6c84a3ae415bc93130"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_blood_gradient_yellow.png",
+      "size": 19561,
+      "sha256": "c4c893d54a2e707f0b71fba41285c789cfd8ece228c76329c582504c387b317b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_circle_orange.png",
+      "size": 9545,
+      "sha256": "2f37e7d11e1c143a04ce3c25039cabc9c34c333372d0fcfb7775fb979f41b212"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_circle_pink.png",
+      "size": 9232,
+      "sha256": "fffe65159ada204285e6adfdae75164f663bb1ce59f239f886d637bbfda98749"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_cybereye.png",
+      "size": 15882,
+      "sha256": "98189c48a3ad4baec9dc15b94fade410b72c4ee723c543d7611949d1a6c4e1db"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_cybereye_black.png",
+      "size": 14690,
+      "sha256": "e1cb728a04b51a5d6d4e1048674e38a810b5dbe3e15a631cf419a29c3a492da8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_doubleeye.png",
+      "size": 13104,
+      "sha256": "96290aa9d0afe759ae52d737fcfdf9267c474ad3d6fbcc02869ed75b232dbe7f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_doubleeye_black.png",
+      "size": 11974,
+      "sha256": "15e19b06e4ff224f9bad1e4e7a993b778cdd37c7119082af0a0adc7482b4957c"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_black.png",
+      "size": 17291,
+      "sha256": "0eb17afd7ebaa1f90de5c085a879c5fe749e0ba36058617ec6a4ccf0f9041390"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_blue.png",
+      "size": 18246,
+      "sha256": "b7af9e3c4e1bb7372acb4afda4b77d4af87f3029fa85ff141e2ab3ef84e4fbdf"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_brown.png",
+      "size": 16826,
+      "sha256": "7c9320360db1bf877b721db15e4ad8379cb3e618012bc4d9d311843d7a9a158f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_green.png",
+      "size": 17864,
+      "sha256": "86353cfc3dbfed70350d8f37379d0b578764e5b36743882c55854915502a547c"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_grey.png",
+      "size": 18236,
+      "sha256": "646a03f2318971d91a4d45c8d6a41b90899974482f399568033c3153f2fea5d9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_light_blue.png",
+      "size": 18584,
+      "sha256": "95f82fb97c640c1a946851c221f8698a0047527efde3e8afb4bf93562397ad33"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_red.png",
+      "size": 17713,
+      "sha256": "5bb2028457a6c93e8a3f90f483f4dc51c290d757fdb3c98bab218026c57e5c85"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_violet.png",
+      "size": 18568,
+      "sha256": "2ba94ebc706cacd5e7e2af925d70a51b69794e5d4570273bdb9cb3c88466748d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_gradient_yellow.png",
+      "size": 17456,
+      "sha256": "bdb636aaacaf3d8440329edc3523e10b741a861a8585e01e2f124c437243438b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_arasaka.png",
+      "size": 15043,
+      "sha256": "64a810ad7067199e9f0578f6a79996df2ffab328c2528757333566aab9c3cda8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_arasaka_black.png",
+      "size": 15990,
+      "sha256": "85f05bc628cc87e94392d350307354e3f255d492f04efb4190a03d9a12b62da4"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_arasaka_logo.png",
+      "size": 10016,
+      "sha256": "909b4e86c4da9f9d69095b2fcca2967d232b7251c22cc60f86098180b3541beb"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_arasaka_logo_black.png",
+      "size": 8443,
+      "sha256": "6660024a3ca4c50e8306285002cbf4c4740f8b888832c91b957785a23d221cf6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_black.png",
+      "size": 2308,
+      "sha256": "7479c225a536533d1109b8d9cb5b61a402c5a50673a951d5f95c18944aaddbe5"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_cpu.png",
+      "size": 15394,
+      "sha256": "4c6b9a0fb06416ac3c661bb631292de0231d1ef16f08c3d69779243007e45223"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_cpu_black.png",
+      "size": 15616,
+      "sha256": "38c4a6bb4df922aa155b7291d9d9a41efcd747b2d9b4670a6cd758d1fc0ced12"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_golden_hexagon.png",
+      "size": 13468,
+      "sha256": "6ca9354a416709315db9f9f099be3a70b37e1d98ef73082f8e3aadf1e7eb1bb2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_golden_hexagon_black.png",
+      "size": 11732,
+      "sha256": "4cfb3d80773e02cf50d4dfc46180ce5b56bd8156813659f151c603843a4a7f1b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_heart.png",
+      "size": 12614,
+      "sha256": "d81b8fc225bf2bfcbff480911eb61a05e0f8789319f6bd68d6257eb25655c0d3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_heart_black.png",
+      "size": 6465,
+      "sha256": "55f199af33c6ca212e2dbcf105a495aef71acda2a934eb3487ce5fe4a28f4849"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_jinguji.png",
+      "size": 14863,
+      "sha256": "05eb85d89ea4ef6b0c86bbc440b311bda0fde3ff362d90bc7067527990c6cb68"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_jinguji_black.png",
+      "size": 8568,
+      "sha256": "f9c6c2e036e3c0e8341ae8e9050fb6c79661fd4b432367564e7502297b6e9c34"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_lizard.png",
+      "size": 16550,
+      "sha256": "e96ff83848f943223281080ec1c4d50e57a7a5bd66c3231f672f13d57d48a0d3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_lizard_black.png",
+      "size": 15038,
+      "sha256": "ba4432617cb141b28569c62ef3aac5f0b230d77073570a9d537e2853a67529a5"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_mox.png",
+      "size": 10257,
+      "sha256": "fa7674c0caa9ef355a44351fd2f1c0b8cfce5bbefb352d41ad96376169a9883b"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_mox_blue.png",
+      "size": 10873,
+      "sha256": "7c672fe5a8a0982034c23e91c86a711f0a5d439c11b4045e8ac0c57354de30d0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_nicola.png",
+      "size": 8177,
+      "sha256": "6ddc4343941a5257baf4a6353c2725fdda7664b1f21c52971a3dd19787841222"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_nicola_pink.png",
+      "size": 4047,
+      "sha256": "2359de14139f4cd2669bfe80e94f85b4de1e836ea361b8f9efdd589f72ef30f9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_ring.png",
+      "size": 13783,
+      "sha256": "910781a3a886f8f645986d6a629f1ad847faf9c7138fd957029c36333e06989d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_ring_black.png",
+      "size": 7311,
+      "sha256": "f34af269f585f515a7adb22c79cbe234c8351aa42d89cbe509d4a5114c58c4ff"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_skull.png",
+      "size": 10940,
+      "sha256": "0cd17be5421b085882639a227751a04b1c34164a5141a196b74f3f8a16768e9a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_skull_black.png",
+      "size": 8189,
+      "sha256": "ada2da9f9d5454efa576c29a5c6a0804586888ce18505dbc1ef0413581b7d1db"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_spider.png",
+      "size": 24458,
+      "sha256": "f256efe70e151659a43f802545465d8c80ffc78a90d08a28c3595fe28b7b7e26"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_spider_black.png",
+      "size": 25602,
+      "sha256": "93e34ca6d8ec5762569811e4cdd849e0c25c6ba031d94e0f35be0c6be8026b70"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_spiral.png",
+      "size": 24101,
+      "sha256": "f2ff3ef03278df1987e2d4ad75dcbfe0a33cef061a8bab85d54f24eceec8f8dc"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_spiral_black.png",
+      "size": 23777,
+      "sha256": "28c36a0aa2ec699f0a90532a446a4bb858c73e052d4b43e617c1390833c8fc0a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_splash.png",
+      "size": 16620,
+      "sha256": "9f6d350e19c4c871b614f30bf23ccc29539e5f20d4b04647bb637939a4d9295a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_splash_black.png",
+      "size": 13734,
+      "sha256": "6a5c3fcc2bedf955bdb0fd0d1e7470359a5080998e981d6e3a281d296b96dda8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_target.png",
+      "size": 13131,
+      "sha256": "9cfe454dea89218126d3c162e973b80c4b89f7637c63a1af031062d1645a5b6a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_target_black.png",
+      "size": 13768,
+      "sha256": "480022ff9b710248cdd3052fa6b7f28ba54befa45489e575d300aab239f693a0"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_valentinos.png",
+      "size": 11544,
+      "sha256": "809f476d569e9df234c971fabddb3bf6c11eaf5e756e5e67d54620fc87cfa144"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_valentinos_black.png",
+      "size": 5296,
+      "sha256": "f9010579daaf40929c3be3938190fa86ac39571a81cb6947c2433816f757ab02"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_warning.png",
+      "size": 4940,
+      "sha256": "2f57e4cfb182c5db5311d106894f342d5f8504c2b014fc68d37062329ec8afb1"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_warning_black.png",
+      "size": 4068,
+      "sha256": "91d9818960b00eaf09a5bf221c363e1542f969921997038151fa367ed3d59261"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_x_sign.png",
+      "size": 12392,
+      "sha256": "32314dfd6a25fa96d574c0dc8400acd48c67cabe81b2f9c7b6af3ff8722e99ea"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_multilayer_x_sign_black.png",
+      "size": 11425,
+      "sha256": "c712af24723b0cd9b883bf1cc861ab195408a4e9afb26e7a4236eb5fda5407b4"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_baby_pink.png",
+      "size": 8114,
+      "sha256": "fd9ad106f2837a19ba4168d4d6045eaf44ce96365151ed1f6a0d7c0c8da59a8f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_blue.png",
+      "size": 7687,
+      "sha256": "b615a56d4a16611fd29069d84d6cfb3e7ee71c0cc66a828b412e9af291db8917"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_cyan.png",
+      "size": 7589,
+      "sha256": "489146f93a7ad8656c4742ddd2bf241de86c67a95f00bfed1518ada52abbf312"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_green.png",
+      "size": 7732,
+      "sha256": "3abf9152ec2d4bcd4cf1a0d8aa8da17d0ea0e56c4435e04f6b12fd81e33dbbf2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_pink.png",
+      "size": 8062,
+      "sha256": "cac7a2b7a2ecc50acf2485a2b0468fc17fdfeea0dad6d6586fec44f583e37765"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_rebecca_red.png",
+      "size": 7216,
+      "sha256": "4b5d2a9def1d0c0ec777a9ddcde2eb2a02bc0f35d34b5770bf2580826aa876f6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_ring_green.png",
+      "size": 12597,
+      "sha256": "d39e1777a98b36f91cbfd6235c795c76d2c8c9e6a38e7a917b583f55e48014ac"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_ring_orange.png",
+      "size": 12809,
+      "sha256": "ca1f3060b2b9b3c76c4405fa2b1e25c4d8e1a64c398d7532e391f2b32e3453b9"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_standclear.png",
+      "size": 16853,
+      "sha256": "942f9416a473a03e7ee532db57c7a697a0dd53702de89ae3d26d3f7f2ae77991"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cc_thumb_standclear_black.png",
+      "size": 15203,
+      "sha256": "b0755aa1351bbf4ef49e9d51532af235676dc03faa33a13acd46e637da6eb198"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_01_ca_pale.png",
+      "size": 802,
+      "sha256": "eb9bfa08f068675388eb7dfbb31a2a4bc4577c8b6a31f4693292bbe2833c1b17"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_02_ca_limestone.png",
+      "size": 757,
+      "sha256": "d0cd6c557cb99924e13723aca58ab8dd6f691e63aa87893a82d5896bca4d2e37"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_03_ca_senna.png",
+      "size": 798,
+      "sha256": "219dc0335f077c92e5fe11c6160798df414889eb25f733a5e9fc8c4e6356bc09"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_04_ca_almond.png",
+      "size": 731,
+      "sha256": "3b9d625600ead4f6079b7d5ec80988094c4801e6905cc2370647b9379e081fda"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_05_bl_espresso.png",
+      "size": 674,
+      "sha256": "0a6a5365f6ce612002bf559e3c465164d6d4af922e466d99928c33a2588d4f96"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_06_bl_dark.png",
+      "size": 613,
+      "sha256": "6141f6c545cadd5cee226dea1bceade67553000a5b67df6cb7dc7b294c142e6e"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_07_warm_ivory.png",
+      "size": 842,
+      "sha256": "ac19b52aac9b61716dfc9aff1f6a232e7a5da06601ff49d214fddf838aa1d266"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_08_beige.png",
+      "size": 935,
+      "sha256": "0d5457b0ecbd7c7a5f8c54b49c44fedc9dff7c41d533d711b3690d91c3436e62"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_09_amber.png",
+      "size": 792,
+      "sha256": "a63f37dbef3608a320ccd4fb27a4686bd677070ed70a5da41a5a701b45482d33"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_10_honey.png",
+      "size": 763,
+      "sha256": "5460d4612054571214815c3ed8843ec39ac54d73244258173eff550ba8b148b1"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_11_band.png",
+      "size": 766,
+      "sha256": "f9f5d6114ae73ffd575279acd472d983e2ba288645ca58aa98c81658c24f5da2"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/ccthumb_12_umber.png",
+      "size": 777,
+      "sha256": "567cd130748ca586600c336f2e9cab157fb57bdea494465642072b2ae9167f10"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__01_Brown.png",
+      "size": 2458,
+      "sha256": "8201c43087bbbdfd16fca8603c86ca1be8530b457498c24f63a4c6ea73beafa6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__02_Pink.png",
+      "size": 5906,
+      "sha256": "080f31b5489838903e56b9f90308560dd7b605446699d65da3af0169200121ca"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__03_Red.png",
+      "size": 4629,
+      "sha256": "45d6518eaaebd6209d8a27b377c5ccb0e126df64d251360b262d7accef0d61a8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__04_goldenbrown.png",
+      "size": 3123,
+      "sha256": "b6abc081a0d68116e846d4c5c438231a5bb734e49b2a3490c7a6c29fb2d4b0fc"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__05_peach.png",
+      "size": 5820,
+      "sha256": "dca18348333345798a2311e82c48483deef628522b448336c168ece3cff2159d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__06_raspberry.png",
+      "size": 2719,
+      "sha256": "800480d2ef2b39c66ea1bb5b5b8185f5f9dc8157376e560f0eab7a44a8f49c36"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__07_magenta.png",
+      "size": 4304,
+      "sha256": "e1509e2dbcf92ab2b273fbb2e70872494c32ead0f8b7f7855cd26d235cbf8bba"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/cheeks_color__08_green.png",
+      "size": 4897,
+      "sha256": "b1c032570a91c489772da9941fecf77053b112f42dbc7b9a911fb2ca50ee63e3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/freckles_01_black.png",
+      "size": 3220,
+      "sha256": "f3a9ef6e6907949f34b1308b72dbaca2c14404ea9f2ee66d6d9cc0ff6975a52c"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/freckles_02_very_ligh_brown.png",
+      "size": 7346,
+      "sha256": "4bc4550d48592e9de57b185599063b600a2ed46478b1b8e1844396a0ea0cf86a"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/freckles_03_light_brown.png",
+      "size": 6956,
+      "sha256": "0df469a2be68b43504d2a0d73eb576769a69aa57844ab22acc707a9b1cbc994f"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/freckles_04_brown.png",
+      "size": 5624,
+      "sha256": "6621567ad071f79e9468d3dbbfa566d8c7cfd967e2dc9a0c1f12d6babe3484b3"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/lips_color__10_peach.png",
+      "size": 8471,
+      "sha256": "948d8daafd1eee40f1724aecda5f1c5350988b067092754ef7e0b863514f97a8"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/lips_color__11_burgundy.png",
+      "size": 3154,
+      "sha256": "f7c123e8b4aa055b82cd3a03e578fcdec7716cdbe66c94550fafeb53a5406dfe"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/lips_color__12_brown.png",
+      "size": 3405,
+      "sha256": "98ed106ab9ceb6b0ba72e51e95cf75fc57be86b4dd5f2be28d80ece2d2a0a1a6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/lips_color__13_scarlet.png",
+      "size": 4646,
+      "sha256": "67a65af5816c5ad818400118ef119073179ceb40bc3b887ccf7d0792e0e95ddb"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/lips_color__14_pastel_pink.png",
+      "size": 7787,
+      "sha256": "dc7b22a107aca594823a339a4bf84068a056daad41049a7df45eaecec65a42b7"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/makeup_color__10_orange.png",
+      "size": 6500,
+      "sha256": "d61692d9cc0a693faddaf1c559ac9dd6dbac392e9ddc76c924da3fc2d51feefe"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/makeup_color__11_teal.png",
+      "size": 6424,
+      "sha256": "164ee6e045b85fb567f00d131d8abeb24a0061f04b9532af15af992ef57d1b9c"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/makeup_color__12_grey.png",
+      "size": 8985,
+      "sha256": "cb9f521f9d1ecb8aec76c748018f58c079d34a46529349c4fb5a8abf2ae5112d"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/makeup_color__13_brown.png",
+      "size": 3405,
+      "sha256": "98ed106ab9ceb6b0ba72e51e95cf75fc57be86b4dd5f2be28d80ece2d2a0a1a6"
+    },
+    {
+      "path": "resources/system/open77_creator/ui/thumbs/makeup_color__14_neon_yellow.png",
+      "size": 8570,
+      "sha256": "d48b3c646f0dbdb82984a36533d4cd0c3feb2432f0a3f3cd7082f0bc082acda9"
+    },
+    {
+      "path": "resources/system/open77_cyberware/README.md",
+      "size": 8347,
+      "sha256": "6e29780a531307605351d8d1f7fc1f70dd37fd1b3ecbae9ae36136bc90d50758"
+    },
+    {
+      "path": "resources/system/open77_cyberware/client/ground-slam-presentation.lua",
+      "size": 11151,
+      "sha256": "2796eb982959d86a5263784ee83142630a9200afb8f74a63c8230fba804a4477"
+    },
+    {
+      "path": "resources/system/open77_cyberware/client/ground-slam.lua",
+      "size": 24608,
+      "sha256": "1ce37d2bb7bb23237b17e2500a6c68dd842ce2c2223847561b8927a1fb1258cb"
+    },
+    {
+      "path": "resources/system/open77_cyberware/client/main.lua",
+      "size": 44324,
+      "sha256": "181b4bb99d49679b653d0307f79d27e1e6f129e85c28c6f9daff3b3eb3a3076a"
+    },
+    {
+      "path": "resources/system/open77_cyberware/client/melee-prediction.lua",
+      "size": 4249,
+      "sha256": "4e13b7cfee58e187e0437d5768e4e487d38860170a6094914436944ac8eac987"
+    },
+    {
+      "path": "resources/system/open77_cyberware/client/prediction.lua",
+      "size": 15217,
+      "sha256": "b05a255bbd6ba0ec879e92fccbef333d31b9ea2e620628aa1ef55634681a58b8"
+    },
+    {
+      "path": "resources/system/open77_cyberware/open77.lua",
+      "size": 752,
+      "sha256": "32222691af9738d042b210f1f19886d71c519f8868fa0bd6cd3573dc37a6886a"
+    },
+    {
+      "path": "resources/system/open77_cyberware/server/capabilities.lua",
+      "size": 1460,
+      "sha256": "32358a655ec315fdbfd1bb2a1212079ebb64b362d31f8fc63b5d4df41282a236"
+    },
+    {
+      "path": "resources/system/open77_cyberware/server/ground-slam-presentation.lua",
+      "size": 1792,
+      "sha256": "65c09c0b39408ef96828f5e7a1eb58fcd6fe9f2eb86c7e82812869d451e8b078"
+    },
+    {
+      "path": "resources/system/open77_cyberware/server/presentation-config.lua",
+      "size": 2299,
+      "sha256": "d092db1c32e843a6f265b145b3f8155258d7f4a7b1e3365684183b45cf850b0c"
+    },
+    {
+      "path": "resources/system/open77_cyberware/server/presentation.lua",
+      "size": 11224,
+      "sha256": "d066c4f39a7a59e423111a16d27830fc7f1a807c2a3386a2d7984f450950d764"
+    },
+    {
+      "path": "resources/system/open77_dash/README.md",
+      "size": 1952,
+      "sha256": "93738472258f521552ba158e8939b9bfbf9587624e1de569e0d22d880e7ad995"
+    },
+    {
+      "path": "resources/system/open77_dash/client/main.lua",
+      "size": 20827,
+      "sha256": "d5053a159fdbd70550e1d13cec39ad8884bae1ba8083a9aab16dee20425ea491"
+    },
+    {
+      "path": "resources/system/open77_dash/open77.lua",
+      "size": 285,
+      "sha256": "961f24fe149face373d655d7379f2c2ba4d32feebf8b9dff47cc62f23c47da7b"
+    },
+    {
+      "path": "resources/system/open77_death/README.md",
+      "size": 1202,
+      "sha256": "5038557b34d67bd70c7d38f4da19373cf8987c5f950b8b68ae424da3a21b68ac"
+    },
+    {
+      "path": "resources/system/open77_death/client/main.lua",
+      "size": 1332,
+      "sha256": "1be447bdfe81c3ef1e6ffd50a26de3732aa7c7f8b12734440a8d5924f7fa2c9b"
+    },
+    {
+      "path": "resources/system/open77_death/open77.lua",
+      "size": 182,
+      "sha256": "5f87a0316e7d6e7217d4b2b9b1cba85a9888191551728f5d5c954d4dfe6a0224"
+    },
+    {
+      "path": "resources/system/open77_doors/README.md",
+      "size": 2069,
+      "sha256": "be84b93154cc2f5464dff13600bc1ab60b592e790394331a8b8a9557a3f9fb4d"
+    },
+    {
+      "path": "resources/system/open77_doors/client/main.lua",
+      "size": 11099,
+      "sha256": "d614303a9fc7b110f537b54d8e067880bde8bec83d0490f3ee2c08b3fcc95b3e"
+    },
+    {
+      "path": "resources/system/open77_doors/open77.lua",
+      "size": 520,
+      "sha256": "783e733eb2464284bd7e0afbe801d8df6d39d7c8192794b6cbd75e567d409e7a"
+    },
+    {
+      "path": "resources/system/open77_doors/server/authority.lua",
+      "size": 39122,
+      "sha256": "467465c450b67b2c6c4fb31c43fb7c3933985a3264b368bb39df80adc24eef13"
+    },
+    {
+      "path": "resources/system/open77_doors/server/main.lua",
+      "size": 8624,
+      "sha256": "a1a39c44e665a715c3e4114618e7a600995b3efb6da220d8a1f4e920daac856f"
+    },
+    {
+      "path": "resources/system/open77_effects/README.md",
+      "size": 1829,
+      "sha256": "61e53a3ee28b3c8e294faa3b05eac52e7993631ad270a2abeffdd1b6bb003d54"
+    },
+    {
+      "path": "resources/system/open77_effects/client/main.lua",
+      "size": 24818,
+      "sha256": "710321091ae1e8364aa0611b8c327fa2a9fe2315566f142fd55b47aba97db9f5"
+    },
+    {
+      "path": "resources/system/open77_effects/open77.lua",
+      "size": 231,
+      "sha256": "d923e8345ac05ce7fe7b688a91f816b9a94a57df8776fd2a92bf62aab0c36362"
+    },
+    {
+      "path": "resources/system/open77_effects/server/main.lua",
+      "size": 7931,
+      "sha256": "92233888f1dcc58a15d951ecaeb068390953db40414a7089a82be255f52da1e9"
+    },
+    {
+      "path": "resources/system/open77_elevators/README.md",
+      "size": 1556,
+      "sha256": "825fefa4e0a4167ffa10d9c25d2ea70457a3f66c5a5d1f65862aa7064d3262ce"
+    },
+    {
+      "path": "resources/system/open77_elevators/client/main.lua",
+      "size": 4907,
+      "sha256": "b4d0dafb1e6c2787091ebbf25991eb1e804776d71a370a558ac307d708efdecd"
+    },
+    {
+      "path": "resources/system/open77_elevators/open77.lua",
+      "size": 295,
+      "sha256": "e23f021abd2255fe72b754662dc0c7db884e226df9e9b6a5eed1f541d5e75ed4"
+    },
+    {
+      "path": "resources/system/open77_elevators/server/main.lua",
+      "size": 11640,
+      "sha256": "3e332ad34fac062680db2afd4a86107dd24e21cd5f4793a6eeca3fe42ad83f28"
+    },
+    {
+      "path": "resources/system/open77_interactions/README.md",
+      "size": 7161,
+      "sha256": "ca4b631abc5d2151c1c4a4bf52b81146479f6a219690d5b657b82d8818efbf85"
+    },
+    {
+      "path": "resources/system/open77_interactions/client/main.lua",
+      "size": 154150,
+      "sha256": "07e11bc5ce77ac79dd30749547f410998252c9a624db74a41fcb591f54ded05c"
+    },
+    {
+      "path": "resources/system/open77_interactions/open77.lua",
+      "size": 1958,
+      "sha256": "827a14293399fa4a828aae6f206572a54ddc318536b54b5e36d4359f88089107"
+    },
+    {
+      "path": "resources/system/open77_interactions/server/main.lua",
+      "size": 24998,
+      "sha256": "17ba2c5242d5741db78eeeb9e199c86e73219a8154799831eb542d0f686bea41"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/app.css",
+      "size": 9168,
+      "sha256": "ea3b8005dc54a1c2fe6be8acd538047591bcf55b51e21359620a31527bddefdb"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/app.js",
+      "size": 6479,
+      "sha256": "2ce31fecc7df1acf6410cad33b636fb977f6064b5bcfa17e6b3d2d3ae4deff40"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/index.html",
+      "size": 390,
+      "sha256": "09f167bae13cfa2d68efad6723bc8a800da1b75031863ba3a746213ce0abc677"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/marker-arrow.svg",
+      "size": 294,
+      "sha256": "35b83a338b723c3fd3383d3f8410618d3653c0f78a7758e79910ec17a6034c81"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/marker-vehicle.svg",
+      "size": 1497,
+      "sha256": "5f11da50cd0d2b4327f4ad5cfc80fc96f54216bbaad0acb1d86dd7ea063ff0a2"
+    },
+    {
+      "path": "resources/system/open77_interactions/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_nameplates/README.md",
+      "size": 3122,
+      "sha256": "830131b40fd10b72cfcf45908a78d535c45bb3f30a8808fd01b486c5baf7f77f"
+    },
+    {
+      "path": "resources/system/open77_nameplates/client/main.lua",
+      "size": 6012,
+      "sha256": "93498117de450c7cdbfd13dad3a2789b8f9c586742470730862168bb8b16b331"
+    },
+    {
+      "path": "resources/system/open77_nameplates/client/policy.lua",
+      "size": 31456,
+      "sha256": "e96d6605935fdcba3b6b96031390a2c33d78439d29d0f81cd11dfe77f5ccd556"
+    },
+    {
+      "path": "resources/system/open77_nameplates/open77.lua",
+      "size": 2395,
+      "sha256": "264ad9687b8c76e53808e2ef9b516a4205a82a0236d091d9c3114153929f06cb"
+    },
+    {
+      "path": "resources/system/open77_nameplates/server/main.lua",
+      "size": 7208,
+      "sha256": "08294f33f04ee1e518a9f778a056f73e8a8c632a7ddc238f39bd72d9ba9ba6a2"
+    },
+    {
+      "path": "resources/system/open77_nameplates/web/app.css",
+      "size": 3042,
+      "sha256": "78242726fcc86ebf780bd745d3c2cd1a9a61bb5844cf488bad55284f02b7f57c"
+    },
+    {
+      "path": "resources/system/open77_nameplates/web/app.js",
+      "size": 2066,
+      "sha256": "d3d9c59c66490a42387aca1434b1d974a9ffb4d477e4fafbec095bd4ffedbcdf"
+    },
+    {
+      "path": "resources/system/open77_nameplates/web/index.html",
+      "size": 387,
+      "sha256": "e123e89ac200ea2f7e41da311d691b88d084b588e602cfb6e15b264817911aa4"
+    },
+    {
+      "path": "resources/system/open77_nameplates/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_notifications/README.md",
+      "size": 1020,
+      "sha256": "721f63425035b5fa4944ba0033d24325b25be4965f7d5d81bb25edf2aaa5c585"
+    },
+    {
+      "path": "resources/system/open77_notifications/client/main.lua",
+      "size": 13924,
+      "sha256": "4ae34b864717881b36120ca1099fa81588b6e46dbd768afc151273a076ec240b"
+    },
+    {
+      "path": "resources/system/open77_notifications/open77.lua",
+      "size": 442,
+      "sha256": "37347e16f47855b3ec447dbd52272867fd3959e78e537ab29843b462e143e3e1"
+    },
+    {
+      "path": "resources/system/open77_notifications/server/main.lua",
+      "size": 1213,
+      "sha256": "8fbdf17da804268a243f06ea30e13799e58262c6ab97ad0af3dd8bf408aeee14"
+    },
+    {
+      "path": "resources/system/open77_notifications/web/app.css",
+      "size": 6035,
+      "sha256": "222f224974a9ada06531ba29d87c1acfd5a3d4639f3f7fe29a66a89a40a2a61c"
+    },
+    {
+      "path": "resources/system/open77_notifications/web/app.js",
+      "size": 3576,
+      "sha256": "99af80a0983c2e53734f12ab7e8cc759232ce6fd0eafc016ac041283afa3ef23"
+    },
+    {
+      "path": "resources/system/open77_notifications/web/index.html",
+      "size": 393,
+      "sha256": "68674e51ed05ef70175d1a7b999ce154ffb3444abebfff6ba71e6a25903e9a8e"
+    },
+    {
+      "path": "resources/system/open77_notifications/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_pause/README.md",
+      "size": 2374,
+      "sha256": "461bf2d6236706699d0b22d697a3131d2b36fe98932c832e3aa9a85a010c0747"
+    },
+    {
+      "path": "resources/system/open77_pause/assets/open77.png",
+      "size": 371157,
+      "sha256": "bb1416ea7f1ddebf3ffccee87b1d47ed7f386a7c7db03d044cef829d0668a1ab"
+    },
+    {
+      "path": "resources/system/open77_pause/client/icons.lua",
+      "size": 3896,
+      "sha256": "35bcc3e5d6e1034d7ee1b83f7dff5a14850236c886ba9d312c2d52561e461192"
+    },
+    {
+      "path": "resources/system/open77_pause/client/main.lua",
+      "size": 55272,
+      "sha256": "128c9f32e4e6f4a30f448b6fc727afa3f9ddc3702b7655aa0f65ef08e89c2aa4"
+    },
+    {
+      "path": "resources/system/open77_pause/client/native.lua",
+      "size": 45101,
+      "sha256": "301f57523440c2127ac4240965bf335fb35dbb70938280542a83d2a552671718"
+    },
+    {
+      "path": "resources/system/open77_pause/client/ui.lua",
+      "size": 60270,
+      "sha256": "e922cb98b2478f348671e49bd668b25a37a45abff47c368b29730f779e340a02"
+    },
+    {
+      "path": "resources/system/open77_pause/client/voice_setup.lua",
+      "size": 4986,
+      "sha256": "69b3282f5d41368e55d7592d5952b7f0d2c67e225d4cfd34af5ff253fe779742"
+    },
+    {
+      "path": "resources/system/open77_pause/client/web_audio.lua",
+      "size": 2045,
+      "sha256": "430eafaf93b57d1f6dae8a8ea25d88dc59f65b8891ce71861c0c25677e42e1b5"
+    },
+    {
+      "path": "resources/system/open77_pause/open77.lua",
+      "size": 1060,
+      "sha256": "4c6d60ac8ebd048e951de438ed7740a5182d28720215aaa1dde54a362ed1ff54"
+    },
+    {
+      "path": "resources/system/open77_pause/shared/strings.lua",
+      "size": 9363,
+      "sha256": "4eb4b4d5527737330e00d97f34c297ebb06b36c4215f85e462a92e66edebc85d"
+    },
+    {
+      "path": "resources/system/open77_pause/ui/LICENSE-LUCIDE.txt",
+      "size": 3251,
+      "sha256": "6fc5b7332939dd5c61af3a5f97450f7bc05d4a396dd0bc21ac341716b3b05096"
+    },
+    {
+      "path": "resources/system/open77_pause/ui/open77-wordmark.png",
+      "size": 38383,
+      "sha256": "948412f355a4463edc78cf6a6a791ba303054e50be9344af8b6bdbf002533242"
+    },
+    {
+      "path": "resources/system/open77_pause/ui/pause.rcss",
+      "size": 23741,
+      "sha256": "ccf2936091d46a080a36224bbe85e1c36cc6749c65c216d09c452e1ab5706d18"
+    },
+    {
+      "path": "resources/system/open77_pause/ui/pause.rml",
+      "size": 4783,
+      "sha256": "87c39bfea1713dd21102ad7c579e2ecae14c546af1fa2046de8aa0536ba5093c"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/README.md",
+      "size": 28267,
+      "sha256": "bac027c149613cc88f2d30a45729b496c0736dbf63af79cc359f686a349d0845"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/client/main.lua",
+      "size": 329,
+      "sha256": "b67db5b845129bd586574571f2c7a73771766157e70b8e5445f8cff6ed50b979"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/open77.lua",
+      "size": 1020,
+      "sha256": "0decee6418a3013526598c2ed31a0851d137bc2f4717f0dc17c72d7ed36cff8a"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/config.lua",
+      "size": 10265,
+      "sha256": "0ff0b84df7dc94c168aad271b4d10f6eb4c24b49486f80c688718edbf04fed3a"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/crowd.lua",
+      "size": 70106,
+      "sha256": "50728bc2ecd767154d1f9959d237b01d3d6bc3505bd2a67bc13f79acd3f7433b"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/crowdsets-generated.lua",
+      "size": 817311,
+      "sha256": "2fbc7633df0d495dbfa310a119d7096bade2859762c489fd5844bd4e31b5e785"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/crowdspots-generated.lua",
+      "size": 3035985,
+      "sha256": "0c62db357b5a7997f941e9d784b236d333e3f36d6ac566af975aefe1e4642b39"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/exclusions.lua",
+      "size": 3936,
+      "sha256": "ffa9103f8b179ad82c2f65953dc4f1d210d93036f62b38d2fb317497b6d5ae2a"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/lanes-generated.lua",
+      "size": 1002373,
+      "sha256": "a2cee2990eede05e2e6b67f6f653b74e188e7a2c7a377b69d9c663628f3a18c4"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/lanes-points-1.lua",
+      "size": 1772616,
+      "sha256": "ce84d6d45bb6b59d4ecbb00078c7120ed62d6701a51a212d2f577d80934d893d"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/lanes-points-2.lua",
+      "size": 1760223,
+      "sha256": "e31352d41d14841c90a81a92570a43b7be5464dd5c4ece7bc0335b51085ec5e0"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/lanes-points-3.lua",
+      "size": 1151841,
+      "sha256": "fc9d7ebb669aaf3702cca3c36675dfff4aaafe335f1d0f94c125dfc84a91a218"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/main.lua",
+      "size": 21494,
+      "sha256": "040e50882bd949b5d5dc0f8273edf80d1908f6a63fd68047b0b9ee7d17b23dc7"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/scheduler.lua",
+      "size": 49869,
+      "sha256": "d99816d22fce79ba5fa91ab94202ea5f1b655daf43990858a758cc68226a51d8"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/seatguard.lua",
+      "size": 6922,
+      "sha256": "f3dd59acae146ad80f0f57ec37bf1dedde21270bd6a82c55338c3052a614ee3d"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/spatial.lua",
+      "size": 11433,
+      "sha256": "669b83913d5d637fdfbe1c9782a18dad09382cc6771cc6079841dffe8687d818"
+    },
+    {
+      "path": "resources/system/open77_pedestrians/server/spots-generated.lua",
+      "size": 3645015,
+      "sha256": "dc96096d08e95b182c469012870111d31bc830ea502cdb5ca0b1ce1252a88219"
+    },
+    {
+      "path": "resources/system/open77_perspective/README.md",
+      "size": 1939,
+      "sha256": "de9fb7d3bfd92f04bf03a736d4790a15bda0dbd1601b72905561cce05e9e7f6a"
+    },
+    {
+      "path": "resources/system/open77_perspective/client/main.lua",
+      "size": 11466,
+      "sha256": "ae9b35084f4b8aef460bacf42214cde220c5e36793cc1566d17f00e52a75f0bc"
+    },
+    {
+      "path": "resources/system/open77_perspective/open77.lua",
+      "size": 734,
+      "sha256": "34a17a15f1c7adefe4fcf5db41017ddfefdf8af23773f934bfc1890973abaa8f"
+    },
+    {
+      "path": "resources/system/open77_perspective/server/main.lua",
+      "size": 2930,
+      "sha256": "c14b9f900ff04bd3a2b723f2a96d8a87e867ce913256f0144bc6faad15f523d9"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/README.md",
+      "size": 1915,
+      "sha256": "a67c1d7aa15acfc4c5cdc485dd084455cdf3d7ca4fcd5f6f7b3f02a5a82434ed"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/client/attachments-controller.lua",
+      "size": 6335,
+      "sha256": "980992b7c41899c8f10a1341500700e4bd30272382d1af5a6d14833ae7545079"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/client/attachments.lua",
+      "size": 926,
+      "sha256": "4ae06197480906b31841265bee4c0c3742482c951d876b036b824d1139e67866"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/client/controller.lua",
+      "size": 9429,
+      "sha256": "627fde40910657f54b82d4f05ae71951e72039b1b66a4268f440afc73dcf7b05"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/client/main.lua",
+      "size": 7240,
+      "sha256": "a5bac2ad9dbe1fdfd7a9a98a982675a40820f84a2a3029f278f04eab610e19bf"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/open77.lua",
+      "size": 428,
+      "sha256": "bd9c8e8ce8c6bb77015cd4ee8cdecffa4ca581bac0b19bc84722be34cb8ddee3"
+    },
+    {
+      "path": "resources/system/open77_player_interactions/server/main.lua",
+      "size": 785,
+      "sha256": "e03cb9e9dc26fef84255c41a3d8e630683c37019aa8a5e5962359c1ec14d500a"
+    },
+    {
+      "path": "resources/system/open77_prediction/README.md",
+      "size": 5407,
+      "sha256": "2c78a9ee2ca9025a792751567410a244a942fe695d2cb8fff9d7102986e5bfc1"
+    },
+    {
+      "path": "resources/system/open77_prediction/client/main.lua",
+      "size": 6811,
+      "sha256": "a6d46c4646d7566aa578760b113e42559136ae56be9b87906c4ca36ac44c4f47"
+    },
+    {
+      "path": "resources/system/open77_prediction/open77.lua",
+      "size": 2282,
+      "sha256": "a515b682603152c0dfc71fd55b52cb7419be89fd1a9fdc39a5003197bc35cd8d"
+    },
+    {
+      "path": "resources/system/open77_prediction/server/main.lua",
+      "size": 20599,
+      "sha256": "f6be2011a80d1941c960f98bf83de2681046b1e3e534f6759e86e4beefbd528e"
+    },
+    {
+      "path": "resources/system/open77_prediction/shared/policy.lua",
+      "size": 4904,
+      "sha256": "d912002243d3946cccc3bff8a8d2285a314ad205cbcaf92d62d3bffa9ab2bb1d"
+    },
+    {
+      "path": "resources/system/open77_prevention/README.md",
+      "size": 1524,
+      "sha256": "4e1bc148c51b76bc2568435938d87fcdecc68c21b8276d8b6e291cb3e1127792"
+    },
+    {
+      "path": "resources/system/open77_prevention/client/main.lua",
+      "size": 2613,
+      "sha256": "aef7eea946ec5104e5fe518dd8156cf8bdfb03b107de9f2366b254948e4cb562"
+    },
+    {
+      "path": "resources/system/open77_prevention/open77.lua",
+      "size": 204,
+      "sha256": "a39e340be0b953328a100277291ca4fddc127d1df45159f5473ffd46977177fc"
+    },
+    {
+      "path": "resources/system/open77_props/README.md",
+      "size": 1921,
+      "sha256": "249eaa4e8755592c256e0828c5a1cfb7ebebeba90b2678c4808ba8f61c03e9d7"
+    },
+    {
+      "path": "resources/system/open77_props/client/main.lua",
+      "size": 8678,
+      "sha256": "05215dcbde2362d4d2ad8bd5b364d0e02b899f8d35322c9b463fbd7e481eceb5"
+    },
+    {
+      "path": "resources/system/open77_props/open77.lua",
+      "size": 795,
+      "sha256": "a4c3400f68c8f73f7fe54e08c22c5de7faa00146f6b2765658dd6e5fce9fa34b"
+    },
+    {
+      "path": "resources/system/open77_props/server/main.lua",
+      "size": 24064,
+      "sha256": "4c4172e3e20253719a43528c32bb0b9dbbbe5ebf8148b45be5f2f245850d9e2c"
+    },
+    {
+      "path": "resources/system/open77_props/server/persistence.lua",
+      "size": 13865,
+      "sha256": "35249ea366fe4d9bc7783fabc7a879fe92627f09bafe2c95410224a7c889c9f9"
+    },
+    {
+      "path": "resources/system/open77_quickhack/README.md",
+      "size": 1757,
+      "sha256": "1d8cdc62837957520f52de12f3cbecbc173db596f5a0895c72fbef8d1e129108"
+    },
+    {
+      "path": "resources/system/open77_quickhack/client/main.lua",
+      "size": 38120,
+      "sha256": "79461e9468db8473035facdde72aa2ff5957a5caf8a4aa2f83be5e399f0ca7da"
+    },
+    {
+      "path": "resources/system/open77_quickhack/client/ui.lua",
+      "size": 35957,
+      "sha256": "9dec996cc1fa7eddd7d93507fbf965621535c6748e457dc94438212a6f4b23bc"
+    },
+    {
+      "path": "resources/system/open77_quickhack/open77.lua",
+      "size": 1445,
+      "sha256": "28bf4171f7ae34aec0f123efc6df7391621045e588012e890e3979f8b42c3edd"
+    },
+    {
+      "path": "resources/system/open77_quickhack/server/examples.lua",
+      "size": 6224,
+      "sha256": "a84c85f270de00ac3e4d7ccc7971293baaa9d5234590d3ae6a9596b43ca6e4f9"
+    },
+    {
+      "path": "resources/system/open77_quickhack/server/main.lua",
+      "size": 34965,
+      "sha256": "5f0db8af2900e6acddf6a9f4ed713fa56d5d17a4b8772a7a7e175ad2a7611508"
+    },
+    {
+      "path": "resources/system/open77_quickhack/shared/config.lua",
+      "size": 3435,
+      "sha256": "9e6c69d1ad4c1c972dbd3f436da9766bcce42a06420d02a16398b12ed83c173c"
+    },
+    {
+      "path": "resources/system/open77_quickhack/shared/presets.lua",
+      "size": 5696,
+      "sha256": "e475d75c79f54cc4db22f45e9cd873d5e912745e91df3e5e6e7a71be06e4f8ea"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/blind.png",
+      "size": 3001,
+      "sha256": "6b24fc3354771f71c4a73fd02fbcab2bbc92808843b26faa6e23d2970f2e786e"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/breach_protocol.png",
+      "size": 2240,
+      "sha256": "d64e9875d048f2a7f4de9e53e894689176691ced314d1e239c9581ae23daa815"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/contagion.png",
+      "size": 3089,
+      "sha256": "a2ecf6cd904fbbd547583ad3add0b73f7e2760280c6a8f4c30ab33161c41a626"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/cripple_movement.png",
+      "size": 2508,
+      "sha256": "fe0510cf0cecc0e479a3d6b537133ff55e6cebf9c73713ea2f1b65da2cfedacc"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/cyberpsychosis.png",
+      "size": 3730,
+      "sha256": "3532f6905b2c7fad68012a6ee32ee652d72cb5314deb92dfd87db8136f6462de"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/data.png",
+      "size": 1311,
+      "sha256": "5d399245c8ef46f3a46a30505d4165aafe806d1a778884345f3bb9ffce7de5ff"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/detonate_grenade.png",
+      "size": 3117,
+      "sha256": "552c63d792a1721574a2ca38b0ade140780def41082a4f4dfe8e8d780eb31850"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/distract.png",
+      "size": 2215,
+      "sha256": "4b1eac958c0c7f1e7b1b42f57015cdb59a53845d5202f52fd42001a2cb579251"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/generic.png",
+      "size": 2095,
+      "sha256": "3f16eaa0b7c67886a0031be6b9cf7ce45b3cd49709c4f761d15f9ffd341892e4"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/malfunction.png",
+      "size": 3674,
+      "sha256": "b2b97f697a354acf257a66127833cf27dc066eb13d4c9b6f6026a668b833f009"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/memory_wipe.png",
+      "size": 3123,
+      "sha256": "cd11432a211a101aefd305023ce8c3dc2928df3364811f25d363652baee908c2"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/overheat.png",
+      "size": 3764,
+      "sha256": "1942e97d7a0d5878cdd106a2aa46bd53e8b5e53280c453a3e42b19ab20e1bdbf"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/overload.png",
+      "size": 1987,
+      "sha256": "23fd07e8170bc2ac8ee24252fcdc3c2007b95f5465f9edd1a9ac48e8bdb600ec"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/ping.png",
+      "size": 3770,
+      "sha256": "481b681c4373d18c3da736b78a986b328ecaa6b840fc48360c40464f860e9c80"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/ram.png",
+      "size": 1319,
+      "sha256": "a91415136ad4efee0d9b22b61fc09b0b9ad001cc3bfde91dc0b1176a691afda1"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/reboot_optics.png",
+      "size": 4496,
+      "sha256": "472b29b207ceea5236f3276c41233da5ab395751b1619fd13bf9dc0614b59806"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/request_backup.png",
+      "size": 3881,
+      "sha256": "c3e3a85218f89f098022d353fbeb2879c4812bc82d536952f490eb8c59b204cc"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/short_circuit.png",
+      "size": 2317,
+      "sha256": "da1d021540ae05750e78332920e69ea347c6efd1f5313b787ca054d441b2fcb4"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/sonic_shock.png",
+      "size": 2365,
+      "sha256": "819f9901f787ec80608a7812dc03eeba2edc501456b53c35a3d419f1b90d08f8"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/suicide.png",
+      "size": 2657,
+      "sha256": "f4a7040de44ffb6b5f72a38c862465f8cf2db07137249bba54320f19bda41143"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/synapse_burnout.png",
+      "size": 3686,
+      "sha256": "91b327dc3d83be6e927b446e65bdaefdae969ff8d718e8f00e252232d184c9dc"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/system_reset.png",
+      "size": 3104,
+      "sha256": "297d532f7ff9017d1a5a003c48fb139f103d0508dbc33eae285f3d3b096248be"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/takeover.png",
+      "size": 3324,
+      "sha256": "20f714fc8b5bf49d491bf5543509ae246b7bae824df3db6344bea606ba9580db"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/icons/weapon_glitch.png",
+      "size": 2774,
+      "sha256": "e5d9db9dec102c1541b36106c2485ab459f42b55df41f1d101ff3a04ea51b0eb"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/quickhack.rcss",
+      "size": 24179,
+      "sha256": "f31395de63f376d6f3a6ba05fdb6dcaf46fd61f5428b8c73bbec591f89320b86"
+    },
+    {
+      "path": "resources/system/open77_quickhack/ui/quickhack.rml",
+      "size": 7553,
+      "sha256": "8433ff1be7306ac821ab96afbab630bf3949e67a94aa895800f3dee54d5d985c"
+    },
+    {
+      "path": "resources/system/open77_reflex/README.md",
+      "size": 2096,
+      "sha256": "8f273f8a5f81384d3a354a7fc5644ac167cabd2ff24fc64a2c71dbe7325adfcc"
+    },
+    {
+      "path": "resources/system/open77_reflex/client/main.lua",
+      "size": 17872,
+      "sha256": "03666a1cca419ffe84d77368c3e478db902fc5d38d7cc4122306740b8f84d0f3"
+    },
+    {
+      "path": "resources/system/open77_reflex/open77.lua",
+      "size": 371,
+      "sha256": "adadb6722f9dcf2b07b132b9eab7a031a9795f75e058ccdc09f4a3d05590ad26"
+    },
+    {
+      "path": "resources/system/open77_reflex/server/presentation.lua",
+      "size": 14166,
+      "sha256": "fa5e8c54017611988ae196d3011a6934bf5900ced0133c9d3feb446b4e39ad6c"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/README.md",
+      "size": 2100,
+      "sha256": "bf4048a8684828465e2034606611eef21c0f811451d76a46e37cb80cb36c0919"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/client/editor.lua",
+      "size": 94395,
+      "sha256": "7546bef78ef5147ad3de15f09c39019b944f8a66c94ee7bd7518faa41ca51bf3"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/client/main.lua",
+      "size": 20395,
+      "sha256": "d9f627029e5a88737cbe49d9143a36e0f5175d08abf33a9a2aacafe013f65ce7"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/open77.lua",
+      "size": 1861,
+      "sha256": "33cf3a4e033167950fa8baeaa9bf1b93595f4c609dbfe7cd6fc0444ea103c7d7"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/server/authority.lua",
+      "size": 87440,
+      "sha256": "dbc5b45d32f280830b81b340cd08bd4c7ab071a57942beb7660144f72010ec9e"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/server/editor.lua",
+      "size": 56331,
+      "sha256": "de514c9e1791bd082610a9502e0b854670dd01135fc3642945d384c82b3b60ae"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/server/main.lua",
+      "size": 22289,
+      "sha256": "401ff869f0f18fc2ddf7d53e67e8393daf8a787f51bad98025d507142d5a970a"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/server/watch.lua",
+      "size": 15610,
+      "sha256": "ed94049854bb6208f002b4e0d5dc0cc62377adeaed893bb304fb7007711415b8"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/web/editor.css",
+      "size": 9873,
+      "sha256": "de1cb9eade444cda114fc657c126e9640d06939d47f3bc666084e495cd116d8b"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/web/editor.html",
+      "size": 9285,
+      "sha256": "a545d6a8cf19803f69101dc9b11c890580118b2bb09e9c3dbdfc9d4c60f8afc2"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/web/editor.js",
+      "size": 36743,
+      "sha256": "5abe7115edadb5ac33cdda076004ed9de2235cc2850bacd6ba100f1cb0477db6"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_remote_camera/web/view.html",
+      "size": 568,
+      "sha256": "f60d72b18927e2ecbd5b358da3385c4b60a7b4cfa3e019d0cae798f4c89948ba"
+    },
+    {
+      "path": "resources/system/open77_scenes/README.md",
+      "size": 1218,
+      "sha256": "980b64bf79328e0c1c8df7559279dd6f30b1c9924d454488d10d2b348eee7101"
+    },
+    {
+      "path": "resources/system/open77_scenes/client/main.lua",
+      "size": 8048,
+      "sha256": "f76dcf9441c037e185fc611219d95f6070e1ee3f417eb195b1a211efca78ee03"
+    },
+    {
+      "path": "resources/system/open77_scenes/open77.lua",
+      "size": 1909,
+      "sha256": "4e8fed78fe33d3d4843309e3b06d78d052aa9e1e6e9d322630f8cb73de828ea5"
+    },
+    {
+      "path": "resources/system/open77_scenes/server/core.lua",
+      "size": 17839,
+      "sha256": "f4f6c44335d03f405d7a60492ab4396ad6818737495e5d0c441c06dac36e1b05"
+    },
+    {
+      "path": "resources/system/open77_scenes/server/main.lua",
+      "size": 13743,
+      "sha256": "dc1c56755acbf48fa41bec144d4a25534d70f5e7b1d18c66cef74b9bace1507b"
+    },
+    {
+      "path": "resources/system/open77_scenes/server/spots-generated.lua",
+      "size": 10144,
+      "sha256": "437397b323425389976dab361ffa89579c362efc38d2c36b6ca6c07c6c5994e1"
+    },
+    {
+      "path": "resources/system/open77_scenes/shared/scenes.lua",
+      "size": 8729,
+      "sha256": "e3decc4972d0bae8116c840dfa6bcdfe91bc5df8124a72b82bf7b8305681abde"
+    },
+    {
+      "path": "resources/system/open77_shell/README.md",
+      "size": 3072,
+      "sha256": "def86b5ce9283b04b8c45d323535430fea4978c2c56405edb740dcf0bda346a8"
+    },
+    {
+      "path": "resources/system/open77_shell/audio/lobby.mp3",
+      "size": 1861851,
+      "sha256": "17a87a22f210b4696fb9299aaf45743963db77ce824776919e7e0bd497eaab80"
+    },
+    {
+      "path": "resources/system/open77_shell/client/main.lua",
+      "size": 64781,
+      "sha256": "e846767daf56940d103744928fd8dcad4df068d314dfe0b03520f37050aba64d"
+    },
+    {
+      "path": "resources/system/open77_shell/client/ui.lua",
+      "size": 73456,
+      "sha256": "856bc802738a3641c2b9259c3cc9f1a8d10b8570eaf7a93c33d3253631dd99b3"
+    },
+    {
+      "path": "resources/system/open77_shell/open77.lua",
+      "size": 877,
+      "sha256": "8b4f5c85f583ac3f023e87560f348ad36a611f4cba97b820943ff32f31c567fc"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/SOURCES.txt",
+      "size": 1863,
+      "sha256": "4a82078908e92d3da713ed791a7b44eda89cacdc03a46debe226af8c95de48c6"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/art/art1.jpg",
+      "size": 517289,
+      "sha256": "dae9b61be9944405e85949ae6e6cf01605070c015df084099a6aecacb43735c0"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/art/art2.jpg",
+      "size": 233945,
+      "sha256": "ca136bd6a4ff0201f91f5219066af6a4f9e3b8f1d75592fd47b8c59ff1bb4430"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/art/art3.jpg",
+      "size": 517473,
+      "sha256": "17f66cb6c1e8b5e32a764bcd7a1ca7b67ae5ff4d418a1ee6524737ddea59745b"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/art/art4.jpg",
+      "size": 437806,
+      "sha256": "06513d85eef21bae492621fc447dd0a3e704eaa060d99fdb60c9e4fa2e8b04e9"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Druk-MediumItalic.ttf",
+      "size": 74444,
+      "sha256": "2631f5a0e8739123a5f5ba183c404f383e7249843445f851df7267fa4539e127"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Nippo-500.ttf",
+      "size": 34028,
+      "sha256": "63e8d29d1b141da1bb6e47adec3a2491bb1057125a1156e6f97fd6945df2ce03"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Nippo-700.ttf",
+      "size": 33980,
+      "sha256": "b4fc8bfc5056544cba44a678ad54b83b107704b958c0dcb9d3ba82506ba3b754"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Satoshi-400.ttf",
+      "size": 77144,
+      "sha256": "9f135b92b65d7f2fe2db393156e3d2e903ce4a86ccc1b54a64adc35cf9ec8bb5"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Satoshi-500.ttf",
+      "size": 77152,
+      "sha256": "9f5df884c1a47c4fd79b220e803cd4efc491f88c2541042b7329a5e7a94b03be"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/fonts/Satoshi-700.ttf",
+      "size": 77152,
+      "sha256": "43a55a385b78581fc3913b07770d0cf824436d7a8c58fe01b9e4ab18e371aeae"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/shell.rcss",
+      "size": 22741,
+      "sha256": "d5289fcb3988f6f36c77408367b9afcab57da8788aba8ee994bd48cf061e47bb"
+    },
+    {
+      "path": "resources/system/open77_shell/ui/shell.rml",
+      "size": 18785,
+      "sha256": "b6fad929d3bc5b8dee131949e9a5dcd9d6a3c68e88fe55bd32b8fa2cfe21408d"
+    },
+    {
+      "path": "resources/system/open77_traffic/README.md",
+      "size": 53779,
+      "sha256": "e60f1a2d277f4aeae22e33d0f994e75b75693ecc0309526b27e1882a83a6af14"
+    },
+    {
+      "path": "resources/system/open77_traffic/client/driver-hits.lua",
+      "size": 5505,
+      "sha256": "ac86b58843e791146017f984137a27e13eb09c0230601a8930ab67fa56273c16"
+    },
+    {
+      "path": "resources/system/open77_traffic/client/esp.lua",
+      "size": 4282,
+      "sha256": "c627840e20b5f5a68a2e58c092a0beb4a8a9b616fadc0a0dbee332dcdca784d3"
+    },
+    {
+      "path": "resources/system/open77_traffic/client/panel.lua",
+      "size": 15100,
+      "sha256": "5b44085e719ad783f15bff813dc5451c738beee72b3ffed5c08c77c142f4c841"
+    },
+    {
+      "path": "resources/system/open77_traffic/open77.lua",
+      "size": 2380,
+      "sha256": "026f910cbc247811eb85e00ad1b0a47947e3afd9657e4b69567eeef98fabb9c1"
+    },
+    {
+      "path": "resources/system/open77_traffic/server.lua",
+      "size": 158540,
+      "sha256": "1fefba64e56341645398c5301e69c2be3632865a1f2a5648e9e2b6a0480c0ed1"
+    },
+    {
+      "path": "resources/system/open77_traffic/server/population-data.lua",
+      "size": 7715,
+      "sha256": "58677206561bfdfe7465b532efba406d85782f7dfbc8b69ef8535772f720979b"
+    },
+    {
+      "path": "resources/system/open77_traffic/server/spans-generated.lua",
+      "size": 3417693,
+      "sha256": "cee33ba81ff741deeaf689b3381998444756d981e052aab83de9c5ff98f4f88e"
+    },
+    {
+      "path": "resources/system/open77_traffic/shared/config.lua",
+      "size": 14234,
+      "sha256": "3f70a34d36c89e6ea72f9768a46ba2e670750ffef1a31ad00bae8d56fb40ec97"
+    },
+    {
+      "path": "resources/system/open77_traffic/web/app.css",
+      "size": 21840,
+      "sha256": "7d9c4fe56d881f86f4675474f76b76d9de97a0a77f36e27dc0497ce7aefedd4e"
+    },
+    {
+      "path": "resources/system/open77_traffic/web/app.js",
+      "size": 47701,
+      "sha256": "16f6b98506588fbf0fad1b184d0e164b3035e0f2349d64a0dadbfb919a4f2584"
+    },
+    {
+      "path": "resources/system/open77_traffic/web/design-system.css",
+      "size": 7800,
+      "sha256": "bc0bb60bbfc8b4992918b3b3cd1e6252bca63baed0f7f519b2b05b170710b6ab"
+    },
+    {
+      "path": "resources/system/open77_traffic/web/index.html",
+      "size": 6314,
+      "sha256": "42d7ea9aab7e15fd63d1e03632576031b0abd106a1d800a15248bfa13f9435f9"
+    },
+    {
+      "path": "resources/system/open77_tv/client/main.lua",
+      "size": 3945,
+      "sha256": "33a9c052fca74244e8b597ca79855f94c9c6e2997e729eee80b1b7e451b9a376"
+    },
+    {
+      "path": "resources/system/open77_tv/open77.lua",
+      "size": 703,
+      "sha256": "292fd4e1218039dc4054d20b600f2b39f3c201320f0bf43f61f6348b46158efc"
+    },
+    {
+      "path": "resources/system/open77_tv/server/main.lua",
+      "size": 710,
+      "sha256": "209769dcd6bb8359b74239337d3f37fe9b9d3e845474e6acfc8ac2ca823fb239"
+    },
+    {
+      "path": "resources/system/open77_tv/web/tv.css",
+      "size": 13048,
+      "sha256": "2748daa0800cc14700e908de862ad45aead449f589edae8e28c1c7265768858a"
+    },
+    {
+      "path": "resources/system/open77_tv/web/tv.html",
+      "size": 7958,
+      "sha256": "e1f354b787affc28edcbf01508383b24453e1b8543ac00f749af09b23585e7e7"
+    },
+    {
+      "path": "resources/system/open77_tv/web/tv.js",
+      "size": 64562,
+      "sha256": "c20d2daf8862dbed7b6f3a6f619614154b57fcaff4f4744c93d69cb2c6335f08"
+    },
+    {
+      "path": "resources/system/open77_vehicle_siren/README.md",
+      "size": 2424,
+      "sha256": "57c94cc302f0fb37169ced8020fda3d721450cabcaab82b3da983fb9fe9a6292"
+    },
+    {
+      "path": "resources/system/open77_vehicle_siren/client/main.lua",
+      "size": 882,
+      "sha256": "f114281f26ad3a30e550336938771d42b24305e6dcf9f901303d2427c7a60fd3"
+    },
+    {
+      "path": "resources/system/open77_vehicle_siren/config.lua",
+      "size": 74,
+      "sha256": "c6e25c8778151a6d1c89a951d30575461f6c07764c886b3a1fee87d538751f40"
+    },
+    {
+      "path": "resources/system/open77_vehicle_siren/open77.lua",
+      "size": 302,
+      "sha256": "33731cecf2e3e3c8c41834f55bc163a54b97d565b91fa1cca99e0aaab8264dcb"
+    },
+    {
+      "path": "resources/system/open77_vehicle_siren/server/main.lua",
+      "size": 1415,
+      "sha256": "250ce94ff3fd25246a8a6837c50ea38df9c46f4df65babdca308851c3a8475bd"
+    },
+    {
+      "path": "resources/system/open77_vehicles/README.md",
+      "size": 5060,
+      "sha256": "a9f7684172c24e0d0ad368b71dd2a3a785b5e64e60ade2ce7ec97f86189a8caa"
+    },
+    {
+      "path": "resources/system/open77_vehicles/client/main.lua",
+      "size": 5480,
+      "sha256": "75a380d8cee6723c1e5e74208cc46cf157dce20bc91e8128dd6407a7f2f3fedb"
+    },
+    {
+      "path": "resources/system/open77_vehicles/open77.lua",
+      "size": 250,
+      "sha256": "400ed8a33985d54f9c8089ae761ac65bc0d6c1edda89c71e068faf7a956b101f"
+    },
+    {
+      "path": "resources/system/open77_vehicles/server/main.lua",
+      "size": 17971,
+      "sha256": "5c44c19a92a87439cdf9ded9a4a3110f08607e243101f288dae4db05bb400fa0"
+    },
+    {
+      "path": "resources/system/open77_voice/README.md",
+      "size": 1784,
+      "sha256": "95c7622209df8ccca10bad2bf9da710ffb140f40fb2a8329038afad290699f1a"
+    },
+    {
+      "path": "resources/system/open77_voice/client/main.lua",
+      "size": 13688,
+      "sha256": "ec16389b4c39fa48ab648dd71706d831eb96181442bb55aed3fea4a26ecc4a69"
+    },
+    {
+      "path": "resources/system/open77_voice/open77.lua",
+      "size": 587,
+      "sha256": "98de61ec68f5e483c11f4770884d9083bedfda875d6672ba6af142f01e07c0d3"
+    },
+    {
+      "path": "resources/system/open77_voice/server/main.lua",
+      "size": 3227,
+      "sha256": "c03c96420d6a9f7d85eb826726cd265297642e25b9685a5c37c710cf9850b1fb"
+    },
+    {
+      "path": "resources/system/open77_voice/shared/config.lua",
+      "size": 1544,
+      "sha256": "a36292973ec852a2b8c72df59b3fc74c8ea43dc12403dcfa1e44777d1c565dbc"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/README.md",
+      "size": 10168,
+      "sha256": "49ad664a808e5843a8260d290ee1762e6abb1555217b6a5f9e81a37d02e874ce"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/client/favorites.lua",
+      "size": 3158,
+      "sha256": "b3889952e344392fd24bf0ac1a0f6f089b856f20b318676134dcf11f7a2f114e"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/client/main.lua",
+      "size": 16313,
+      "sha256": "8fc7ebae8bb6ed79d21ebd215fc5976888a6f30eba7bbf605371139c1a1f270b"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/open77.lua",
+      "size": 544,
+      "sha256": "b7ed1ce143897e00e74bd4966d8e14a06e0c25e8ab091c43fe8d2bb82b6846a2"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/app.css",
+      "size": 10623,
+      "sha256": "67e870d143e290e23286ebfb55d7c123255e6f0567842bafaf7e0399a346a533"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/app.js",
+      "size": 18117,
+      "sha256": "f319db390c862cbdfeddbb1405ad7dda07bb36b62624d14eb6aa0fec5c77fb46"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/design-system.css",
+      "size": 7800,
+      "sha256": "bc0bb60bbfc8b4992918b3b3cd1e6252bca63baed0f7f519b2b05b170710b6ab"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/freeroam-controls.css",
+      "size": 2565,
+      "sha256": "e90f8c24db3045e0ff03d17e4a46d88cd7fac4340fddd06ab15c93a9f386df7f"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/index.html",
+      "size": 4478,
+      "sha256": "6ad23192a94e4e3fc02aa3ced1f5a358eaa7d6adb76e3c695b73a4a8f02e8c01"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/model.js",
+      "size": 4447,
+      "sha256": "378e252c074d6efd2f5b83c9f76c879491d4db2033f3d3f152dfcf74049cdf55"
+    },
+    {
+      "path": "resources/system/open77_wardrobe_ui/web/outfit-slots.js",
+      "size": 4986,
+      "sha256": "14a5b22eee197c542c6f47629ba896a8f816b0bf47cf558a5632a5601be8a4d4"
+    },
+    {
+      "path": "resources/system/open77_watermark/README.md",
+      "size": 1803,
+      "sha256": "c3b8e19f47158fd2295471f121a3df5fc58561fe50812e72590a1dfe7aa7aa96"
+    },
+    {
+      "path": "resources/system/open77_watermark/client/main.lua",
+      "size": 2846,
+      "sha256": "35add206cec1a33e1abaea2ef6757869f8685f7a2182c7b8b23783836084ae66"
+    },
+    {
+      "path": "resources/system/open77_watermark/open77.lua",
+      "size": 325,
+      "sha256": "130542a9370810a7f59301a75ceb0a7e60f0b9ba2f01122c5b764d9ab63d1d0e"
+    },
+    {
+      "path": "resources/system/open77_watermark/server/main.lua",
+      "size": 721,
+      "sha256": "dcd46bf3fd77b43491d583fd2b471dc68be35d8e5eaac6e56dc3d8a06c85bc59"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/app.css",
+      "size": 3875,
+      "sha256": "1a05e566f31b56e89797b95ae83572209865babe02c059d7e5071ef215f8a2ed"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/app.js",
+      "size": 1392,
+      "sha256": "873b36aafada3f7fc1240ab4133756c54006d230a843d0704e239567e1c06a6d"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/index.html",
+      "size": 1023,
+      "sha256": "7a955945c25425d5b64388b43148f8f2904d119eb0514ff243013e5ef6a32ae7"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/logo.png",
+      "size": 27970,
+      "sha256": "b921036f5f7256105b59fc4d0e3d901f1ccba97916d7f1a452d02d010e115a54"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/open77-ui.css",
+      "size": 9742,
+      "sha256": "1abe8c96d51b556bfe353b0d596d456454ee9711b3559568414f85afd6faeab5"
+    },
+    {
+      "path": "resources/system/open77_watermark/web/open77.png",
+      "size": 371157,
+      "sha256": "bb1416ea7f1ddebf3ffccee87b1d47ed7f386a7c7db03d044cef829d0668a1ab"
+    },
+    {
+      "path": "resources/system/open77_weapons/README.md",
+      "size": 4087,
+      "sha256": "eb14aad457023af85bb4cf7f89b051aaf8890ac75fc6bbe59d5207b69f981406"
+    },
+    {
+      "path": "resources/system/open77_weapons/client/blasts.lua",
+      "size": 1495,
+      "sha256": "92b39f5bdca6737ed5116b31ccf561194400632a19ec1e8907bb0b73ea733fdc"
+    },
+    {
+      "path": "resources/system/open77_weapons/client/main.lua",
+      "size": 27234,
+      "sha256": "3697bd599b072ea3a8db1b9cf3e3f32104191c80cd0476f4d8c240a2409a4ce6"
+    },
+    {
+      "path": "resources/system/open77_weapons/open77.lua",
+      "size": 647,
+      "sha256": "2b2463192a4be8d96d233c41997643e60796aed36cf93fe2a48136b6914c0ba0"
+    },
+    {
+      "path": "resources/system/open77_weapons/server/blasts.lua",
+      "size": 46124,
+      "sha256": "0f0b455d882481d446d8581a31c2d870ac2569b3d2313cba935760b4154d14e3"
+    },
+    {
+      "path": "resources/system/open77_weapons/server/main.lua",
+      "size": 13012,
+      "sha256": "09d6b00d119889b7d4dc4c5c8b640c20c6b5a5c085fcd592fbc2a3e2995830a2"
+    },
+    {
+      "path": "resources/system/open77_weather/README.md",
+      "size": 6376,
+      "sha256": "61498415742e1461bac6f60b97e54e2b4b2e4d532e29a07120ac0f60c0deed54"
+    },
+    {
+      "path": "resources/system/open77_weather/client/main.lua",
+      "size": 17647,
+      "sha256": "77ce0000341e56a555d587d2cc97a20b494f257f9170de3d7dea73edaaee9825"
+    },
+    {
+      "path": "resources/system/open77_weather/open77.lua",
+      "size": 467,
+      "sha256": "6b5470c45ce9e248a2f819f4e7f03c52700f88e9a40b1a97970e8007f7f7bc55"
+    },
+    {
+      "path": "resources/system/open77_weather/server/main.lua",
+      "size": 37078,
+      "sha256": "e945f9121be26f1e3fdde6508ebedef053fc8bc88268f7f698824d425b39d033"
+    },
+    {
+      "path": "resources/system/open77_weather/shared/clock.lua",
+      "size": 1920,
+      "sha256": "17228dee82b5017a35611f11d99e879af3ccd715a756885be426b88d8e2b468e"
+    },
+    {
+      "path": "resources/system/open77_weather/shared/config.lua",
+      "size": 4182,
+      "sha256": "ef3d7d2346b9306c1e5921252c5ef0dee1d1098bcfa19298cb57183e10ea5cc7"
+    },
+    {
+      "path": "resources/system/open77_worldui/README.md",
+      "size": 2124,
+      "sha256": "666db4a5e69f6d301eede02a5c15960f4e25d17597015149ba7f63123ca7d9d7"
+    },
+    {
+      "path": "resources/system/open77_worldui/client/main.lua",
+      "size": 13493,
+      "sha256": "e97216b19a413d16978bcea10a0587b86091896a3929da68ca5fb1041ea0d64b"
+    },
+    {
+      "path": "resources/system/open77_worldui/open77.lua",
+      "size": 230,
+      "sha256": "03f984728b623491b6092702eaaa8d92cfe2d1a411af278e2403afa1cf9cad05"
+    },
+    {
+      "path": "resources/system/open77_zones/README.md",
+      "size": 3309,
+      "sha256": "924a80f67116793a62f4567608c4bf7475cfeaabcd5357b43d3315d362eadf6f"
+    },
+    {
+      "path": "resources/system/open77_zones/client/main.lua",
+      "size": 14565,
+      "sha256": "e297e9b0167b6efb1ec53d1b6e010d4ad1fea7edbd25ad90e3e80b55b8cc0d2e"
+    },
+    {
+      "path": "resources/system/open77_zones/open77.lua",
+      "size": 1092,
+      "sha256": "3d83864ec72dde1052db576d19b1e771800dbc54c9869c96fff6f26f6fe86952"
+    },
+    {
+      "path": "runtimes/win-x64/native/scriptgo.dll",
+      "size": 399360,
+      "sha256": "2b985b60a9f4c58504d1c6e172726172ab7aebeb646c9cd2ddb72da7537bb88c"
+    },
+    {
+      "path": "scriptgo-LICENSE.txt",
+      "size": 1080,
+      "sha256": "558c2ef2b6a800c5ce744f7b83f438ee5b48633e22b1df3d2295fef5111bd3ac"
+    },
+    {
+      "path": "scriptgo.THIRD-PARTY-NOTICES.txt",
+      "size": 2825,
+      "sha256": "791fccf66c1108aa20193bed925c602e50905b3afc01ecf00805bd11d92e439e"
+    },
+    {
+      "path": "templates/freeroam/template.json",
+      "size": 1711,
+      "sha256": "d8f98d2a6fdd4ab95fe3a338c7135af9bf11889b66a209437410be6c67c0d8c8"
+    }
+  ]
+}

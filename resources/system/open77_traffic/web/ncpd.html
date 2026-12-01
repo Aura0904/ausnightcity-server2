@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCPD Mobile Data Terminal</title>
+<link rel="stylesheet" href="ncpd.css">
+<script src="ncpd.js" defer></script>
+</head>
+<body>
+<main id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="title">
+  <header class="terminal-header">
+    <div class="identity">
+      <span class="department" aria-hidden="true">NCPD</span>
+      <h1 id="title">Mobile Data Terminal</h1>
+    </div>
+    <div class="duty-controls" role="group" aria-label="NCPD duty">
+      <button type="button" data-action="duty" data-value="off">Go off duty</button>
+    </div>
+    <button type="button" id="close" aria-label="Close terminal">Close <kbd>Esc</kbd></button>
+  </header>
+
+  <section id="street-dialogue" class="module" aria-label="Pedestrian dialogue" hidden>
+    <ol id="dialogue-log" aria-live="polite"></ol>
+    <div id="dialogue-choices"></div>
+  </section>
+  <div class="workspace">
+    <div class="queries">
+      <section class="module" aria-labelledby="vehicle-heading">
+        <h2 id="vehicle-heading">Vehicle registration</h2>
+        <form class="query" id="plate-query">
+          <label for="vehicle">Number plate</label>
+          <div class="query-controls">
+            <input id="vehicle" maxlength="7" placeholder="NC00001" spellcheck="false" autocomplete="off">
+            <button class="primary" type="submit" data-action="plate">Run plate</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="module" aria-labelledby="records-heading">
+        <h2 id="records-heading">Subject records</h2>
+        <form class="query" id="subject-query">
+          <label for="subject">Subject ID or driver name</label>
+          <div class="query-controls">
+            <input id="subject" maxlength="100" placeholder="e.g. Marcus Rivera" spellcheck="false" autocomplete="off">
+            <button type="submit" data-action="records">Look up</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="module" aria-labelledby="warrants-heading">
+      <h2 id="warrants-heading">Active warrants</h2>
+      <div class="query">
+        <button type="button" data-action="warrants" data-value="">Load / refresh warrants</button>
+        <button type="button" id="warrants-next" data-action="warrants" hidden>Next page</button>
+        <p id="warrants-status" role="status"></p>
+        <ul id="warrants-list"></ul>
+      </div>
+    </section>
+
+    <section id="dossier" class="module" hidden aria-labelledby="dossier-heading">
+      <h2 id="dossier-heading">Subject record</h2>
+      <div class="dossier-body">
+        <div class="portrait">
+          <img id="portrait" alt="NPC mugshot" hidden>
+          <span id="photo-state">Photo unavailable</span>
+        </div>
+        <div class="identity-record">
+          <strong id="driver-name"></strong>
+          <div id="driver-id"></div>
+          <div id="driver-registration"></div>
+          <strong id="wanted-status" aria-live="polite"></strong>
+          <h3>Recorded fines</h3>
+          <ul id="fines"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="module responses" aria-labelledby="response-heading">
+      <h2 id="response-heading">Terminal response</h2>
+      <ol id="activity" aria-label="NCPD responses" aria-live="polite"></ol>
+      <p class="empty">No response yet.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

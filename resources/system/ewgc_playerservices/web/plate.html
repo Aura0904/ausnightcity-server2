@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vehicle registration</title>
+<style>
+  body { margin: 0; color-scheme: dark; font: 20px system-ui, sans-serif; color: #eff6ff; }
+  form { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 26rem;
+    background: #131923; border: 1px solid #3b6577; border-top: 4px solid #5bd8ed; padding: 2rem; }
+  h1 { margin: 0 0 1.25rem; font-size: 1.6rem; }
+  label { display: block; }
+  input, button { font: inherit; padding: .5rem .75rem; }
+  input { margin-left: .35rem; width: 7rem; }
+  p { color: #bcd2df; }
+  #status { color: #ffadab; min-height: 1.4em; }
+  footer { display: flex; justify-content: space-between; gap: .5rem; }
+</style>
+<script defer src="plate.js"></script>
+</head>
+<body>
+<form hidden>
+  <h1>Register your vehicle</h1>
+  <label>NC<input aria-label="Plate number" name="digits" inputmode="numeric" maxlength="5"
+    pattern="[89][0-9]{4}" required autocomplete="off"></label>
+  <p>Choose a number from 80000 to 99999.</p>
+  <p id="status" role="status"></p>
+  <footer>
+    <button type="button" id="later">Register later</button>
+    <button type="submit">Register plate</button>
+  </footer>
+</form>
+</body>
+</html>

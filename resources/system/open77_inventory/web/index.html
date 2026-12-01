@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EWGC</title>
+<link rel="stylesheet" href="inventory.css">
+<script defer src="illustrations.js"></script>
+<script defer src="inventory.js"></script>
+</head>
+<body>
+<main id="inventory" role="dialog" aria-modal="true" aria-labelledby="title" hidden>
+  <header class="top">
+    <div class="heading"><img src="ewgc-logo.png" alt="" class="header-mark"><div><span class="brand">EWGC</span><h1 id="title">Inventory</h1></div></div>
+    <button id="close" type="button">Close <kbd>Esc</kbd></button>
+  </header>
+  <div class="layout">
+    <nav class="categories" aria-label="Inventory categories">
+      <button type="button" data-tab="inventory" aria-pressed="true">Inventory</button>
+      <button type="button" id="open-map">Map</button>
+      <button type="button" data-tab="cyberware" aria-pressed="false">Cyberware</button>
+    </nav>
+    <p id="map-status" role="status" hidden></p>
+    <p id="inventory-empty" role="status" tabindex="-1" hidden>Nothing available</p>
+    <section id="clothing-slot-view" aria-labelledby="clothing-slot-title" hidden>
+      <button id="back-to-slots" type="button">&lsaquo; Back to slots</button>
+      <h2 id="clothing-slot-title"></h2>
+    </section>
+    <div class="loadout">
+      <div class="loadout-tools">
+        <label for="item-search">Find gear</label>
+        <input id="item-search" type="search" placeholder="Search by item or slot" autocomplete="off">
+        <label class="filter"><input id="equipped-only" type="checkbox"> Equipped only</label>
+      </div>
+      <div class="weapon-column">
+      <section data-group="weapons" aria-labelledby="weapons-title">
+        <div class="section-header"><h2 id="weapons-title">Weapons</h2><span class="slot-count"></span></div>
+        <div class="items"></div>
+        <p class="empty" hidden></p>
+      </section>
+
+      <section data-group="backpack" aria-labelledby="backpack-title" hidden>
+        <div class="section-header">
+          <h2 id="backpack-title">Backpack</h2>
+          <label class="filter">Category
+            <select id="backpack-category">
+              <option value="">All gear</option>
+              <option value="weapons">Weapons</option>
+              <option value="clothing">Clothing</option>
+              <option value="gadgets">Equipment</option>
+            </select>
+          </label>
+          <span class="slot-count"></span>
+        </div>
+        <div class="items"></div>
+        <p class="empty" hidden></p>
+      </section>
+      </div>
+      <section data-group="clothing" aria-labelledby="clothing-title">
+        <div class="section-header"><h2 id="clothing-title"><button id="open-clothing" type="button">Clothing <span aria-hidden="true">&rsaquo;</span></button><span id="clothing-view-title" tabindex="-1" hidden>Equipped clothing</span></h2><span class="slot-count"></span></div>
+        <div class="items"></div>
+        <p class="empty" hidden></p>
+      </section>
+      <section id="cyberware-view" aria-labelledby="cyberware-title" hidden>
+        <div class="section-header"><h2 id="cyberware-title">Cyberware</h2></div>
+        <div class="implant-overview">
+          <div class="implant-panel">
+            <h3>Installed implants</h3>
+            <div id="implant-slots" aria-label="Cyberware slots"></div>
+            <p id="implant-status" role="status"></p>
+          </div>
+          <div class="implant-body" aria-hidden="true"><div class="character-outline"></div></div>
+          <div class="implant-side">
+            <div class="implant-panel" aria-live="polite">
+              <h3 id="implant-detail-slot">Operating system</h3>
+              <p id="implant-detail-name"></p>
+              <p id="implant-detail-grade"></p>
+              <button id="open-cyberware" type="button">Manage cyberware</button>
+            </div>
+            <div id="cyberdeck">
+              <h3>Cyberdeck</h3>
+              <label for="deck-meter" id="deck-ram">Cyberdeck data unavailable</label>
+              <progress id="deck-meter" max="1" value="0"></progress>
+              <p id="deck-regen"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="inspection">
+      <section class="character" aria-labelledby="character-title">
+        <h2 id="character-title">Character</h2>
+        <div class="character-stage" id="character-stage" aria-hidden="true">
+          <div class="character-outline"></div>
+        </div>
+        <div id="preview-controls" class="preview-controls" role="group" aria-label="Character view controls" hidden>
+          <button data-preview="left" type="button" aria-label="Rotate character left">↶</button>
+          <button data-preview="right" type="button" aria-label="Rotate character right">↷</button>
+          <button data-preview="closer" type="button">Zoom in</button>
+          <button data-preview="wider" type="button">Zoom out</button>
+        </div>
+        <p id="character-clothing"></p>
+        <p id="preview-status" role="status"></p>
+      </section>
+      <section class="detail" aria-labelledby="detail-title" aria-live="polite">
+        <h2 id="detail-title">Item details</h2>
+        <div id="detail-art" class="detail-art" aria-hidden="true" hidden></div>
+        <div class="detail-meta"><p id="detail-slot" class="slot-label"></p><span id="detail-state"></span></div>
+        <p id="detail-name" class="name">Select a slot</p>
+        <p id="detail-quantity"></p>
+        <p id="detail-record"></p>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

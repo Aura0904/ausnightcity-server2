@@ -1,0 +1,1 @@
+-- The lock policy runs on the server. This entry lets clients load its manifest.
