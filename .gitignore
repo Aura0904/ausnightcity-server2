@@ -1,0 +1,12 @@
+/server.jsonc
+/acl.jsonc
+/.open77/
+/licenses/
+/runtimes/
+*.exe
+*.dll
+*.log
+*.pem
+*.key
+.env
+.env.*
