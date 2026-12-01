@@ -53,10 +53,12 @@ end
 
 -- Registered resource metadata extends the built-in catalogue. Only the server
 -- admits records; client-provided metadata never changes this authority.
-local function item(slot, value, family)
+local tacticalVest = "items.ash_ncpd_vest_01"
+local function item(slot, value, family, police)
     if not slots[slot] then return nil end
     if value == false or value == nil then return false end
     if type(value) ~= "string" then return nil end
+    if value:lower() == tacticalVest and not police then return nil end
     local custom = Open77.clothing and Open77.clothing.info(value)
     if custom then
         if custom.slot ~= slot or not custom.selectable then return nil end
@@ -82,6 +84,7 @@ local function layerItem(layer, value, family)
     if not OutfitSlotIndex[layer] then return nil end
     if value == false or value == nil then return false end
     if type(value) ~= "string" or #value == 0 or #value > 160 or value:find("[%z\1-\31\127]") then return nil end
+    if value:lower() == tacticalVest then return nil end
     local custom = Open77.clothing and Open77.clothing.info(value)
     if custom then
         if not custom.selectable then return nil end
@@ -120,13 +123,13 @@ local function layerSet(value, family)
     return clean
 end
 
-local function slotSet(value, family, wardrobe)
+local function slotSet(value, family, wardrobe, police)
     if type(value) ~= "table" then return nil end
     local clean, count = {}, 0
     for slot, record in pairs(value) do
         count = count + 1
         if count > 9 or not slots[slot] or (wardrobe and slot:match("^Underwear")) then return nil end
-        local resolved = item(slot, record, family)
+        local resolved = item(slot, record, family, police)
         if resolved == nil then return nil end
         clean[slot] = resolved
     end
@@ -326,7 +329,7 @@ local function visible(player, record)
     local temporary = temporaryOutfit(player)
     if temporary then
         for slot, value in pairs(temporary.slots) do
-            result.equipment[slot] = item(slot, value, P.families[player]) or false
+            result.equipment[slot] = item(slot, value, P.families[player], temporary.police) or false
         end
         -- Switch off transmog before equipment attaches, retaining every saved
         -- outfit in the durable record. Observers receive the same projection.
@@ -334,6 +337,17 @@ local function visible(player, record)
         result.wardrobe.active = false
         -- A gamemode costume is shown as is: layers stay stored but off.
         result.layers.active = false
+        local leg = temporary.legAccessory and layerItem("OutfitSlots.LegsOuter", temporary.legAccessory, P.families[player])
+        if leg then
+            local layers = {["OutfitSlots.LegsOuter"] = leg}
+            local base = {Head="Head", Face="Mask", InnerChest="TorsoInner", OuterChest="TorsoOuter",
+                Legs="LegsMiddle", Feet="Feet", Outfit="BodyMiddle",
+                UnderwearTop="TorsoUnder", UnderwearBottom="LegsInner"}
+            for slot, layer in pairs(base) do
+                if result.equipment[slot] then layers["OutfitSlots." .. layer] = result.equipment[slot] end
+            end
+            result.layers = {active=true, slots=layers}
+        end
     end
     return result
 end
@@ -369,13 +383,25 @@ exports("setTemporaryOutfit", function(player, values)
         or Open77.resource.generation(owner) ~= generation then return false, "invalid_owner" end
     if type(player) ~= "number" or player % 1 ~= 0 or player <= 0 then return false, "invalid_player" end
     if not P.records[player] then return false, "presentation_not_ready" end
-    local clean = slotSet(values, P.families[player], true)
+    local police = owner == "ewgc_ncpd_precincts" or owner == "open77_traffic"
+    local accessory
+    if police and type(values) == "table" and values.LegAccessory ~= nil then
+        local record = values.LegAccessory
+        if record ~= false and (type(record) ~= "string" or not record:match("^Items%.ash_ncpd_acc_0[1-6]$")) then
+            return false, "invalid_leg_accessory"
+        end
+        accessory = layerItem("OutfitSlots.LegsOuter", record, P.families[player])
+        if accessory == nil then return false, "invalid_leg_accessory" end
+        values = copy(values)
+        values.LegAccessory = nil
+    end
+    local clean = slotSet(values, P.families[player], true, police)
     if not clean or next(clean) == nil then return false, "invalid_outfit_items" end
     local current = temporaryOutfit(player)
     if current and (current.owner ~= owner or current.generation ~= generation) then
         return false, "owned_by_other_resource"
     end
-    temporaryOutfits[player] = { owner=owner, generation=generation, slots=clean }
+    temporaryOutfits[player] = { owner=owner, generation=generation, slots=clean, police=police, legAccessory=accessory }
     restoreOwner(player)
     broadcast(player, P.records[player])
     return true

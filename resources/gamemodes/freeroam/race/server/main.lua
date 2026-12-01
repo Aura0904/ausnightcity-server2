@@ -2325,13 +2325,6 @@ RegisterNetEvent("chat:ready", function()
     TriggerClientEvent("chat:addSuggestions", source, CHAT_SUGGESTIONS)
 end)
 
-RegisterCommand("race", function(source)
-    if source <= 0 then return output(source, "race", false, "race must be used in-game") end
-    ensurePlayer(source).menuMode = "vehicle"
-    TriggerClientEvent("race:panel", source, true)
-    pushState(source)
-end, false)
-
 RegisterCommand("footrace", function(source)
     if source <= 0 then return end
     ensurePlayer(source).menuMode = "foot"

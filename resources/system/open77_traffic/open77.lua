@@ -35,6 +35,7 @@ client_scripts {
     "client/panel.lua",
     "client/driver-hits.lua",
     "client/esp.lua",
+    "client/ncpd.lua",
 }
 
 -- The panel. `web_ui_auto_create false` because the surface is created lazily
@@ -43,7 +44,7 @@ web_ui_page "web/index.html"
 web_ui_auto_create false
 web_files { "web/**" }
 
-permissions { "world.vehicles", "world.npcs", "world.query", "players.life.read", "player.weapons.read",
+permissions { "world.vehicles", "world.vehicles.appearance", "state.write", "database.access", "world.npcs", "world.query", "players.life.read", "player.weapons.read",
     -- Both halves: the panel's event channel to the client, the
     -- `open77:command:execute` transport on the way back, and the forwarded
     -- driver hit reports.
@@ -52,4 +53,4 @@ permissions { "world.vehicles", "world.npcs", "world.query", "players.life.read"
     -- else rather than leaving a focused surface holding the mouse.
     "local.events",
     -- Client: `/traffic.esp` reads replicated cars with `Open77.vehicles.nearby/all`.
-    "vehicles.read" }
+    "vehicles.read", "input.actions", "world.markers", "npcs.read", "players.read" }

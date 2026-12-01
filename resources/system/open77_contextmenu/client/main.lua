@@ -104,8 +104,8 @@ local function call(action,export,context,request,budget)
     local promise,reason=Open77.exports.call(action.owner,export,observation)
     if not promise then return nil,reason end
     local deadline=math.min(now()+config.exportTimeoutMs,budget or math.huge)
-    while promise:status()=="pending" and now()<deadline and active and request==epoch do Wait(10) end
-    if not active or request~=epoch then return nil,"cancelled" end
+    while promise:status()=="pending" and now()<deadline and (request==nil or active and request==epoch) do Wait(10) end
+    if request~=nil and (not active or request~=epoch) then return nil,"cancelled" end
     if promise:status()=="pending" then return nil,"export_timeout" end
     return promise:await()
 end
@@ -252,7 +252,6 @@ AddEventHandler("onClientResourceStart",function(name)
     page:on("context:blur",function(reason)
         if active then focused=false;close("focus_lost:"..tostring(reason or "blur")) end
     end)
-    RegisterKeyMapping("contextmenu.activate","Context menu (hold)",config.key,open)
     CreateThread(function()
         while page do
             if not Open77.input.isDown(key()) then armed=true end
@@ -270,4 +269,49 @@ AddEventHandler("onClientResourceStart",function(name)
             Wait(active and config.activePollMs or config.idlePollMs)
         end
     end)
+end)
+
+local scannerPick
+exports("scannerActions", function(scanId, kind, id)
+    if GetInvokingResource() ~= "ewgc_scanner" then return end
+    scannerPick = nil
+    if not targetingEnabled() or active then return end
+    local context = contextAt(0.5, 0.5)
+    if not context then return end
+    local field = ({npc="npcId", vehicle="vehicleId", player="playerId", prop="propId"})[kind]
+    if field and (context.kind ~= kind or tostring(context.target[field]) ~= tostring(id)) then return end
+    local rows, available = {}, {}
+    local deadline = now() + config.lookupBudgetMs
+    for _, action in ipairs(registry.candidates(context)) do
+        if now() >= deadline then break end
+        if (not action.canInteract or call(action, action.canInteract, context, nil, deadline) == true)
+            and registry.get(action.token) == action then
+            available[action.token] = true
+            rows[#rows + 1] = {token=action.token, label=action.label, description=action.description}
+            if #rows >= config.maxActions then break end
+        end
+    end
+    if not sameTarget(context, contextAt(0.5, 0.5)) then return end
+    scannerPick = {id=scanId, context=context, available=available}
+    return rows
+end)
+
+exports("runScannerAction", function(scanId, token)
+    if GetInvokingResource() ~= "ewgc_scanner" or not targetingEnabled() or active then return false end
+    local pick = scannerPick
+    if not pick or pick.id ~= scanId or not pick.available[token] then return false end
+    local action, current = registry.get(token), contextAt(0.5, 0.5)
+    if not action or not sameTarget(pick.context, current) or not registry.matches(action, current) then return false end
+    if action.canInteract and call(action, action.canInteract, current) ~= true then return false end
+    local fresh = contextAt(0.5, 0.5)
+    if scannerPick ~= pick or not sameTarget(current, fresh) or not registry.matches(action, fresh)
+        or registry.get(token) ~= action then return false end
+    local close = Open77.exports.call("open77_quickhack", "prepareInteraction", scanId)
+    if not close or close:await() ~= true then return false end
+    fresh.action = {id=action.id,owner=action.owner,token=action.token,data=action.data}
+    local result = Open77.exports.call(action.owner, action.onSelect, fresh)
+    if not result then return false end
+    TriggerEvent("open77:contextmenu:selected", fresh)
+    local accepted, reason = result:await()
+    return accepted ~= false and reason == nil
 end)

@@ -137,7 +137,7 @@ local function refreshComputer()
             local wasOnDuty = onDuty
             local stations = {
                 {id = "ncpd.duty-computer", point = computerPosition,
-                    label = wasOnDuty and "Go off NCPD duty" or "Go on NCPD duty"},
+                    label = wasOnDuty and "Duty officer · Sign off" or "Duty officer · Sign on", dutyOfficer = true},
                 {id = "ncpd.uniform-wardrobe", point = wardrobePosition,
                     label = "Choose NCPD uniform", uniform = true},
                 {id = "ncpd.vehicle-garage", point = garagePosition, label = "NCPD vehicle garage", garage = true},
@@ -147,13 +147,13 @@ local function refreshComputer()
             stationHandles = {}
             for _, station in ipairs(stations) do
                 local point = station.point
-                if computerAllowed and point and (not (station.uniform or station.garage or station.returnAtBay) or wasOnDuty) then
+                if point and (station.dutyOfficer or computerAllowed and wasOnDuty) then
                     local result = call("create", {
                         id = station.id, position = {x = point.x, y = point.y, z = point.z + (station.returnAtBay and 1.2 or 1.6)},
                         distance = station.returnAtBay and 3.5 or 2,
                         markerDistance = station.returnAtBay and 3.5 or 2, priority = 25,
                         requireLookAt = false, key = "E", event = prefix .. "activateDutyComputer",
-                        label = station.label, data = {onDuty = wasOnDuty, uniform = station.uniform == true, garage = station.garage == true, returnAtBay = station.returnAtBay == true},
+                        label = station.label, data = {onDuty = wasOnDuty, dutyOfficer = station.dutyOfficer == true, uniform = station.uniform == true, garage = station.garage == true, returnAtBay = station.returnAtBay == true},
                     })
                     if type(result) == "table" and result.ok then
                         stationHandles[#stationHandles + 1] = result.handle
@@ -505,7 +505,7 @@ AddEventHandler("open77:pauseKey", closeUniformMenu)
 
 AddEventHandler(prefix .. "activateDutyComputer", function(payload)
     local data = type(payload) == "table" and (payload.interactionData or payload.data)
-    if computerAllowed and type(data) == "table" and data.onDuty == onDuty then
+    if type(data) == "table" and (computerAllowed or data.dutyOfficer) and data.onDuty == onDuty then
         if data.returnAtBay then
             if onDuty then TriggerServerEvent(prefix .. "garageRequest", "returnAtBay") end
         elseif data.garage then

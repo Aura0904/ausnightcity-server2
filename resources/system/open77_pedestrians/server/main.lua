@@ -86,6 +86,13 @@ local api = {
     end,
     -- This resource's NPC rows (id, x, y, z, flags, authorityPlayerId), once per crowd tick.
     npcs = readNpcs,
+    markStreet = function(id)
+        local bag = Open77.state.entity("npc", id)
+        if bag then
+            bag:set("ncpdStreetPedestrian", true)
+            bag:set("ncpdStreetHoldOnly", true)
+        end
+    end,
     alive = function(id)
         local npc = Open77.npcs.get(id)
         return npc ~= nil and (npc.flags & Open77.npcs.flags.alive) ~= 0
@@ -403,3 +410,264 @@ for name, apply in pairs({ mortal = "setMortal", panic = "setPanic" }) do
         output(source, raw, true, "pedestrians " .. name .. "=" .. tostring(args[1] == "on"))
     end, true)
 end
+
+-- NCPD holds belong to the same resource that owns the pedestrian and its route.
+local ncpdHolds = {}
+local ncpdPrefix = "open77_traffic:ncpd:"
+
+local function deskOfficer(player)
+    local ok, allowed = pcall(function() return exports.ewgc_ncpd_precincts:isSwornOnDuty(player) end)
+    if not ok or not allowed then return end
+    local life = Open77.players.getLifeState(player)
+    if not life or tostring(life.phase):lower() ~= "alive" then return end
+    return Open77.players.position(player)
+end
+
+local function custodyState(hold)
+    local bag = Open77.state.entity("npc", hold.id)
+    if bag then
+        bag:set("ncpdCustodyOfficer", hold.walker.ncpdHold and hold.officer or nil)
+        bag:set("ncpdEscorting", hold.escorting == true)
+        bag:set("ncpdStreetCuffed", hold.walker.ncpdHold ~= nil and hold.cuffed == true)
+        bag:set("ncpdStreetArrested", hold.walker.ncpdHold ~= nil and hold.arrested == true)
+    end
+end
+
+local function endEscort(hold)
+    if not hold.escorting then return end
+    hold.escorting = false
+    custodyState(hold)
+    TriggerClientEvent(ncpdPrefix .. "escortState", hold.officer, false)
+end
+
+local function releaseHold(hold)
+    endEscort(hold)
+    ncpdHolds[hold.officer] = nil
+    local walker = hold.walker
+    walker.ncpdHold = nil
+    custodyState(hold)
+    if crowd.walkers[hold.id] ~= walker or not api.alive(hold.id) then return end
+    local pos = api.position(hold.id)
+    if pos then walker.x, walker.y, walker.z = pos.x, pos.y, pos.z end
+    api.setAiMode(hold.id, "tasks")
+    crowd:walk(walker, false, "ncpd_release")
+end
+
+local function replyOfficer(player, message)
+    TriggerClientEvent("chat:addMessage", player, {type="system", author="NCPD", text=message})
+end
+
+local warrantStoreReady = false
+CreateThread(function()
+    local ok, reason = pcall(function()
+        MySQL.update.await([[CREATE TABLE IF NOT EXISTS ncpd_warrants (
+            subject VARCHAR(100) PRIMARY KEY, active TINYINT NOT NULL DEFAULT 0)]])
+        MySQL.update.await([[CREATE TABLE IF NOT EXISTS ncpd_subjects (
+            subject VARCHAR(100) PRIMARY KEY, name VARCHAR(100) NOT NULL, INDEX(name)
+        ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci]])
+    end)
+    warrantStoreReady = ok
+    if not ok then print("[NCPD] Warrant storage unavailable: " .. tostring(reason)) end
+end)
+
+local function subjectFor(walker)
+    if not walker.ncpdSubject then
+        local first = {"Marcus", "David", "Vera", "Judy", "Alex", "Rosa"}
+        local last = {"Rivera", "Morgan", "Chen", "Vega", "Reyes", "Park"}
+        walker.ncpdSubject = {
+            subject = "NPC-" .. math.floor(Open77.time.unix()) .. "-" .. walker.npc,
+            name = first[math.random(#first)] .. " " .. last[math.random(#last)],
+        }
+    end
+    return walker.ncpdSubject
+end
+
+local function stillWithPedestrian(hold)
+    local point = deskOfficer(hold.officer)
+    local npc = Open77.npcs.get(hold.id)
+    return ncpdHolds[hold.officer] == hold and point and npc and api.alive(hold.id)
+        and (point.bucket or 0) == hold.walker.bucket
+        and (npc.x-point.x)^2 + (npc.y-point.y)^2 + (npc.z-point.z)^2 <= 5^2
+end
+
+local function sendDossier(player, subject, wanted, npc)
+    TriggerClientEvent(ncpdPrefix .. "open", player, {message="Pedestrian record",
+        npc=npc, dossier={subject=subject.subject, name=subject.name, wanted=wanted}})
+end
+
+local function checkCustody(hold, action)
+    if hold.checking then return end
+    if action ~= "identify" and not hold.identified then
+        return replyOfficer(hold.officer, "Request the pedestrian's ID first.")
+    end
+    local player = hold.officer
+    local subject = subjectFor(hold.walker)
+    if action == "identify" then
+        hold.identified = true
+        TriggerClientEvent(ncpdPrefix .. "streetAccess", player, hold.id, true, hold.wanted)
+        sendDossier(player, subject, hold.wanted, hold.id)
+    end
+    if not warrantStoreReady then return replyOfficer(player, "Warrant records are unavailable.") end
+    hold.checking = true
+    CreateThread(function()
+        local ok, rows = pcall(function()
+            MySQL.update.await("INSERT IGNORE INTO ncpd_subjects (subject, name) VALUES (?, ?)", {subject.subject, subject.name})
+            return MySQL.query.await("SELECT active FROM ncpd_warrants WHERE subject = ? LIMIT 1", {subject.subject})
+        end)
+        hold.checking = false
+        if not stillWithPedestrian(hold) then return end
+        if not ok or type(rows) ~= "table" then return replyOfficer(player, "Warrant records are unavailable.") end
+        hold.wanted = rows[1] ~= nil and tonumber(rows[1].active) == 1
+        TriggerClientEvent(ncpdPrefix .. "streetAccess", player, hold.id, true, hold.wanted)
+        if action == "identify" then return end
+        if action == "lookup" then return sendDossier(player, subject, hold.wanted, hold.id) end
+        if not hold.wanted then return replyOfficer(player, "No active warrant for this pedestrian.") end
+        hold.cuffed = true
+        if action == "menuArrest" then hold.arrested = true end
+        custodyState(hold)
+        TriggerClientEvent(ncpdPrefix .. "restrained", player)
+        replyOfficer(player, hold.arrested and "Pedestrian placed under arrest. Use Escort suspect to move them."
+            or "Pedestrian restrained.")
+    end)
+end
+
+local lastMdtRead = {}
+local function readMdt(player, lookup, callback)
+    if not player or player <= 0 or not deskOfficer(player) then return end
+    local now = GetGameTimer()
+    if lastMdtRead[player] and now - lastMdtRead[player] < 400 then return end
+    lastMdtRead[player] = now
+    CreateThread(function()
+        local ok, rows
+        if warrantStoreReady then ok, rows = pcall(lookup) end
+        if deskOfficer(player) then callback(ok and rows or nil) end
+    end)
+end
+
+RegisterNetEvent(ncpdPrefix .. "warrantListRequest", function(cursor)
+    local player = tonumber(source)
+    cursor = cursor == nil and "" or cursor
+    if type(cursor) ~= "string" or #cursor > 100 then return end
+    readMdt(player, function()
+        return MySQL.query.await([[SELECT w.subject, s.name FROM ncpd_warrants w
+            LEFT JOIN ncpd_subjects s ON s.subject = w.subject
+            WHERE w.active = 1 AND w.subject > ? ORDER BY w.subject LIMIT 26]], {cursor})
+    end, function(rows)
+        if not rows then return TriggerClientEvent(ncpdPrefix .. "warrantList", player, {error="Warrant records unavailable."}) end
+        local nextPage
+        if #rows > 25 then rows[26] = nil; nextPage = rows[25].subject end
+        for _, row in ipairs(rows) do row.kind = row.subject:match("^NPC%-") and "NPC" or "Player" end
+        TriggerClientEvent(ncpdPrefix .. "warrantList", player, {items=rows, cursor=nextPage})
+    end)
+end)
+
+RegisterNetEvent(ncpdPrefix .. "subjectRequest", function(query)
+    local player = tonumber(source)
+    if type(query) ~= "string" or #query == 0 or #query > 100 then return end
+    readMdt(player, function()
+        return MySQL.query.await([[SELECT s.subject, s.name, w.active FROM ncpd_subjects s
+            LEFT JOIN ncpd_warrants w ON w.subject = s.subject
+            WHERE s.subject = ? OR s.name = ? ORDER BY (s.subject = ?) DESC, s.subject LIMIT 2]], {query, query, query})
+    end, function(rows)
+        if not rows then return replyOfficer(player, "Warrant records unavailable.") end
+        if not rows[1] then return replyOfficer(player, "No matching subject record.") end
+        if rows[2] and rows[1].subject ~= query then return replyOfficer(player, "Multiple subjects share that name. Use the subject ID.") end
+        sendDossier(player, rows[1], tonumber(rows[1].active) == 1)
+    end)
+end)
+AddEventHandler("onPlayerDisconnected", function(player)
+    player = tonumber(player)
+    if player then lastMdtRead[player] = nil end
+end)
+
+RegisterCommand("ncpdwarrant", function(source, args)
+    local player = tonumber(source)
+    if not player or player <= 0 or Open77.acl.isAllowed(player, "command.admin") ~= true then return end
+    local subject, action = args[1], args[2]
+    if type(subject) ~= "string" or #subject > 100 or not subject:match("^NPC%-%d+%-%d+$")
+        or (action ~= "on" and action ~= "off") then
+        return replyOfficer(player, "Usage: /ncpdwarrant <NPC subject ID> <on|off>")
+    end
+    if not warrantStoreReady then return replyOfficer(player, "Warrant records are unavailable.") end
+    CreateThread(function()
+        local ok = pcall(function()
+            MySQL.update.await([[INSERT INTO ncpd_warrants (subject, active) VALUES (?, ?)
+                ON DUPLICATE KEY UPDATE active = VALUES(active)]], {subject, action == "on" and 1 or 0})
+        end)
+        replyOfficer(player, ok and ("Warrant " .. action .. " for " .. subject .. ".") or "Could not update warrant.")
+    end)
+end, false)
+
+RegisterCommand("ncpd", function(source, args)
+    local player = tonumber(source)
+    if not player or not deskOfficer(player) then return end
+    if not args[1] or args[1] == "menu" then TriggerClientEvent(ncpdPrefix .. "open", player, {}) end
+end, true)
+
+RegisterNetEvent(ncpdPrefix .. "streetRequest", function(action, rawId)
+    if action ~= "engage" and action ~= "startEscort" and action ~= "stopEscort"
+        and action ~= "releaseCustody" and action ~= "release" and action ~= "identify"
+        and action ~= "lookup" and action ~= "menuArrest" and action ~= "cuff" then return end
+    local player, npcId = tonumber(source), math.tointeger(tonumber(rawId))
+    if not player or player <= 0 or not npcId or npcId <= 0 then return end
+    local id = tostring(npcId)
+    local point, walker = deskOfficer(player), crowd.walkers[id]
+    local npc = walker and Open77.npcs.get(id)
+    if not point or not npc or not api.alive(id) or (point.bucket or 0) ~= walker.bucket then return end
+    if (npc.x-point.x)^2 + (npc.y-point.y)^2 + (npc.z-point.z)^2 > 5^2 then
+        return replyOfficer(player, "Move closer to the pedestrian.")
+    end
+    local hold = ncpdHolds[player]
+    if action == "engage" then
+        if hold and hold.id == id then return end
+        if walker.ncpdHold or walker.state ~= "walking" then return replyOfficer(player, "This pedestrian cannot be stopped right now.") end
+        if not api.setAiMode(id, "frozen") then return replyOfficer(player, "Could not stop this pedestrian.") end
+        if hold then releaseHold(hold) end
+        hold = {id=id, officer=player, walker=walker}
+        ncpdHolds[player], walker.ncpdHold = hold, hold
+        local task = walker.task
+        walker.task, walker.visitsAt = nil, nil
+        if task then api.cancel(id, task, "ncpd_hold") end
+        local yaw = math.deg(math.atan(npc.x - point.x, point.y - npc.y))
+        Open77.npcs.setTransform(id, {position={x=npc.x,y=npc.y,z=npc.z}, yaw=yaw})
+        custodyState(hold)
+        replyOfficer(player, "Pedestrian stopped.")
+    elseif hold and hold.id == id then
+        if action == "identify" or action == "lookup" or action == "menuArrest" or action == "cuff" then
+            checkCustody(hold, action)
+        elseif action == "startEscort" and not hold.escorting then
+            hold.escorting = true
+            custodyState(hold)
+            TriggerClientEvent(ncpdPrefix .. "escortState", player, true)
+        elseif action == "stopEscort" then endEscort(hold)
+        elseif action == "release" or action == "releaseCustody" then releaseHold(hold) end
+    end
+end)
+
+RegisterNetEvent("open77_pedestrians:escortInput", function(_, cancel)
+    local player = tonumber(source)
+    local hold = player and ncpdHolds[player]
+    if hold and cancel == true then endEscort(hold) end
+end)
+
+CreateThread(function()
+    while true do
+        Wait(200)
+        for _, hold in pairs(ncpdHolds) do
+            local point = deskOfficer(hold.officer)
+            local npc = Open77.npcs.get(hold.id)
+            if not point or not npc or not api.alive(hold.id) or (point.bucket or 0) ~= hold.walker.bucket
+                or (point.x-npc.x)^2 + (point.y-npc.y)^2 + (point.z-npc.z)^2 > 8^2 then
+                releaseHold(hold)
+            elseif hold.escorting then
+                local yaw = point.yaw or point.heading or npc.yaw or 0
+                local angle = math.rad(yaw)
+                local x, y = point.x - math.sin(angle) * 1.05, point.y + math.cos(angle) * 1.05
+                if (x-npc.x)^2 + (y-npc.y)^2 + (point.z-npc.z)^2 > 0.15^2
+                    or math.abs(((yaw - (npc.yaw or 0) + 180) % 360) - 180) > 8 then
+                    Open77.npcs.setTransform(hold.id, {position={x=x,y=y,z=point.z}, yaw=yaw})
+                end
+            end
+        end
+    end
+end)

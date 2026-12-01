@@ -383,6 +383,7 @@ end
 -- for is removed.
 -- `reason` (and `kind`, `traffic` unless the walker calms) only name the decision in its `[crowd] task` line.
 function Open77CrowdScheduler:walk(walker, visits, reason, kind)
+    if walker.ncpdHold then return false end
     local api = self.api
     if walker.task then api.cancel(walker.npc, walker.task, "traffic") end
     local options = { speed = "walk" }
@@ -629,7 +630,9 @@ function Open77CrowdScheduler:tick(budget)
                         self.excludedRetired = (self.excludedRetired or 0) + 1
                     end
                 end
-                if retire then
+                if walker.ncpdHold and walker.state ~= "dead" then
+                    -- The custody controller owns movement until release.
+                elseif retire then
                     self:drop(walker, true)
                 elseif walker.state == "walking" and self:stuck(walker, now, (row.authorityPlayerId or 0) ~= 0) then
                     -- A native body can get stuck against geometry: it leaves.
@@ -1122,6 +1125,7 @@ function Open77CrowdScheduler:create(state, player, lane, x, y, z, heading, reco
     local walker = { npc = tostring(npc), nid = tonumber(npc), bucket = player.bucket, state = "walking", lane = lane,
         x = x, y = y, z = z, record = r, body = lanes.recordBody[r] or 0 }
     self.walkers[walker.npc] = walker
+    if self.api.markStreet then self.api.markStreet(walker.npc) end
     state.active = state.active + 1
     local bucketCells = state.cells[player.bucket]
     if not bucketCells then bucketCells = { pass = self.rowsPass }; state.cells[player.bucket] = bucketCells end
@@ -1141,7 +1145,7 @@ end
 -- death was). It calms fleeTimeoutMs later. One already panicking keeps its flight.
 function Open77CrowdScheduler:panic(npcId, source, origin, why)
     local walker = self.walkers[npcId]
-    if not walker or not PANICKABLE[walker.state] then return end
+    if not walker or walker.ncpdHold or not PANICKABLE[walker.state] then return end
     local api, config = self.api, self.config
     local was = walker.state
     if walker.task then
@@ -1221,7 +1225,7 @@ function Open77CrowdScheduler:onDamaged(npcId, source)
         return
     end
     if not self.config.panic then return end
-    if not walker or not PANICKABLE[walker.state] or not self:living(npcId) then return end
+    if not walker or walker.ncpdHold or not PANICKABLE[walker.state] or not self:living(npcId) then return end
     local origin = { x = walker.x, y = walker.y, z = walker.z }
     self:panic(npcId, source, origin)
     self.api.panicNear(walker.bucket, origin, npcId)
@@ -1241,6 +1245,7 @@ end
 
 -- The end of the walker's current task: it is over, so there is nothing left of it to cancel.
 function Open77CrowdScheduler:onTaskState(npcId, taskId, status, reason)
+    if self.walkers[npcId] and self.walkers[npcId].ncpdHold then return end
     if not TERMINAL[status] then return end
     local walker = self.walkers[npcId]
     if walker and walker.task ~= tostring(taskId) then

@@ -30,9 +30,7 @@ AddEventHandler("ewgc_scanner:interact", function()
             end
             return
         end
-        if not call("open77_contextmenu", "isReady") then return end
-        if not call("open77_quickhack", "isScanning") then return end
-        if call("open77_quickhack", "close") then call("open77_contextmenu", "openScannerInteraction") end
+
     end)
     handling = false
     if not ok then Open77.log.warn("Scanner interaction: " .. tostring(reason)) end

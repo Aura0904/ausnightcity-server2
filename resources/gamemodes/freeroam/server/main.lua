@@ -876,16 +876,6 @@ local function requirePlayer(source, raw)
     return true
 end
 
-RegisterCommand("freeroam", function(source, args, raw)
-    if not requirePlayer(source, raw) then return end
-    if args.n ~= 0 then return output(source, raw, false, "usage: freeroam") end
-    requestWeaponSnapshot(source)
-    pushGarageState(source)
-    pushPlayerState(source)
-    TriggerClientEvent("freeroam:menu:open", source, {})
-    output(source, raw, true, "opening the freeroam menu")
-end, false)
-
 RegisterCommand("cinematic", function(source, args, raw)
     if not source or source <= 0 then return output(source, raw, false, "player command only") end
     local choice = tostring(args[1] or ""):lower()

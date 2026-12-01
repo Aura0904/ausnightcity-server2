@@ -19,4 +19,4 @@ web_ui_auto_create false
 web_files { "web/**" }
 
 permissions { "database.access", "acl.read", "local.events", "network.events",
-    "players.read", "players.life.read", "players.teleport", "world.markers", "world.debug", "world.vehicles", "player.equipment.edit", "player.equipment.read", "camera.script", "world.transform", "world.query" }
+    "players.read", "players.life.read", "players.teleport", "world.markers", "world.debug", "world.vehicles", "world.npcs", "player.equipment.edit", "player.equipment.read", "camera.script", "world.transform", "world.query" }

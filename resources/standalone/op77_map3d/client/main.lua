@@ -615,15 +615,6 @@ local function syncMinimapSurface()
     if want then createSurface("mini") end
 end
 
--- The open map sees the same press: its page closes it and this mapping fires too, so a
--- press right after a toggle is the same press (it reopened the map), and letters typed in
--- the search box are not a map key.
-local ok, effective = pcall(RegisterKeyMapping, C.key.id, C.key.name, C.key.key, function()
-    if not pageReady or (open and typing) or clock() - lastToggle < 350 then return end
-    setOpen(not open)
-end)
-if not ok then warn("key", "key mapping refused: " .. tostring(effective)) end
-
 -- Minimap zoom: held keys, the page zooms while one is down (and remembers the level).
 -- A client that does not know the key (the numpad before Unstable 167) gets the fallback
 -- key under its own id, so the player's binding of the first one is kept for later.

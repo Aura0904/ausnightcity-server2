@@ -189,7 +189,6 @@ local function openPanel(id)
     if id <= 0 then return end
     TriggerClientEvent("deathmatch:panel", id, true)
 end
-RegisterCommand("pvp", function(id) openPanel(id) end, false)
 RegisterCommand("pvp.join", function(id) if id > 0 then DM.round.join(id) end end, false)
 RegisterCommand("pvp.blade", function(id) if id > 0 then DM.round.join(id, "blade"); DM.broadcastState() end end, false)
 RegisterCommand("pvp.leave", function(id) if id > 0 then DM.leave(id, "auto"); DM.broadcastState() end end, false)

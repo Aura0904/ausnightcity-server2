@@ -204,6 +204,7 @@ local cars = {}
 -- report or a death announcement is resolved through, so neither walks the
 -- fleet. It holds exactly the drivers of the cars in `cars`.
 local driverCars = {}
+local nextPolicePlate = 0
 -- Killed drivers whose bodies are still in the world, by NPC id. Their cars
 -- have already left `cars`; see `keepCorpse` and `sweepCorpses`.
 local corpses = {}
@@ -1794,6 +1795,20 @@ local function spawnOne(players)
     selection.runtime.use[selection.corridorIndex] = vehicleId
     holdSpan(selection)
     driverCars[driverId] = vehicleId
+    local driverBag = Open77.state.entity("npc", driverId)
+    if driverBag then driverBag:set("ncpdTrafficDriver", true) end
+    -- Allocate the displayed plate only if the native projection accepted the text.
+    local plate
+    repeat
+        nextPolicePlate = nextPolicePlate % 99999 + 1
+        plate = ("NC%05d"):format(nextPolicePlate)
+        for _, car in pairs(cars) do
+            if car.ncpdPlate == plate then plate = nil; break end
+        end
+    until plate
+    if type(Open77.vehicles.setPlate) == "function" and Open77.vehicles.setPlate(vehicleId, plate) == true then
+        cars[vehicleId].ncpdPlate = plate
+    end
     log("spawned car %s on corridor %s profile %s vehicle %s (%s) driver %s (%s)",
         tostring(vehicleId), name, profile.name, profile.vehicleRecord, vehicleAppearance,
         profile.driverRecord, driverAppearance)
@@ -3215,3 +3230,140 @@ AddEventHandler("onResourceStop", function(name)
         end
     end
 end)
+
+-- NCPD vehicle stops are tied to the active traffic entry and its duty officer.
+do
+    local prefix = "open77_traffic:ncpd:"
+    local stops, lastRequest = {}, {}
+    local supported = {plate=true, plateview=true, stop=true, status=true, release=true,
+        id=true, inspect=true, question=true}
+    local firstNames = {"Marcus","David","Vera","Judy","Alex","Rosa"}
+    local lastNames = {"Rivera","Morgan","Chen","Vega","Reyes","Park"}
+
+    local function onDuty(player)
+        local ok, value = pcall(function() return exports.ewgc_ncpd_precincts:isSwornOnDuty(player) end)
+        return ok and value == true
+    end
+
+    local function reply(player, message)
+        TriggerClientEvent(prefix .. "reply", player, message)
+        TriggerClientEvent("chat:addMessage", player, {type="system", author="NCPD", text=message})
+    end
+
+    local function driver(vehicleId, entry)
+        if not entry.ncpdDriver then
+            entry.ncpdDriver = {
+                subject = "NPC-" .. math.floor(Open77.time.unix()) .. "-" .. tostring(entry.driverId or vehicleId),
+                name = firstNames[math.random(#firstNames)] .. " " .. lastNames[math.random(#lastNames)],
+                registration = math.random(100) <= 15 and "expired" or "valid",
+            }
+        end
+        return entry.ncpdDriver
+    end
+
+    local function release(id, stop)
+        if stop.frozen and Open77.vehicles.setFrozen(id, false) ~= true then return false end
+        stop.frozen = nil
+        local state = Open77.vehicles.ai.state(id)
+        if state and state.pattern == "stop" and not Open77.vehicles.ai.setTrafficPattern(id, "default") then return false end
+        stops[id] = nil
+        return true
+    end
+
+    local function resolve(target, kind)
+        if kind == "driver" then return driverCars[math.tointeger(tonumber(target))] end
+        if target:match("^%d+$") then return math.tointeger(tonumber(target)) end
+        local plate = target:upper()
+        for id, entry in pairs(cars) do
+            if entry.ncpdPlate == plate then return id end
+        end
+    end
+
+    local function showRecord(player, id, entry, open)
+        local data = driver(id, entry)
+        CreateThread(function()
+            local ok, rows = pcall(function()
+                MySQL.update.await("INSERT IGNORE INTO ncpd_subjects (subject, name) VALUES (?, ?)", {data.subject, data.name})
+                return MySQL.query.await("SELECT active FROM ncpd_warrants WHERE subject = ? LIMIT 1", {data.subject})
+            end)
+            if cars[id] ~= entry or not onDuty(player) then return end
+            local anchor, vehicle = currentPlayerAnchor(player), Open77.vehicles.get(id)
+            if not anchor or not vehicle or not trackedDistance(entry, vehicle.position, anchor, 30^2) then return end
+            local dossier = {subject=data.subject, name=data.name, registration=data.registration}
+            if ok and type(rows) == "table" then
+                dossier.wanted = rows[1] ~= nil and tonumber(rows[1].active) == 1
+            end
+            TriggerClientEvent(prefix .. (open and "open" or "record"), player, {
+                plate=entry.ncpdPlate, npc=entry.driverId and tostring(entry.driverId), dossier=dossier,
+                message=(entry.ncpdPlate or "Plate unavailable") .. " | Registration " .. data.registration,
+            })
+        end)
+    end
+
+    RegisterNetEvent(prefix .. "vehicleRequest", function(action, target, kind)
+        local player = tonumber(source)
+        if not player or player <= 0 or type(action) ~= "string" or type(target) ~= "string" or #target > 24 then return end
+        if not onDuty(player) then return end
+        if not supported[action] then return reply(player, "This traffic action is unavailable.") end
+        if kind ~= nil and kind ~= "driver" then return end
+        local now = Open77.time.monotonic()
+        if lastRequest[player] and now - lastRequest[player] < 0.35 then return end
+        lastRequest[player] = now
+        local id = resolve(target, kind)
+        local entry = id and cars[id]
+        local anchor = entry and currentPlayerAnchor(player)
+        local vehicle = anchor and Open77.vehicles.get(id)
+        local range = (action == "id" or action == "inspect" or action == "question") and 5 or 30
+        if not vehicle or not trackedDistance(entry, vehicle.position, anchor, range^2)
+            or Open77.vehicles.isVisibleTo(id, player) ~= true then
+            return reply(player, "No matching traffic vehicle in range.")
+        end
+        if action == "plate" or action == "plateview" then return showRecord(player, id, entry, action == "plateview") end
+        local stop = stops[id]
+        if stop and stop.entry ~= entry then stops[id] = nil; stop = nil end
+        if stop and stop.officer ~= player then return reply(player, "Another officer owns this stop.") end
+        if action == "stop" then
+            if stop then return reply(player, "Stop already requested.") end
+            if playerOccupied(vehicle) or vehicleWrecked(vehicle) then return reply(player, "This vehicle cannot be stopped.") end
+            local accepted, reason = Open77.vehicles.ai.setTrafficPattern(id, "stop")
+            if not accepted then return reply(player, "Stop refused: " .. tostring(reason)) end
+            stops[id] = {entry=entry, officer=player, expires=now+180}
+            return reply(player, "Stop requested. Use Check stop status.")
+        end
+        if not stop then return reply(player, "Request a stop first.") end
+        if action == "release" then
+            return reply(player, release(id, stop) and "Vehicle released." or "Could not release the vehicle.")
+        end
+        local state = Open77.vehicles.ai.state(id)
+        local held = stop.frozen or (state and state.pattern == "stop" and state.patternStatus == "applied")
+        if action == "status" then
+            return reply(player, held and "Vehicle stopped." or "Stop status: " .. tostring(state and state.patternStatus or "pending"))
+        end
+        if not held then return reply(player, "Wait for the vehicle to stop.") end
+        if action == "id" or action == "inspect" then return showRecord(player, id, entry, true) end
+        local data = driver(id, entry)
+        reply(player, data.name .. (data.registration == "expired" and ": I forgot to renew my registration, officer."
+            or ": I'm just heading home, officer."))
+    end)
+
+    AddEventHandler("onPlayerDisconnected", function(player) lastRequest[tonumber(player) or 0] = nil end)
+    CreateThread(function()
+        while true do
+            Wait(500)
+            for id, stop in pairs(stops) do
+                local vehicle = cars[id] == stop.entry and Open77.vehicles.get(id)
+                if not vehicle then stops[id] = nil
+                elseif Open77.time.monotonic() >= stop.expires or not onDuty(stop.officer)
+                    or playerOccupied(vehicle) or vehicleWrecked(vehicle) then
+                    release(id, stop)
+                elseif not stop.frozen then
+                    local state = Open77.vehicles.ai.state(id)
+                    if state and state.pattern == "stop" and state.patternStatus == "failed"
+                        and Open77.vehicles.isFrozen(id) == false then
+                        stop.frozen = Open77.vehicles.setFrozen(id, true) == true
+                    end
+                end
+            end
+        end
+    end)
+end

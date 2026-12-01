@@ -317,3 +317,14 @@ span { white-space: nowrap; }
 
 /* ======================================================================== glitch (lock, decode) */
 #np-name.glitch, #p-name.glitch { filter: chromatic(3 0.4); }
+
+#list.empty #desc { display: none; }
+#list.interact-list { width: 300dp; }
+.interact-list #list-head { height: 32dp; margin-left: 6dp; }
+.interact-list #deck-ver, .interact-list #list-rule, .interact-list #desc-meta { display: none; }
+.interact-list #list-title { left: 0; top: 4dp; font-size: 13dp; color: #d9ebb5; }
+.interact-list .qh { width: 284dp; height: 34dp; margin-bottom: 6dp; background-color: #14231ded; decorator: fx(chamfer 5 1 0.85 0 #526b54); }
+.interact-list .qh .bg, .interact-list .qh .state, .interact-list .qh .icon { display: none; }
+.interact-list .qh .label { left: 12dp; top: 7dp; font-size: 14dp; color: #e2eddc; }
+.interact-list .qh.sel { background-color: #263d2af2; decorator: fx(chamfer 5 1 1 0 #c8e68f); }
+.interact-list #desc { width: 282dp; margin-left: 6dp; }

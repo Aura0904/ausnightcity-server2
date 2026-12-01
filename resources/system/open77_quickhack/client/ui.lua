@@ -378,7 +378,7 @@ end
 -- ---------------------------------------------------------------------------------- quickhack list
 local STATE_TEXT = { ready = "READY", cooldown = "COOLDOWN", noram = "READY", range = "OUT OF RANGE", blocked = "BLOCKED", busy = "UPLOADING" }
 
-local function rowRml(i, def, offer)
+local function rowRml(i, def, offer, interactions)
     local state = offer.state
     local cls = "qh"
     if state == "blocked" or state == "range" then cls = cls .. " blocked"
@@ -387,9 +387,11 @@ local function rowRml(i, def, offer)
     elseif state == "busy" then cls = cls .. " busy" end
     return ('<div class="%s" id="q%d"><div class="bg"></div><div class="glowbar"></div>'
         .. '<span class="label">%s</span><div class="state"><span id="qs%d">%s</span></div>'
-        .. '<div class="cost"><span class="num">%d</span><div class="pip"></div></div>'
+        .. '%s'
         .. '<div class="icon"><img src="%s"/><div class="stamp"></div></div><div class="cd" id="qc%d"></div><div class="flash" id="qf%d"></div></div>')
-        :format(cls, i, M.escape(def.label), i, STATE_TEXT[state] or "READY", def.ram, M.iconSrc(def.icon), i, i)
+        :format(cls, i, M.escape(def.label), i, STATE_TEXT[state] or "READY",
+            interactions and "" or ('<div class="cost"><span class="num">%d</span><div class="pip"></div></div>'):format(def.ram),
+            M.iconSrc(def.icon), i, i)
 end
 
 -- the game's list bows: rows shift right the further they are from the middle
@@ -401,15 +403,19 @@ local function rowShift(i, n, selected)
     return x
 end
 
-function M.setOffers(offers, catalogue, selected, animateIn)
+function M.setOffers(offers, catalogue, selected, animateIn, interactions)
     if not ui then return end
+    S.interactions = interactions == true
+    ui:class("#list", "interact-list", S.interactions)
+    ui:merge("qh", {emptyText=S.interactions and "NO INTERACTIONS AVAILABLE" or "NO QUICKHACKS AVAILABLE",
+        descTitle="", descText="", descUpload="", descCooldown=""})
     S.rows = {}
     local parts = {}
     for i, o in ipairs(offers) do
         local def = catalogue[o.id]
         if def then
             S.rows[#S.rows + 1] = { offer = o, def = def }
-            parts[#parts + 1] = rowRml(#S.rows, def, o)
+            parts[#parts + 1] = rowRml(#S.rows, def, o, interactions)
         end
     end
     S.rowCount = #S.rows
@@ -460,9 +466,11 @@ function M.select(index, silent)
     index = clamp(index, 1, S.rowCount)
     local previous = S.selected
     S.selected = index
+    local first = math.max(1, math.min(index - 2, S.rowCount - 5))
     for i = 1, S.rowCount do
+        if S.interactions then ui:style("#q" .. i, {display=i >= first and i < first + 6 and "block" or "none"}) end
         ui:class("#q" .. i, "sel", i == index)
-        ui:animate("#q" .. i, { to = { x = rowShift(i, S.rowCount, index) }, spring = { duration = 0.26, bounce = 0.2 } })
+        ui:animate("#q" .. i, { to = { x = S.interactions and (i == index and dp(8) or 0) or rowShift(i, S.rowCount, index) }, spring = { duration = 0.26, bounce = 0.2 } })
     end
     if not silent or previous ~= index then
         ui:animate("#q" .. index .. " .icon", { from = { scale = 1.18 }, to = { scale = 1 }, spring = { duration = 0.3, bounce = 0.45 } })
@@ -505,6 +513,12 @@ end
 
 -- ---------------------------------------------------------------------------------- per-frame placement
 -- sx, sy in px; scale grows the reticle for close targets; head is the nameplate anchor (px)
+function M.positionFreeInteractions()
+    if not ui or not S.listShown or S.lastPlace == "free-interactions" then return end
+    S.lastPlace = "free-interactions"
+    ui:style("#list", {left=px(math.max(dp(20), S.width / 2 - dp(385))), top=px(S.height * 0.35)})
+end
+
 function M.place(sx, sy, scale, hx, hy, distance, visible)
     if not ui then return end
     if not visible then
@@ -531,6 +545,12 @@ function M.place(sx, sy, scale, hx, hy, distance, visible)
         local listW, listH = dp(460), dp(62 + 69 * math.max(1, S.rowCount) + 120)
         local lx = clamp(sx - dp(140) * scale - listW - dp(40), dp(60), S.width - listW - dp(560))
         local ly = clamp(sy - listH / 2 + dp(40), dp(150), S.height - listH - dp(90))
+        if S.interactions then
+            local width = dp(300)
+            local height = dp(34 + 40 * math.max(1, math.min(6, S.rowCount)) + 88)
+            lx = clamp(sx - dp(90) * scale - width, dp(20), math.max(dp(20), S.width - width - dp(20)))
+            ly = clamp(sy - height / 2, dp(88), math.max(dp(88), S.height - height - dp(55)))
+        end
         ui:style("#list", { left = px(lx), top = px(ly) })
     end
 end

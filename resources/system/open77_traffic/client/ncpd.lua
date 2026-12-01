@@ -464,6 +464,20 @@ local function canUseStreetAction(context)
     local data = context.action and context.action.data
     local custodyOfficer = tonumber(bag:get("ncpdCustodyOfficer"))
     local mine = custodyOfficer and custodyOfficer == Open77.players.localId()
+    if data and bag:get("ncpdStreetHoldOnly") == true then
+        local action = data.action
+        local access = streetAccess[tostring(target.npcId)]
+        if action == "engage" then return custodyOfficer == nil end
+        if not mine then return false end
+        if action == "release" or action == "identify" then return true end
+        if action == "lookup" then return access and access.identified == true end
+        if action == "cuff" or action == "menuArrest" then
+            if not access or not access.identified or not access.wanted then return false end
+            if action == "cuff" then return bag:get("ncpdStreetCuffed") ~= true end
+            return bag:get("ncpdStreetArrested") ~= true
+        end
+        if action ~= "startEscort" and action ~= "stopEscort" then return false end
+    end
     if data and (data.action == "startEscort" or data.action == "stopEscort" or data.action == "releaseCustody") then
         if not mine then return false end
         local escorting = bag:get("ncpdEscorting") == true

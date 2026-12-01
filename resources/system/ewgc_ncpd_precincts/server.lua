@@ -5,6 +5,8 @@ local pdMarker = "pd-map-marker"
 local garage = "pd-vehicle-garage"
 local points, busy = {}, {}
 local databaseReady = false
+local dutyOfficer
+local deskDuty, deskOutfits = {}, {}
 local limit = 16
 
 local function reply(player, message)
@@ -39,6 +41,37 @@ end
 local function doorwayEnabled(id)
     return id ~= dutyComputer and id ~= uniformWardrobe and id ~= pdMarker and id ~= garage and not id:match("^pd%-vehicle%-bay%-%d+$") and id ~= "glen" and id:gsub("[_%-]", "") ~= "glenpd"
 end
+
+local function spawnDutyOfficer()
+    local station = points[dutyComputer]
+    local point = station and station.outside
+    if not point then return end
+    if dutyOfficer then
+        if Open77.npcs.remove(dutyOfficer) ~= true then return end
+        dutyOfficer = nil
+    end
+    local id, reason = Open77.npcs.create({
+        record = "Character.arr_ncpd_constable_ranged1_lexington_ma",
+        position = {x = point.x, y = point.y, z = point.z},
+        yaw = ((point.heading or 0) + 180) % 360,
+        bucket = 0, aiMode = Open77.npcs.ai.frozen, damagePolicy = "immortal",
+        behavior = {aiEnabled = false, combatEnabled = false, perceptionEnabled = false, voiceEnabled = false},
+    })
+    dutyOfficer = id
+    if not id then print("[NCPD precincts] Duty officer could not spawn: " .. tostring(reason)) end
+end
+
+local function officerOnDuty(player)
+    if Open77.acl.isAllowed(player, "command.ncpd") ~= true then return false end
+    local ok, allowed = pcall(function() return exports.open77_traffic:isPrecinctOfficerOnDuty(player) end)
+    if ok then return allowed == true end
+    return deskDuty[player] == true
+end
+
+exports("isSwornOnDuty", function(player)
+    local caller = GetInvokingResource()
+    return (caller == "open77_pedestrians" or caller == "open77_traffic") and officerOnDuty(player)
+end)
 
 local function publish(player)
     local complete = {}
@@ -83,6 +116,7 @@ CreateThread(function()
         end
     end
     databaseReady = true
+    spawnDutyOfficer()
     publish(-1)
 end)
 
@@ -128,8 +162,9 @@ local function savePoint(source, args)
             return reply(player, "Could not save the doorway.")
         end
         pair[side] = point
+        if id == dutyComputer then spawnDutyOfficer() end
         publish(-1)
-        if id == dutyComputer then return reply(player, "Saved the NCPD duty computer.") end
+        if id == dutyComputer then return reply(player, "Saved the NCPD duty officer location.") end
         if id == uniformWardrobe then return reply(player, "Saved the NCPD uniform wardrobe.") end
         if id == pdMarker then return reply(player, "Saved The Glen NCPD map marker.") end
         if bayNumber then return reply(player, ("Saved NCPD vehicle bay %d."):format(bayNumber)) end
@@ -168,18 +203,37 @@ end)
 
 RegisterNetEvent(prefix .. "useDutyComputer", function(expectedOnDuty, uniform)
     local player = tonumber(source)
-    if not player or player <= 0 or type(expectedOnDuty) ~= "boolean"
-        or Open77.acl.isAllowed(player, "command.ncpd") ~= true then return end
+    if not player or player <= 0 or type(expectedOnDuty) ~= "boolean" then return end
     if uniform ~= nil and uniform ~= "patrol" and uniform ~= "maxtac" then return end
     local station = points[uniform and uniformWardrobe or dutyComputer]
     local target = station and station.outside
     local point = position(player)
     if not point or not target then return end
     if (point.x - target.x)^2 + (point.y - target.y)^2 + (point.z - target.z)^2 > 2^2 then return end
+    if Open77.acl.isAllowed(player, "command.ncpd") ~= true then
+        if deskOutfits[player] then exports.open77_appearance:clearTemporaryOutfit(player) end
+        deskOutfits[player], deskDuty[player] = nil, nil
+        TriggerClientEvent(prefix .. "doorDuty", player, false, false)
+        return reply(player, "You are not a sworn officer.")
+    end
     local ok = pcall(function()
         exports.open77_traffic:usePrecinctDutyComputer(player, expectedOnDuty, uniform)
     end)
-    if not ok then reply(player, "The NCPD duty system is unavailable.") end
+    if ok then return end
+    if uniform then return reply(player, "The NCPD uniform service is unavailable.") end
+    local current = deskDuty[player] == true
+    if current == expectedOnDuty then
+        current = not current
+        if not current and deskOutfits[player] then
+            local cleared, reason = exports.open77_appearance:clearTemporaryOutfit(player)
+            if not cleared then return reply(player, "Could not restore civilian clothing: " .. tostring(reason)) end
+            deskOutfits[player] = nil
+        end
+        deskDuty[player] = current or nil
+        reply(player, current and "You are now on NCPD duty." or "You are now off NCPD duty.")
+    end
+    TriggerClientEvent(prefix .. "doorDuty", player, current, true)
+    TriggerClientEvent("open77_traffic:ncpd:duty", player, current)
 end)
 RegisterNetEvent(prefix .. "equipWardrobeSlots", function(choices)
     local player = tonumber(source)
@@ -197,6 +251,13 @@ RegisterNetEvent(prefix .. "equipWardrobeSlots", function(choices)
     local called, applied, reason = pcall(function()
         return exports.open77_traffic:equipPrecinctWardrobeSlots(player, slots)
     end)
+    if not called and deskDuty[player] then
+        local outfit = {}
+        for slot, record in pairs(deskOutfits[player] or {}) do outfit[slot] = record end
+        for slot, record in pairs(slots) do outfit[slot] = record end
+        called, applied, reason = pcall(function() return exports.open77_appearance:setTemporaryOutfit(player, outfit) end)
+        if called and applied then deskOutfits[player] = outfit end
+    end
     TriggerClientEvent(prefix .. "wardrobeEquipResult", player, called and applied == true,
         called and reason or "The NCPD wardrobe is unavailable.")
 end)
@@ -223,7 +284,7 @@ local function presetCharacter(player)
     local point = position(player)
     local target = points[uniformWardrobe] and points[uniformWardrobe].outside
     if not point or not target or (point.x-target.x)^2 + (point.y-target.y)^2 + (point.z-target.z)^2 > 2^2
-        or not exports.open77_traffic:isPrecinctOfficerOnDuty(player) then return end
+        or not officerOnDuty(player) then return end
     return exports.open77_appearance:character(player)
 end
 
@@ -345,13 +406,6 @@ local function applyLock(door, locked)
         if not enabled then return false, actionError end
     end
     return service:setLocked(door.id, 0, locked)
-end
-
-local function officerOnDuty(player)
-    local ok, allowed = pcall(function()
-        return exports.open77_traffic:isPrecinctOfficerOnDuty(player)
-    end)
-    return ok and allowed == true
 end
 
 local garageModels = {
@@ -578,6 +632,7 @@ RegisterNetEvent(prefix .. "sync", function()
     if not player or player <= 0 then return end
     if databaseReady then publish(player) end
     TriggerClientEvent(prefix .. "doorDuty", player, officerOnDuty(player), Open77.acl.isAllowed(player, "command.ncpd") == true)
+    TriggerClientEvent("open77_traffic:ncpd:duty", player, officerOnDuty(player))
     if locksReady then publishDoors(player) end
 end)
 
@@ -781,6 +836,7 @@ end)
 AddEventHandler("onPlayerDisconnected", function(player)
     player = tonumber(player)
     if player then
+        deskOutfits[player], deskDuty[player] = nil, nil
         busy[player] = nil
         returnPrompts[player] = nil
         clearVehiclePreview(player)

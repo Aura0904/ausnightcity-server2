@@ -8,9 +8,11 @@ local UI = QuickhackUi
 local KEY_PREFIX = "open77_quickhack_"
 
 local catalogue = {}                    -- id -> public definition
+local deckSynced = false
 local deck = { ram = 0, maxRam = cfg.deck.maxRam, regen = 0, enabled = true, cooldowns = {}, at = 0 }
 local registry, auto = {}, { player = true }
 local scanning, lock = false, nil
+local interactionId, nextInteractionId, interactionRows
 local candidate = nil                   -- { key, since } a target the crosshair moved to
 local seq = 0
 local uploads, alert = {}, nil
@@ -368,6 +370,7 @@ local function sendScan(silent)
 end
 
 local function lockTarget(t)
+    interactionId, interactionRows = nil, nil
     if lock and lock.key == tkey(t.kind, t.id) then return end
     if cfg.debugAnchors then print(("[open77_quickhack] lock %s:%s"):format(t.kind, tostring(t.id))) end
     if lock then UI.unlock(); release(lock) end
@@ -383,6 +386,7 @@ local function lockTarget(t)
 end
 
 local function unlockTarget()
+    interactionId, interactionRows = nil, nil
     if not lock then return end
     release(lock)
     lock = nil
@@ -399,6 +403,25 @@ local function liveOffers()
     return list
 end
 
+
+local function requestInteractions()
+    nextInteractionId = (nextInteractionId or 0) + 1
+    interactionId, interactionRows = nextInteractionId, {}
+    UI.setOffers({}, {}, 1, false, true)
+    TriggerEvent("ewgc_scanner:listActions", interactionId, lock and lock.kind, lock and lock.id)
+end
+
+AddEventHandler("ewgc_scanner:actions", function(id, actions)
+    if not scanning or id ~= interactionId or (lock and lock.tab == "hacking") then return end
+    local offers, defs = {}, {}
+    for _, action in ipairs(actions) do
+        defs[action.token] = {label=action.label, description=action.description, icon="device", ram=0, upload=0, cooldown=0}
+        offers[#offers+1] = {id=action.token, state=action.blocked and "blocked" or "ready"}
+    end
+    interactionRows = offers
+    UI.setOffers(offers, defs, 1, false, true)
+end)
+
 local function reveal()
     if not lock or lock.revealed or not lock.data then return end
     lock.revealed = true
@@ -408,13 +431,7 @@ local function reveal()
     local target = lock.data.target
     UI.lock({ name = target.name, tone = target.tone })
     UI.showData(target, lock.offers, catalogue, { ram = ramNow(), maxRam = deck.maxRam, regen = deck.regen })
-    if lock.data.enabled == false then
-        UI.setOffers({}, catalogue, 1, true)
-        UI.toast("OFFLINE", "CYBERDECK OFFLINE", true)
-    else
-        UI.setOffers(liveOffers(), catalogue, 1, true)
-        sfx("menuOpen")
-    end
+    requestInteractions()
 end
 
 local refusedUntil = {}                 -- target key -> time: a refused target is not re-locked at once
@@ -432,7 +449,7 @@ RegisterNetEvent("open77_quickhack:scanResult", function(r)
     end
     lock.data = r
     lock.offers = r.offers or {}
-    if lock.revealed then
+    if lock.revealed and lock.tab == "hacking" then
         -- a silent refresh: keep the list, update its states (and rebuild when the set changed)
         local before, same = UI.rowCount(), true
         if before ~= #lock.offers then same = false end
@@ -443,7 +460,15 @@ end)
 
 -- ---------------------------------------------------------------------------------- execute
 local function execute()
-    if not scanning or not lock or not lock.revealed then return end
+    if not scanning then return end
+    if not lock or lock.tab ~= "hacking" then
+        local row = interactionRows and UI.selected()
+        if row and row.offer.state == "ready" then
+            TriggerEvent("ewgc_scanner:runAction", interactionId, row.offer.id)
+        elseif not row then requestInteractions() end
+        return
+    end
+    if not lock.revealed then return end
     local row, index = UI.selected()
     if not row then return end
     local o = liveOffer(row.offer)
@@ -553,6 +578,7 @@ end)
 
 RegisterNetEvent("open77_quickhack:deck", function(d)
     if type(d) ~= "table" then return end
+    deckSynced = true
     deck.ram, deck.maxRam, deck.regen = tonumber(d.ram) or deck.ram, tonumber(d.maxRam) or deck.maxRam, tonumber(d.regen) or 0
     deck.enabled = d.enabled ~= false
     deck.at = now()
@@ -609,6 +635,7 @@ end
 local function closeScanner()
     if not scanning then return end
     scanning = false
+    interactionId, interactionRows = nil, nil
     if lock then
         if lock.revealed then sfx("menuClose") end
         release(lock)
@@ -622,7 +649,7 @@ local function closeScanner()
 end
 
 local function moveSelection(delta)
-    if not scanning or not lock or not lock.revealed then return end
+    if not scanning or not (interactionRows or lock and lock.revealed) then return end
     local _, index = UI.selected()
     local n = UI.rowCount()
     if n == 0 then return end
@@ -651,7 +678,12 @@ end
 toggleTab = function()
     if not scanning or not lock or not lock.revealed then return end
     lock.tab = lock.tab == "hacking" and "data" or "hacking"
-    UI.setTab(lock.tab); sfx("tab")
+    UI.setTab(lock.tab)
+    if lock.tab == "hacking" then
+        interactionId, interactionRows = nil, nil
+        UI.setOffers(lock.data.enabled == false and {} or liveOffers(), catalogue, 1, false)
+    else requestInteractions() end
+    sfx("tab")
 end
 
 local function bind(id, label, key, onPressed, onReleased)
@@ -747,8 +779,9 @@ local function frame()
     end
 
     mark("lockrest", p0); p0 = profNow()
+    if not lock and interactionRows then UI.positionFreeInteractions() end
     -- mouse wheel walks the list (the counter is cumulative: compare with the last reading)
-    if lock and lock.revealed and Open77.input and Open77.input.axis then
+    if (interactionRows or lock and lock.revealed) and Open77.input and Open77.input.axis then
         local ok, wheel = pcall(Open77.input.axis, "mouseWheel")
         if ok and type(wheel) == "number" then
             if lastWheel and wheel ~= lastWheel then moveSelection(wheel < lastWheel and 1 or -1) end
@@ -759,7 +792,7 @@ local function frame()
     -- RAM bar: live regen, the selected quickhack's cost previewed on the cells
     local ram = ramNow()
     local cost = 0
-    if lock and lock.revealed then
+    if lock and lock.revealed and lock.tab == "hacking" then
         local row = UI.selected()
         if row then cost = row.def.ram end
         if t - (lock.statesAt or 0) > 200 then
@@ -809,6 +842,17 @@ AddEventHandler("onClientResourceStop", function(name)
 end)
 
 -- ---------------------------------------------------------------------------------- client exports
+exports("prepareInteraction", function(id)
+    if GetInvokingResource() ~= "open77_contextmenu" or not scanning or interactionId ~= id then return false end
+    closeScanner()
+    return true
+end)
+exports("interactionNotice", function(message)
+    if GetInvokingResource() == "ewgc_scanner" and scanning then UI.toast("INTERACT", message, true, 1.5) end
+end)
+exports("inventoryCyberdeck", function()
+    if deckSynced and deck.enabled then return {ram=ramNow(), maxRam=deck.maxRam, regen=deck.regen} end
+end)
 exports("isScanning", function() return scanning end)
 exports("getLockedTarget", function() return lock and { kind = lock.kind, id = lock.id, revealed = lock.revealed } or nil end)
 exports("open", function() openScanner(); return scanning end)

@@ -56,7 +56,7 @@
     <div id="list">
         <div id="list-head">
             <div id="deck-ver"><div class="mini-bars"><div></div><div></div><div></div></div><span class="tiny">{{deckName}}</span></div>
-            <span id="list-title">AVAILABLE QUICKHACKS:</span>
+            <span id="list-title"><span data-if="tab == 'hacking'">AVAILABLE QUICKHACKS:</span><span data-if="tab != 'hacking'">AVAILABLE INTERACTIONS:</span></span>
             <div id="list-rule"></div>
         </div>
         <div id="rows"></div>
@@ -80,20 +80,20 @@
     <!-- ===== data panel ===== -->
     <div id="panel">
         <div id="tabs">
-            <div id="tab-data" class="tab"><span>DATA</span></div>
-            <div id="tab-hack" class="tab"><span>HACKING</span><div class="key"><span>{{tabKey}}</span></div></div>
+            <div id="tab-data" class="tab"><span>INTERACT</span></div>
+            <div id="tab-hack" class="tab"><span>CYBERNETICS</span><div class="key"><span>{{tabKey}}</span></div></div>
         </div>
         <div id="panel-body">
             <div id="pb-data">
-                <span class="label">SCAN RESULTS</span>
+                <span class="label">SELECT AN ACTION</span>
                 <div id="title-row"><span id="p-name">{{nameShown}}</span><div id="p-mark"><img src="/ui/icons/data.png"/></div></div>
                 <div id="fields"></div>
                 <div id="extra"></div>
-                <span class="label" id="abil-label">{{abilitiesLabel}}</span>
-                <div id="abilities"></div>
+                <span class="label" id="abil-label" data-if="tab == 'hacking'">{{abilitiesLabel}}</span>
+                <div id="abilities" data-if="tab == 'hacking'"></div>
             </div>
             <div id="pb-hack">
-                <span class="label">NETWORK</span>
+                <span class="label">CYBERNETICS</span>
                 <div id="hack-lines"></div>
             </div>
         </div>
@@ -105,7 +105,7 @@
 
     <!-- ===== key hints ===== -->
     <div id="hints">
-        <div class="hint" id="h-exec"><div class="key"><span>{{keyExecute}}</span></div><span class="ht">EXECUTE</span></div>
+        <div class="hint" id="h-exec"><div class="key"><span>{{keyExecute}}</span></div><span class='ht' data-if="tab == 'hacking'">UPLOAD</span><span class='ht' data-if="tab != 'hacking'">INTERACT</span></div>
         <div class="hint" id="h-target"><div class="key"><span>{{keyPrev}}</span></div><div class="key"><span>{{keyNext}}</span></div><span class="ht">CHANGE TARGET</span></div>
         <div class="hint" id="h-scroll"><div class="key mouse"><div class="wheel"></div></div><span class="ht">SELECT</span></div>
         <div class="hint" id="h-help"><div class="key"><span>{{keyHelp}}</span></div><span class="ht">HELP</span></div>

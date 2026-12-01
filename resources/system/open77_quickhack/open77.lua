@@ -15,7 +15,7 @@ client_scripts { "client/ui.lua", "client/main.lua" }
 files { "ui/quickhack.rml", "ui/quickhack.rcss", "ui/icons/*.png" }
 
 permissions {
-    "network.events",
+    "network.events", "local.events",
     "input.actions",       -- key mappings; while scanning: no firing, melee, grenade or weapon change
     "player.aim.read",     -- what the crosshair is on
     "world.query",
