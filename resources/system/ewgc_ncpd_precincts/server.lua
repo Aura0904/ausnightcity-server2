@@ -5,7 +5,7 @@ local pdMarker = "pd-map-marker"
 local garage = "pd-vehicle-garage"
 local points, busy = {}, {}
 local databaseReady = false
-local dutyOfficer
+local dutyOfficer, dutyOfficerYaw, dutyOfficerFaceTask
 local deskDuty, deskOutfits = {}, {}
 local limit = 16
 
@@ -48,23 +48,57 @@ local function spawnDutyOfficer()
     if not point then return end
     if dutyOfficer then
         if Open77.npcs.remove(dutyOfficer) ~= true then return end
-        dutyOfficer = nil
+        dutyOfficer, dutyOfficerFaceTask = nil, nil
     end
     local id, reason = Open77.npcs.create({
         record = "Character.arr_ncpd_constable_ranged1_lexington_ma",
         position = {x = point.x, y = point.y, z = point.z},
         yaw = ((point.heading or 0) + 180) % 360,
-        bucket = 0, aiMode = Open77.npcs.ai.frozen, damagePolicy = "immortal",
-        behavior = {aiEnabled = false, combatEnabled = false, perceptionEnabled = false, voiceEnabled = false},
+        bucket = 0, aiMode = Open77.npcs.ai.tasks, damagePolicy = Open77.npcs.damage.immortal,
+        behavior = {combatEnabled = false, perceptionEnabled = false, voiceEnabled = false},
     })
     dutyOfficer = id
+    dutyOfficerYaw = ((point.heading or 0) + 180) % 360
+    local bag = id and Open77.state.entity("npc", id)
+    if bag then bag:set("ewgcNcpdDutyOfficer", true) end
     if not id then print("[NCPD precincts] Duty officer could not spawn: " .. tostring(reason)) end
 end
+
+CreateThread(function()
+    while true do
+        Wait(500)
+        local station = dutyOfficer and points[dutyComputer]
+        local anchor = station and station.outside
+        if anchor then
+            local nearest, nearestYaw, nearestDistance = nil, nil, 5^2
+            for _, player in pairs(Open77.players.all() or {}) do
+                local point = position(player)
+                if point then
+                    local dx, dy = point.x - anchor.x, point.y - anchor.y
+                    local distance = dx^2 + dy^2 + (point.z - anchor.z)^2
+                    if distance <= nearestDistance and dx^2 + dy^2 > 0.01 then
+                        nearest, nearestYaw, nearestDistance = point, math.deg(math.atan(-dx, dy)) % 360, distance
+                    end
+                end
+            end
+            if nearest and math.abs((nearestYaw - dutyOfficerYaw + 180) % 360 - 180) >= 8 then
+                local task = Open77.npcs.tasks.face(dutyOfficer, {x=nearest.x, y=nearest.y, z=nearest.z},
+                    {tolerance=5, speed=360, timeoutMs=1000})
+                if task then
+                    if dutyOfficerFaceTask then
+                        Open77.npcs.tasks.cancel(dutyOfficer, dutyOfficerFaceTask, "duty_officer_retarget")
+                    end
+                    dutyOfficerYaw, dutyOfficerFaceTask = nearestYaw, task
+                end
+            end
+        end
+    end
+end)
 
 local function officerOnDuty(player)
     if Open77.acl.isAllowed(player, "command.ncpd") ~= true then return false end
     local ok, allowed = pcall(function() return exports.open77_traffic:isPrecinctOfficerOnDuty(player) end)
-    if ok then return allowed == true end
+    if ok and type(allowed) == "boolean" then return allowed end
     return deskDuty[player] == true
 end
 
@@ -201,6 +235,59 @@ RegisterCommand("pdvehiclespawnset", function(player, args)
     savePoint(player, {number == 1 and garage or (garageBayPrefix .. math.floor(number)), "inside"})
 end)
 
+local function publishDuty(player, current, sworn)
+    local bag = Open77.state.player(player)
+    if bag then
+        local ok, reason = bag:set("ewgcNcpdOnDuty", current == true and sworn == true)
+        if ok ~= true then print("[NCPD precincts] Duty state replication failed: " .. tostring(reason)) end
+    end
+    TriggerClientEvent(prefix .. "doorDuty", player, current, sworn)
+    TriggerClientEvent("open77_traffic:ncpd:duty", player, current)
+end
+
+local function setDeskDuty(player, desired, expected)
+    if Open77.acl.isAllowed(player, "command.ncpd") ~= true then
+        reply(player, "You are not a sworn officer.")
+        return false
+    end
+    local current = deskDuty[player] == true
+    if (expected == nil or expected == current) and current ~= desired then
+        if not desired and deskOutfits[player] then
+            local cleared, reason = exports.open77_appearance:clearTemporaryOutfit(player)
+            if not cleared then
+                reply(player, "Could not restore civilian clothing: " .. tostring(reason))
+                return false
+            end
+            deskOutfits[player] = nil
+        end
+        current = desired
+        deskDuty[player] = current or nil
+        reply(player, current and "You are now on NCPD duty." or "You are now off NCPD duty.")
+    elseif expected == nil then
+        reply(player, current and "You are already on NCPD duty." or "You are already off NCPD duty.")
+    end
+    publishDuty(player, current, true)
+    return true
+end
+
+exports("setCommandDuty", function(player, desired)
+    if GetInvokingResource() ~= "open77_pedestrians" or type(desired) ~= "boolean" then return false end
+    if type(player) ~= "number" or player <= 0 then return false end
+    return setDeskDuty(player, desired)
+end)
+
+RegisterNetEvent(prefix .. "useDutyOfficer", function(id, desired)
+    local player = tonumber(source)
+    if not player or player <= 0 or type(desired) ~= "boolean" or not dutyOfficer
+        or math.tointeger(tonumber(id)) ~= math.tointeger(tonumber(dutyOfficer)) then return end
+    local station = points[dutyComputer]
+    local anchor = station and station.outside
+    local point = position(player)
+    if not point or not anchor
+        or (point.x-anchor.x)^2 + (point.y-anchor.y)^2 + (point.z-anchor.z)^2 > 3^2 then return end
+    setDeskDuty(player, desired)
+end)
+
 RegisterNetEvent(prefix .. "useDutyComputer", function(expectedOnDuty, uniform)
     local player = tonumber(source)
     if not player or player <= 0 or type(expectedOnDuty) ~= "boolean" then return end
@@ -213,27 +300,15 @@ RegisterNetEvent(prefix .. "useDutyComputer", function(expectedOnDuty, uniform)
     if Open77.acl.isAllowed(player, "command.ncpd") ~= true then
         if deskOutfits[player] then exports.open77_appearance:clearTemporaryOutfit(player) end
         deskOutfits[player], deskDuty[player] = nil, nil
-        TriggerClientEvent(prefix .. "doorDuty", player, false, false)
+        publishDuty(player, false, false)
         return reply(player, "You are not a sworn officer.")
     end
-    local ok = pcall(function()
-        exports.open77_traffic:usePrecinctDutyComputer(player, expectedOnDuty, uniform)
+    local ok, handled = pcall(function()
+        return exports.open77_traffic:usePrecinctDutyComputer(player, expectedOnDuty, uniform)
     end)
-    if ok then return end
+    if ok and handled ~= nil then return end
     if uniform then return reply(player, "The NCPD uniform service is unavailable.") end
-    local current = deskDuty[player] == true
-    if current == expectedOnDuty then
-        current = not current
-        if not current and deskOutfits[player] then
-            local cleared, reason = exports.open77_appearance:clearTemporaryOutfit(player)
-            if not cleared then return reply(player, "Could not restore civilian clothing: " .. tostring(reason)) end
-            deskOutfits[player] = nil
-        end
-        deskDuty[player] = current or nil
-        reply(player, current and "You are now on NCPD duty." or "You are now off NCPD duty.")
-    end
-    TriggerClientEvent(prefix .. "doorDuty", player, current, true)
-    TriggerClientEvent("open77_traffic:ncpd:duty", player, current)
+    setDeskDuty(player, not expectedOnDuty, expectedOnDuty)
 end)
 RegisterNetEvent(prefix .. "equipWardrobeSlots", function(choices)
     local player = tonumber(source)
@@ -357,13 +432,31 @@ local doorHack = "ewgc_precinct_unlock"
 local function doorHackTarget(id) return "ewgc_door:" .. id end
 
 local function publishDoorHack(door)
-    local point = door.position
+    local point = door.handle or {x=door.position.x, y=door.position.y, z=door.position.z + 0.95}
     local ok, reason = exports.open77_quickhack:addTarget({
         kind = "point", id = doorHackTarget(door.id), name = "NCPD Security Door", tone = "device",
-        position = {x = point.x, y = point.y, z = point.z + 0.95}, radius = 0.8,
+        position = point, radius = 0.8,
         bucket = 0, quickhacks = {doorHack},
     })
     if not ok then print("[NCPD precincts] Could not publish door quickhack: " .. tostring(reason)) end
+end
+
+local function openDoorTemporarily(door)
+    local id = door.id
+    local service = exports.open77_doors
+    local state = service:get(id, 0)
+    if not state or state.sealed or state.lift or not state.locked then return false, "door_unavailable" end
+    local ok, reason = service:configure(id, 0, {locked=false, open=true, automatic=false, autoClose=false})
+    if not ok then return false, reason end
+    local token = {}
+    door.passToken = token
+    SetTimeout(3000, function()
+        if registeredDoors[id] ~= door or door.passToken ~= token then return end
+        door.passToken = nil
+        local closed, refusal = service:configure(id, 0, {open=false, locked=true, automatic=state.automatic == true, autoClose=state.autoClose == true})
+        if not closed then print("[NCPD precincts] Door relock failed: " .. tostring(refusal)) end
+    end)
+    return true
 end
 
 local function hackableDoor(ctx)
@@ -389,11 +482,21 @@ end)
 exports("executeQuickhackDoor", function(ctx)
     if GetInvokingResource() ~= "open77_quickhack" then return end
     local id, reason = hackableDoor(ctx)
+    local player = tonumber(ctx.source)
+    if not player or player <= 0 then return end
+    local door = id and registeredDoors[id]
+    local point = door and position(player)
+    local target = door and (door.handle or door.position)
     local opened
-    if id then opened, reason = exports.open77_doors:hackPrecinctDoor(ctx.source, id) end
-    if not opened and reason ~= "pending" then
-        reply(ctx.source, "Door hack failed: " .. tostring(reason))
+    if point and (point.x-target.x)^2 + (point.y-target.y)^2 + (point.z-target.z)^2 <= 30^2 then
+        if math.random(100) <= 80 then
+            return reply(player, "Door hack failed. The lock held.")
+        end
+        opened, reason = openDoorTemporarily(door)
+    elseif door then
+        reason = "out_of_range"
     end
+    if not opened then reply(player, "Door hack failed: " .. tostring(reason)) end
 end)
 
 local function applyLock(door, locked)
@@ -615,7 +718,7 @@ local function publishDoors(player)
     local doors = {}
     for id, door in pairs(registeredDoors) do
         if not door.saving then
-            doors[id] = {position = door.position, locked = door.locked}
+            doors[id] = {position = door.position, handle = door.handle, locked = door.locked}
         end
     end
     TriggerClientEvent(prefix .. "doors", player, doors)
@@ -631,18 +734,58 @@ RegisterNetEvent(prefix .. "sync", function()
     local player = tonumber(source)
     if not player or player <= 0 then return end
     if databaseReady then publish(player) end
-    TriggerClientEvent(prefix .. "doorDuty", player, officerOnDuty(player), Open77.acl.isAllowed(player, "command.ncpd") == true)
-    TriggerClientEvent("open77_traffic:ncpd:duty", player, officerOnDuty(player))
+    publishDuty(player, officerOnDuty(player), Open77.acl.isAllowed(player, "command.ncpd") == true)
     if locksReady then publishDoors(player) end
 end)
 
 local function changeDoorLock(player, door, locked)
     local applied, reason = applyLock(door, locked)
     if not applied then return reply(player, "Door update failed: " .. tostring(reason)) end
-    door.locked = locked
+    if door.passToken then
+        exports.open77_doors:configure(door.id, 0, {automatic=door.automatic == true, autoClose=door.autoClose == true})
+    end
+    door.locked, door.passToken = locked, nil
     publishDoors(-1)
     reply(player, (locked and "Locked " or "Unlocked ") .. door.id .. ".")
 end
+
+RegisterNetEvent(prefix .. "openPoliceDoor", function(id)
+    local player = tonumber(source)
+    if not player or not locksReady or not officerOnDuty(player) or type(id) ~= "string" then return end
+    local door, point = registeredDoors[id], position(player)
+    if not door or door.saving or not point or not nearDoor(point, door.position) then return end
+    local ok, reason = openDoorTemporarily(door)
+    if not ok then reply(player, "Door could not open: " .. tostring(reason)) end
+end)
+
+RegisterCommand("pdhandle", function(source)
+    local player = tonumber(source)
+    if not player or player <= 0 then return end
+    if Open77.acl.isAllowed(player, "command.admin") ~= true then return reply(player, "Admin access is required.") end
+    TriggerClientEvent(prefix .. "pickDoorHandle", player)
+end, false)
+
+RegisterNetEvent(prefix .. "saveDoorHandle", function(id, handle)
+    local player = tonumber(source)
+    if not player or player <= 0 or Open77.acl.isAllowed(player, "command.admin") ~= true then return end
+    local door = type(id) == "string" and registeredDoors[id]
+    local point = position(player)
+    if not locksReady or not door or door.saving or not point or type(handle) ~= "table"
+        or not finite(handle.x) or not finite(handle.y) or not finite(handle.z)
+        or not nearDoor(point, handle) or not nearDoor(door.position, handle) then
+        return reply(player, "Aim at the handle of a registered NCPD door within reach.")
+    end
+    local ok = pcall(function()
+        MySQL.update.await([[INSERT INTO ewgc_ncpd_door_handles (door_id,x,y,z) VALUES (?,?,?,?)
+            ON DUPLICATE KEY UPDATE x=VALUES(x),y=VALUES(y),z=VALUES(z)]], {id,handle.x,handle.y,handle.z})
+    end)
+    if not ok or registeredDoors[id] ~= door then return reply(player, "Could not save the door handle.") end
+    door.handle = {x=handle.x,y=handle.y,z=handle.z}
+    local state = exports.open77_doors:get(id, 0)
+    if state and not state.sealed and not state.lift then publishDoorHack(door) end
+    publishDoors(-1)
+    reply(player, "Door lock prompt moved to the handle.")
+end)
 
 RegisterNetEvent(prefix .. "toggleDoor", function(id)
     local player = tonumber(source)
@@ -659,14 +802,17 @@ CreateThread(function()
         MySQL.update.await([[CREATE TABLE IF NOT EXISTS ewgc_ncpd_precinct_doors (
             door_id VARCHAR(20) PRIMARY KEY, x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL,
             is_automatic TINYINT NOT NULL, auto_close TINYINT NOT NULL)]])
-        return MySQL.query.await("SELECT * FROM ewgc_ncpd_precinct_doors")
+        MySQL.update.await([[CREATE TABLE IF NOT EXISTS ewgc_ncpd_door_handles (
+            door_id VARCHAR(20) PRIMARY KEY, x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL)]])
+        return MySQL.query.await([[SELECT d.*, h.x AS handle_x, h.y AS handle_y, h.z AS handle_z
+            FROM ewgc_ncpd_precinct_doors d LEFT JOIN ewgc_ncpd_door_handles h ON h.door_id=d.door_id]])
     end)
     if not ok or type(rows) ~= "table" then
         print("[NCPD precincts] Door registry unavailable: " .. tostring(rows))
         return
     end
     local registered, reason = exports.open77_quickhack:register({
-        id = doorHack, label = "Open Door", description = "Temporarily bypass the door lock.",
+        id = doorHack, label = "Open Door", description = "20% chance to open the door for 3 seconds.",
         icon = "takeover", category = "covert", targets = {"point"}, ram = 2, upload = 0.3,
         cooldown = 0, range = 30, uploadDetected = false,
         canUse = "canQuickhackDoor", onExecute = "executeQuickhackDoor",
@@ -679,6 +825,8 @@ CreateThread(function()
             autoClose = tonumber(row.auto_close) == 1 or row.auto_close == true,
             locked = true,
         }
+        local x, y, z = tonumber(row.handle_x), tonumber(row.handle_y), tonumber(row.handle_z)
+        if finite(x) and finite(y) and finite(z) then door.handle = {x=x,y=y,z=z} end
         registeredDoors[door.id] = door
         local applied, reason = applyLock(door, true)
         if not applied then print("[NCPD precincts] Could not lock " .. door.id .. ": " .. tostring(reason))

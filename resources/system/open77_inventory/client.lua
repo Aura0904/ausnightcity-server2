@@ -9,6 +9,7 @@ local weapons, gadgets = {}, {}
 local weaponRequest, gadgetRequest
 local weaponsReady, gadgetsReady = false, false
 local equipmentAvailable = false
+local implantRequest = 0
 
 local function itemName(record, info)
     local display = info and (info.displayName or info.name or info.label)
@@ -35,6 +36,12 @@ local function render()
         {slot = "Handgun", name = weapons[1] and weapons[1].name, record = weapons[1] and weapons[1].record},
         {slot = "Assault rifle / SMG", name = weapons[2] and weapons[2].name, record = weapons[2] and weapons[2].record},
     }
+    for slot = 3, 6 do
+        local item = weapons[slot]
+        if item then
+            equipment[#equipment + 1] = {slot = "Slot " .. slot, name = item.name, record = item.record}
+        end
+    end
     local quickItems = {{slot = "Equipment"}}
     for index = 1, 12 do
         if gadgets[index] and gadgets[index].active then
@@ -259,6 +266,7 @@ local function focusInventory()
     if not opened or not ready then return end
     if page:setFocus(true, true) ~= true then close(); return end
     page:send("inventory:open", {})
+    TriggerServerEvent("ewgc_inventory:balanceRequest")
     weapons, gadgets = {}, {}
     weaponsReady, gadgetsReady = false, false
     weaponRequest = Open77.weapons.all()
@@ -268,7 +276,35 @@ local function focusInventory()
 end
 
 RegisterNetEvent("ewgc_inventory:cyberware", function(state)
-    if opened and ready then page:send("inventory:implants", state) end
+    implantRequest = implantRequest + 1
+    if opened and ready then
+        page:send("inventory:implants", type(state) == "table" and state
+            or {available = false, reason = "invalid_implant_response"})
+    end
+end)
+
+local function requestImplants()
+    if not opened or not ready then return end
+    implantRequest = implantRequest + 1
+    local request = implantRequest
+    CreateThread(function()
+        for _ = 1, 2 do
+            if request ~= implantRequest or not opened or not ready then return end
+            local sent, reason = TriggerServerEvent("ewgc_inventory:cyberwareRequest")
+            if sent == false then
+                page:send("inventory:implants", {available = false, reason = reason or "request_refused"})
+                return
+            end
+            Wait(1500)
+        end
+        if request == implantRequest and opened and ready then
+            page:send("inventory:implants", {available = false, reason = "implant_request_timeout"})
+        end
+    end)
+end
+
+RegisterNetEvent("ewgc_inventory:balance", function(balance)
+    if opened and ready then page:send("inventory:balance", balance) end
 end)
 
 local function createPage()
@@ -298,9 +334,7 @@ local function createPage()
             Open77.log.warn("Inventory could not open the map.")
         end
     end)
-    page:on("inventory:requestImplants", function()
-        if opened and ready then TriggerServerEvent("ewgc_inventory:cyberwareRequest") end
-    end)
+    page:on("inventory:requestImplants", requestImplants)
     page:on("inventory:manageCyberware", function()
         if not opened or not ready then return end
         local sent = TriggerServerEvent("open77:cyberlab:panel:openSelf")

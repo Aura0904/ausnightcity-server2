@@ -6,7 +6,7 @@ QuickhackConfig = {
     deck = {
         ram = 19,           -- current RAM
         maxRam = 19,        -- capacity (segments of the RAM bar)
-        regen = 0.25,        -- RAM per second
+        regen = 19 / 180,    -- 3 minutes from empty to full
         slots = {},         -- quickhack ids offered by default; empty = every registered quickhack
     },
     -- Which kinds become targets without a resource adding them one by one.

@@ -271,18 +271,59 @@ AddEventHandler("onClientResourceStart",function(name)
     end)
 end)
 
+local scannerFields = {npc="npcId", vehicle="vehicleId", player="playerId", prop="propId"}
+
+local function scannerIdMatches(first, second)
+    local a = math.tointeger(tonumber(first))
+    local b = math.tointeger(tonumber(second))
+    return a ~= nil and a > 0 and a == b
+end
+
+local function scannerContext(kind, id)
+    local context = contextAt(0.5, 0.5)
+    local field = scannerFields[kind]
+    if not field then return context end
+    if context and context.kind == kind and scannerIdMatches(context.target[field], id) then
+        return context
+    end
+
+    -- Focus vision can report a different hit from the centre-screen ray.
+    -- Accept the engine's aimed entity only when it matches the scanner lock.
+    local state = alive()
+    if not state then return end
+    local aimed = Open77.character.aimedEntity()
+    if not aimed or aimed.isLocalPlayer or aimed[field] == nil or not scannerIdMatches(aimed[field], id) then return end
+    local position, origin = aimed.position, state.position
+    local distance = aimed.distance
+    if position and origin then
+        distance = math.sqrt((position.x-origin.x)^2 + (position.y-origin.y)^2 + (position.z-origin.z)^2)
+    end
+    if type(distance) ~= "number" then return end
+    local target = {}
+    for key, value in pairs(aimed) do target[key] = value end
+    target.kind, target.networked = kind, true
+    return {kind=kind, target=target, position=position, playerDistance=distance, hasSurface=true,
+        screen={x=0.5, y=0.5}}
+end
+
+local function sameScannerTarget(a, b, kind)
+    local field = scannerFields[kind]
+    if not field then return sameTarget(a, b) end
+    return a and b and a.kind == kind and b.kind == kind and a.target[field] ~= nil
+        and scannerIdMatches(a.target[field], b.target[field])
+end
+
 local scannerPick
 exports("scannerActions", function(scanId, kind, id)
     if GetInvokingResource() ~= "ewgc_scanner" then return end
     scannerPick = nil
-    if not targetingEnabled() or active then return end
-    local context = contextAt(0.5, 0.5)
-    if not context then return end
-    local field = ({npc="npcId", vehicle="vehicleId", player="playerId", prop="propId"})[kind]
-    if field and (context.kind ~= kind or tostring(context.target[field]) ~= tostring(id)) then return end
+    if not targetingEnabled() or active then return {}, "targeting_busy" end
+    local context = scannerContext(kind, id)
+    if not context then return {}, "scanner_target_not_confirmed" end
     local rows, available = {}, {}
     local deadline = now() + config.lookupBudgetMs
-    for _, action in ipairs(registry.candidates(context)) do
+    local candidates = registry.candidates(context)
+    for _, action in ipairs(candidates) do
         if now() >= deadline then break end
         if (not action.canInteract or call(action, action.canInteract, context, nil, deadline) == true)
             and registry.get(action.token) == action then
@@ -291,20 +332,20 @@ exports("scannerActions", function(scanId, kind, id)
             if #rows >= config.maxActions then break end
         end
     end
-    if not sameTarget(context, contextAt(0.5, 0.5)) then return end
-    scannerPick = {id=scanId, context=context, available=available}
-    return rows
+    if not sameScannerTarget(context, scannerContext(kind, id), kind) then return {}, "scanner_target_changed" end
+    scannerPick = {id=scanId, context=context, available=available, kind=kind, targetId=id}
+    return rows, #rows == 0 and (#candidates == 0 and "no_registered_actions_match" or "action_requirements_not_met") or nil
 end)
 
 exports("runScannerAction", function(scanId, token)
     if GetInvokingResource() ~= "ewgc_scanner" or not targetingEnabled() or active then return false end
     local pick = scannerPick
     if not pick or pick.id ~= scanId or not pick.available[token] then return false end
-    local action, current = registry.get(token), contextAt(0.5, 0.5)
-    if not action or not sameTarget(pick.context, current) or not registry.matches(action, current) then return false end
+    local action, current = registry.get(token), scannerContext(pick.kind, pick.targetId)
+    if not action or not sameScannerTarget(pick.context, current, pick.kind) or not registry.matches(action, current) then return false end
     if action.canInteract and call(action, action.canInteract, current) ~= true then return false end
-    local fresh = contextAt(0.5, 0.5)
-    if scannerPick ~= pick or not sameTarget(current, fresh) or not registry.matches(action, fresh)
+    local fresh = scannerContext(pick.kind, pick.targetId)
+    if scannerPick ~= pick or not sameScannerTarget(current, fresh, pick.kind) or not registry.matches(action, fresh)
         or registry.get(token) ~= action then return false end
     local close = Open77.exports.call("open77_quickhack", "prepareInteraction", scanId)
     if not close or close:await() ~= true then return false end

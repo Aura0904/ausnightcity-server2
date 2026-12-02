@@ -622,12 +622,13 @@ Admin.trimTo = trimTo
 
 Admin.register("admin.moderate.kick", {
     help = "Disconnect a player with a reason they will see.",
-    params = { { name = "playerId" }, { name = "reason", optional = true } },
+    params = { { name = "playerId" }, { name = "reason" } },
     mutation = true,
     handler = function(source, args, raw)
         local playerId, reason = resolveTarget(source, args[1])
         if playerId == nil then return output(source, raw, false, reason) end
-        local text = trimReason(joinFrom(args, 2), 127) or "Kicked by an administrator."
+        local text = trimReason(joinFrom(args, 2), 127)
+        if not text then return output(source, raw, false, "A kick reason is required."), "missing_reason" end
         local ok, failure = Open77.players.kick(playerId, text)
         if not ok then return output(source, raw, false, "rejected: " .. tostring(failure)) end
         return output(source, raw, true, string.format("player %d kicked -- %s", playerId, text)),
@@ -661,7 +662,7 @@ Admin.register("admin.moderate.ban", {
     params = {
         { name = "playerId" },
         { name = "duration", help = "30m, 12h, 7d, 3600s, or perm. Omit for permanent.", optional = true },
-        { name = "reason", optional = true },
+        { name = "reason" },
     },
     mutation = true,
     handler = function(source, args, raw)
@@ -681,7 +682,8 @@ Admin.register("admin.moderate.ban", {
             -- Anything else is the first word of the reason, and that includes
             -- a bare number. Nothing is refused here.
         end
-        local text = trimReason(joinFrom(args, reasonIndex), 200) or "Banned by an administrator."
+        local text = trimReason(joinFrom(args, reasonIndex), 200)
+        if not text then return output(source, raw, false, "A ban reason is required."), "missing_reason" end
         local identifier = Open77.players.identifier(playerId)
 
         -- The server's persistent admission list is independent of master

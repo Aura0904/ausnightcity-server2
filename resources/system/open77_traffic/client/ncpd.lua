@@ -311,7 +311,7 @@ local function escortHeading()
 end
 
 RegisterNetEvent(channel .. "escortState", function(value)
-    activeEscort = value == true and {} or nil
+    activeEscort = value == true and {cancelAfter = Open77.time.monotonic() + 0.75} or nil
     if not activeEscort then return end
     local escort = activeEscort
     CreateThread(function()
@@ -327,8 +327,8 @@ RegisterNetEvent(channel .. "escortState", function(value)
     end)
 end)
 
-RegisterKeyMapping("ncpd.escort.cancel", "End NCPD suspect escort", "F", function()
-    if activeEscort then
+RegisterKeyMapping("ncpd.escort.cancel_e", "End NCPD suspect escort", "E", function()
+    if activeEscort and Open77.time.monotonic() >= activeEscort.cancelAfter then
         TriggerServerEvent("open77_pedestrians:escortInput", escortHeading(), true)
     end
 end)
@@ -428,8 +428,15 @@ CreateThread(function()
     end
 end)
 
+local function interactionDuty()
+    local bag = Open77.state.localPlayer()
+    local replicated = bag and bag:get("ewgcNcpdOnDuty")
+    if type(replicated) == "boolean" then return replicated end
+    return onDuty
+end
+
 local function canUseVehicleAction(context)
-    local target = onDuty and context and context.target
+    local target = interactionDuty() and context and context.target
     if not target then return false end
     if target.vehicleId then return true end
     if not target.npcId then return false end
@@ -456,17 +463,54 @@ exports("runNcpdVehicleAction", function(context)
     return sent == true
 end)
 
+local function nearPdSearchPoint()
+    local intake = Open77.state.global:get("ewgcNcpdSearchPoint")
+    local state = Open77.character.state()
+    local point = state and state.position
+    return type(intake) == "table" and point ~= nil
+        and (point.x-intake.x)^2 + (point.y-intake.y)^2 + (point.z-intake.z)^2 <= 3^2
+end
+
+local function playerSearchTarget(context)
+    if not interactionDuty() or not nearPdSearchPoint() then return end
+    local target = context and context.target and math.tointeger(tonumber(context.target.playerId))
+    if target and target > 0 and target ~= tonumber(Open77.players.localId()) then return target end
+end
+
+exports("canSearchNcpdPlayer", function(context) return playerSearchTarget(context) ~= nil end)
+exports("searchNcpdPlayer", function(context)
+    local target = playerSearchTarget(context)
+    if not target then return false end
+    return TriggerServerEvent(channel .. "searchPlayer", tostring(target))
+end)
+
 local function canUseStreetAction(context)
-    local target = onDuty and context and context.target
+    local target = interactionDuty() and context and context.target
     if not target or not target.npcId then return false end
     local bag = Open77.state.entity("npc", target.npcId)
     if not bag or bag:get("ncpdStreetPedestrian") ~= true then return false end
     local data = context.action and context.action.data
     local custodyOfficer = tonumber(bag:get("ncpdCustodyOfficer"))
-    local mine = custodyOfficer and custodyOfficer == Open77.players.localId()
+    local mine = custodyOfficer and custodyOfficer == tonumber(Open77.players.localId())
+    if data and data.action == "searchContraband" then
+        return mine and nearPdSearchPoint() and bag:get("ncpdStreetArrested") == true and bag:get("ncpdStreetSearched") ~= true
+            and bag:get("ncpdCustodyInVehicle") ~= true
+    end
+    if data and data.action == "bookPrison" then
+        if bag:get("ncpdStreetSearched") ~= true or bag:get("ncpdStreetActiveWarrant") ~= true then return false end
+        if not mine or bag:get("ncpdStreetArrested") ~= true or bag:get("ncpdCustodyInVehicle") == true then return false end
+        local intake = Open77.state.global:get("ewgcNcpdPrisonIntake")
+        local state = Open77.character.state()
+        local point = state and state.position
+        return type(intake) == "table" and point ~= nil
+            and (point.x-intake.x)^2 + (point.y-intake.y)^2 + (point.z-intake.z)^2 <= 5^2
+    end
+    if data and data.action == "placeVehicle" then return mine and bag:get("ncpdCustodyInVehicle") ~= true end
+    if data and data.action == "removeVehicle" then return mine and bag:get("ncpdCustodyInVehicle") == true end
+    if data and bag:get("ncpdCustodyInVehicle") == true then return false end
     if data and bag:get("ncpdStreetHoldOnly") == true then
         local action = data.action
-        local access = streetAccess[tostring(target.npcId)]
+        local access = streetAccess[tostring(math.tointeger(tonumber(target.npcId)))]
         if action == "engage" then return custodyOfficer == nil end
         if not mine then return false end
         if action == "release" or action == "identify" then return true end
@@ -505,7 +549,8 @@ exports("runNcpdStreetAction", function(context)
         and data.action ~= "reason" and data.action ~= "warrant" and data.action ~= "arrest"
         and data.action ~= "engage" and data.action ~= "release" and data.action ~= "tackle"
         and data.action ~= "lookup" and data.action ~= "menuArrest" and data.action ~= "cuff"
-        and data.action ~= "startEscort" and data.action ~= "stopEscort" and data.action ~= "releaseCustody") then return false end
+        and data.action ~= "startEscort" and data.action ~= "stopEscort" and data.action ~= "releaseCustody"
+        and data.action ~= "placeVehicle" and data.action ~= "removeVehicle" and data.action ~= "bookPrison" and data.action ~= "searchContraband") then return false end
     if data.action == "question" then
         local npc = tostring(context.target.npcId)
         CreateThread(function()
@@ -560,6 +605,8 @@ AddEventHandler("onClientResourceStart", function(name)
         {"lookup", "Run warrant check"}, {"menuArrest", "Place under arrest"},
         {"cuff", "Handcuff suspect"}, {"startEscort", "Escort suspect"},
         {"stopEscort", "Stop escort"}, {"releaseCustody", "Remove handcuffs"},
+        {"placeVehicle", "Place in vehicle"}, {"removeVehicle", "Remove from vehicle"},
+        {"searchContraband", "Search for contraband"}, {"bookPrison", "Book into prison"},
         {"question", "Question pedestrian"}, {"release", "Sorry, sir, you're free to go."},
         {"tackle", "Restrain fleeing suspect"},
     }
@@ -581,6 +628,16 @@ AddEventHandler("onClientResourceStart", function(name)
         end
         if reason then Open77.log.warn("NCPD street actions registration failed: " .. tostring(reason)) end
     end
+    local playerAction, playerReason = Open77.exports.call(contextmenu, "registerPlayers", {
+        id="ncpd_search_player", label="NCPD: Search for contraband", group="NCPD", icon="person",
+        distance=2, networked=true, canInteract="canSearchNcpdPlayer", onSelect="searchNcpdPlayer",
+    })
+    if playerAction then
+        local token
+        token, playerReason = playerAction:await()
+        if token then playerReason = nil end
+    end
+    if playerReason then Open77.log.warn("NCPD player search registration failed: " .. tostring(playerReason)) end
     for _, selector in ipairs({"vehicle", "npc"}) do
         for first = 1, #actions, 4 do
             local entries = {}

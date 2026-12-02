@@ -179,7 +179,7 @@ local function requestWeaponSnapshot()
     lastWeaponRequestAt = at
     local ok, requestId = pcall(Open77.weapons.snapshot)
     if ok and requestId ~= nil then
-        weaponRequests[tostring(requestId)] = { at = at, hands = {}, ammo = {} }
+        weaponRequests[tostring(requestId)] = { at = at, hands = {}, ammo = {}, slots = {} }
     end
     for id, pending in pairs(weaponRequests) do
         if at - pending.at > 5000 then weaponRequests[id] = nil end
@@ -190,12 +190,20 @@ AddEventHandler("open77:weapons:state", function(requestId, slot, record, tweakD
         active, drawn, _locked, _ammoRecord, ammoTweakDbId, ammoTotal, ammoReserve,
         magazine, capacity, reloading)
     local pending = weaponRequests[tostring(requestId)]
-    if pending == nil or not truthy(active) then return end
+    if pending == nil then return end
     local slotNumber = tonumber(slot)
     if not slotNumber or slotNumber % 1 ~= 0 or slotNumber < 1 or slotNumber > 6 then return end
     local hand = slotNumber <= 3 and "right" or "left"
     local recordName = tostring(record or "")
     local configured = weaponCatalog[recordName]
+    if slotNumber >= 3 and recordName ~= "" then
+        pending.slots[slotNumber] = {
+            equipped = true, slot = slotNumber, hand = hand, record = recordName,
+            label = configured and configured.label or recordLabel(recordName, "ITEM"),
+            category = configured and configured.category or "ITEM",
+        }
+    end
+    if not truthy(active) then return end
     local mag = math.floor(number(magazine, -1))
     local cap = math.floor(number(capacity, -1))
     local reserve = math.floor(number(ammoReserve, -1))
@@ -247,6 +255,12 @@ AddEventHandler("open77:weapons:completed", function(requestId, operation, accep
         for _, hand in ipairs({ "right", "left" }) do
             local row = pending.hands[hand]
             if row and row.equipped then weapons[#weapons + 1] = row end
+        end
+        for slot = 3, 6 do
+            local row = pending.slots[slot]
+            if row and (not right or right.slot ~= slot) and (not left or left.slot ~= slot) then
+                weapons[#weapons + 1] = row
+            end
         end
         hudView.weapons = weapons
         hudView.weapon = weapons[1] or { equipped = false }
@@ -411,13 +425,7 @@ end)
 
 -- Flight is owned by open77_admin for both its menu and short chat commands.
 
--- Tab scoreboard. The plugin forwards the Tab key as open77:scoreboardShow /
--- open77:scoreboardHide while a Open77 session is active (single-player Tab is
--- untouched). Rows come from the SERVER roster (freeroam:roster): every player
--- on the server is listed, whether or not the local client streams them. The
--- nameplate snapshot only contributes a live distance for the players that are
--- streamed nearby; the others show as far. The local player is listed too and
--- marked, so the count is the server's player count.
+-- Session roster, held with F1.
 local scoreboard
 local scoreboardOpen = false
 local scoreboardDistanceRevision = 0
@@ -517,8 +525,9 @@ end)
 
 FreeroamMenu.hideScoreboard = function() setScoreboardOpen(false) end
 
-AddEventHandler("open77:scoreboardShow", function() setScoreboardOpen(true) end)
-AddEventHandler("open77:scoreboardHide", function() setScoreboardOpen(false) end)
+RegisterKeyMapping("freeroam.roster", "Session roster (hold)", "F1",
+    function() setScoreboardOpen(true) end,
+    function() setScoreboardOpen(false) end)
 
 -- Keep distances live while the board is held open.
 CreateThread(function()
@@ -610,7 +619,7 @@ AddEventHandler("onClientResourceStart", function(name)
     end
 
     local scoreboardError
-    -- the TAB roster on NativeUI (client/scoreboard.lua, ui/scoreboard.rml)
+    -- the F1 roster on NativeUI (client/scoreboard.lua, ui/scoreboard.rml)
     scoreboard, scoreboardError = FreeroamScoreboard.create()
     if scoreboard == nil then
         print("[freeroam] scoreboard NativeUI failed: " .. tostring(scoreboardError))

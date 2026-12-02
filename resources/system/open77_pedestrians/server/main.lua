@@ -428,19 +428,30 @@ local function custodyState(hold)
     if bag then
         bag:set("ncpdCustodyOfficer", hold.walker.ncpdHold and hold.officer or nil)
         bag:set("ncpdEscorting", hold.escorting == true)
+        bag:set("ncpdCustodyInVehicle", hold.vehicleId ~= nil)
         bag:set("ncpdStreetCuffed", hold.walker.ncpdHold ~= nil and hold.cuffed == true)
         bag:set("ncpdStreetArrested", hold.walker.ncpdHold ~= nil and hold.arrested == true)
+        bag:set("ncpdStreetSearched", hold.walker.ncpdHold ~= nil and hold.searched == true)
+        bag:set("ncpdStreetActiveWarrant", hold.walker.ncpdHold ~= nil and hold.wanted == true)
     end
 end
 
 local function endEscort(hold)
     if not hold.escorting then return end
     hold.escorting = false
+    local follow = hold.followTask
+    hold.followTask, hold.doorRetries, hold.escortFarSince = nil, nil, nil
+    if follow then api.cancel(hold.id, follow, "ncpd_escort_ended") end
+    Open77.npcs.setAIEnabled(tonumber(hold.id), false)
+    api.setAiMode(hold.id, "frozen")
+    hold.nextFacingAt = nil
     custodyState(hold)
     TriggerClientEvent(ncpdPrefix .. "escortState", hold.officer, false)
 end
 
 local function releaseHold(hold)
+    if hold.seatTask then api.cancel(hold.id, hold.seatTask, "ncpd_release") end
+    hold.vehicleId, hold.seatTask = nil, nil
     endEscort(hold)
     ncpdHolds[hold.officer] = nil
     local walker = hold.walker
@@ -449,6 +460,8 @@ local function releaseHold(hold)
     if crowd.walkers[hold.id] ~= walker or not api.alive(hold.id) then return end
     local pos = api.position(hold.id)
     if pos then walker.x, walker.y, walker.z = pos.x, pos.y, pos.z end
+    Open77.npcs.setBehavior(tonumber(hold.id), {observerReplay = true})
+    Open77.npcs.setAIEnabled(tonumber(hold.id), true)
     api.setAiMode(hold.id, "tasks")
     crowd:walk(walker, false, "ncpd_release")
 end
@@ -518,6 +531,7 @@ local function checkCustody(hold, action)
         if not stillWithPedestrian(hold) then return end
         if not ok or type(rows) ~= "table" then return replyOfficer(player, "Warrant records are unavailable.") end
         hold.wanted = rows[1] ~= nil and tonumber(rows[1].active) == 1
+        custodyState(hold)
         TriggerClientEvent(ncpdPrefix .. "streetAccess", player, hold.id, true, hold.wanted)
         if action == "identify" then return end
         if action == "lookup" then return sendDossier(player, subject, hold.wanted, hold.id) end
@@ -600,14 +614,275 @@ end, false)
 
 RegisterCommand("ncpd", function(source, args)
     local player = tonumber(source)
-    if not player or not deskOfficer(player) then return end
+    if not player or player <= 0 then return end
+    if args[1] == "duty" then
+        if args[2] ~= "on" and args[2] ~= "off" then
+            return replyOfficer(player, "Usage: /ncpd duty on or /ncpd duty off")
+        end
+        local ok = pcall(function()
+            return exports.ewgc_ncpd_precincts:setCommandDuty(player, args[2] == "on")
+        end)
+        if not ok then return replyOfficer(player, "The NCPD duty service is unavailable.") end
+        return
+    end
+    if not deskOfficer(player) then return replyOfficer(player, "Go on duty with /ncpd duty on.") end
     if not args[1] or args[1] == "menu" then TriggerClientEvent(ncpdPrefix .. "open", player, {}) end
 end, true)
+
+local function changeCustodySeat(hold, point, npc, enter)
+    if hold.seatTask then return end
+    if not hold.escortBody then return replyOfficer(hold.officer, "Start escorting this pedestrian first.") end
+    local id = tonumber(hold.id)
+    local vehicleId, task, reason
+    if enter then
+        if hold.vehicleId then return end
+        local bestDistance, bestSeat = 6^2, nil
+        for _, candidate in ipairs(Open77.vehicles.nearby(point, 6, {bucket=hold.walker.bucket, limit=16}) or {}) do
+            local vehicle = Open77.vehicles.get(candidate.id)
+            local spot = vehicle and vehicle.position
+            if spot and not vehicle.destroyed and not vehicle.locked
+                and (spot.x-npc.x)^2 + (spot.y-npc.y)^2 + (spot.z-npc.z)^2 <= 6^2 then
+                local occupied = {}
+                for _, occupant in ipairs(vehicle.occupants or {}) do
+                    local seat = tonumber(occupant.seat)
+                    if seat then occupied[seat] = true end
+                end
+                local distance = (spot.x-point.x)^2 + (spot.y-point.y)^2 + (spot.z-point.z)^2
+                if distance < bestDistance then
+                    for _, seat in ipairs({1, 2, 0}) do
+                        if not occupied[seat] then
+                            vehicleId, bestDistance, bestSeat = candidate.id, distance, seat
+                            break
+                        end
+                    end
+                end
+            end
+        end
+        if not vehicleId then return replyOfficer(hold.officer, "No nearby unlocked vehicle with a passenger seat.") end
+        endEscort(hold)
+        api.setAiMode(id, "tasks")
+        Open77.npcs.setAIEnabled(id, true)
+        task, reason = Open77.npcs.tasks.enterVehicle(id, vehicleId, bestSeat, {timeoutMs=12000})
+    else
+        vehicleId = hold.vehicleId
+        if not vehicleId then return end
+        api.setAiMode(id, "tasks")
+        Open77.npcs.setAIEnabled(id, true)
+        task, reason = Open77.npcs.tasks.exitVehicle(id, vehicleId)
+    end
+    if not task then
+        Open77.npcs.setAIEnabled(id, false)
+        api.setAiMode(id, "frozen")
+        return replyOfficer(hold.officer, "Vehicle interaction refused: " .. tostring(reason))
+    end
+    hold.seatTask, hold.seatVehicle, hold.seatEntering = task, vehicleId, enter
+end
+
+local prisonIntake, searchPoint, prisonReady, savingPrisonIntake
+local prisonIntakeRadius = 5
+local searchRadius = 3
+
+local function withinPoint(point, intake, radius)
+    return intake and point and (point.bucket or 0) == 0
+        and (point.x-intake.x)^2 + (point.y-intake.y)^2 + (point.z-intake.z)^2 <= radius^2
+end
+
+local function publishPrisonIntake(point)
+    prisonIntake = point
+    Open77.state.global:set("ewgcNcpdPrisonIntake", point)
+end
+
+CreateThread(function()
+    local ok, rows = pcall(function()
+        MySQL.update.await([[CREATE TABLE IF NOT EXISTS ewgc_prison_intake (
+            id INT PRIMARY KEY, x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL)]])
+        MySQL.update.await([[CREATE TABLE IF NOT EXISTS ewgc_prison_bookings (
+            subject VARCHAR(100) PRIMARY KEY, subject_name VARCHAR(255) NOT NULL,
+            officer_id VARCHAR(128) NOT NULL, officer_name VARCHAR(255) NOT NULL,
+            booked_at DATETIME(3) NOT NULL) CHARACTER SET utf8mb4]])
+        return MySQL.query.await("SELECT id,x,y,z FROM ewgc_prison_intake WHERE id IN (1,2)")
+    end)
+    prisonReady = ok and type(rows) == "table"
+    if not prisonReady then
+        print("[NCPD] Prison intake storage unavailable: " .. tostring(rows))
+        return
+    end
+    for _, row in ipairs(rows) do
+        local x, y, z = tonumber(row.x), tonumber(row.y), tonumber(row.z)
+        if x and y and z then
+            if tonumber(row.id) == 1 then publishPrisonIntake({x=x,y=y,z=z}) end
+            if tonumber(row.id) == 2 then
+                searchPoint = {x=x,y=y,z=z}
+                Open77.state.global:set("ewgcNcpdSearchPoint", searchPoint)
+            end
+        end
+    end
+end)
+
+local function saveCustodyPoint(source, id)
+    local player = tonumber(source)
+    if not player or player <= 0 or Open77.acl.isAllowed(player, "command.admin") ~= true then return end
+    local point = Open77.players.position(player)
+    if not point or (point.bucket or 0) ~= 0 then return replyOfficer(player, "Stand at the setup location in Night City.") end
+    if not prisonReady then return replyOfficer(player, "Custody location storage is unavailable.") end
+    if savingPrisonIntake then return replyOfficer(player, "A custody location is already being saved.") end
+    savingPrisonIntake = true
+    local ok, result = pcall(function()
+        return MySQL.update.await([[INSERT INTO ewgc_prison_intake (id,x,y,z) VALUES (?,?,?,?)
+            ON DUPLICATE KEY UPDATE x=VALUES(x),y=VALUES(y),z=VALUES(z)]], {id,point.x,point.y,point.z})
+    end)
+    savingPrisonIntake = false
+    if not ok or result == nil or result == false then return replyOfficer(player, "Could not save custody location.") end
+    local saved = {x=point.x,y=point.y,z=point.z}
+    if id == 1 then
+        publishPrisonIntake(saved)
+        replyOfficer(player, "Prison intake point saved.")
+    else
+        searchPoint = saved
+        Open77.state.global:set("ewgcNcpdSearchPoint", saved)
+        replyOfficer(player, "PD contraband search point saved.")
+    end
+end
+
+RegisterCommand("pdprisonset", function(source) saveCustodyPoint(source, 1) end, false)
+RegisterCommand("pdsearchset", function(source) saveCustodyPoint(source, 2) end, false)
+
+local function atPoliceSearchPoint(officerPoint, subjectPoint)
+    return withinPoint(officerPoint, searchPoint, searchRadius) and withinPoint(subjectPoint, searchPoint, searchRadius)
+end
+
+local function searchContraband(hold, point, npc)
+    if not atPoliceSearchPoint(point, {x=npc.x,y=npc.y,z=npc.z,bucket=hold.walker.bucket}) then
+        return replyOfficer(hold.officer, "Both of you must be within 3 m of the PD search point.")
+    end
+    if not hold.arrested or not hold.cuffed or hold.vehicleId or hold.seatTask then
+        return replyOfficer(hold.officer, "Arrest the pedestrian and have them stand outside the vehicle before searching.")
+    end
+    if not hold.searched then
+        endEscort(hold)
+        if hold.walker.contraband == nil then
+            hold.walker.contraband = math.random(4) == 1 and "unregistered access chip" or false
+        end
+        hold.searched = true
+        custodyState(hold)
+    end
+    local item = hold.walker.contraband
+    replyOfficer(hold.officer, item and ("Search complete. Found: " .. item .. ".") or "Search complete. No contraband found.")
+end
+
+local playerSearches, equipmentSearches = {}, {}
+local flaggedSearchItems = {["Items.GrenadeFragRegular"] = "frag grenade"}
+
+RegisterNetEvent(ncpdPrefix .. "searchPlayer", function(rawTarget)
+    local officer, target = tonumber(source), math.tointeger(tonumber(rawTarget))
+    if not officer or officer <= 0 or not target or target <= 0 or officer == target then return end
+    local point = deskOfficer(officer)
+    if not point then return end
+    if not atPoliceSearchPoint(point, Open77.players.position(target)) then
+        return replyOfficer(officer, "Both of you must be within 3 m of the PD search point.")
+    end
+    local state, reason = Open77.playerInteractions.request(officer, target, "custom",
+        {consent=true, startDistance=2, breakDistance=3, durationMs=1500})
+    if not state then return replyOfficer(officer, "Search request refused: " .. tostring(reason)) end
+    playerSearches[state.id] = {officer=officer, target=target}
+    replyOfficer(target, "An NCPD officer requested a contraband search. Accept or decline the interaction.")
+end)
+
+AddEventHandler("onPlayerInteractionCancelled", function(state)
+    playerSearches[state.id] = nil
+end)
+
+AddEventHandler("onPlayerInteractionCompleted", function(state)
+    local search = playerSearches[state.id]
+    playerSearches[state.id] = nil
+    if not search then return end
+    if not atPoliceSearchPoint(deskOfficer(search.officer), Open77.players.position(search.target)) then return end
+    if type(Open77.weapons.requestGadgets) ~= "function" then
+        return replyOfficer(search.officer, "Player equipment search is unavailable.")
+    end
+    local request, reason = Open77.weapons.requestGadgets(search.target)
+    if not request then return replyOfficer(search.officer, "Equipment search refused: " .. tostring(reason)) end
+    local id = tostring(request)
+    search.officerIdentity, search.targetIdentity = GetPlayerIdentifier(search.officer), GetPlayerIdentifier(search.target)
+    if not search.officerIdentity or not search.targetIdentity then return end
+    equipmentSearches[id] = search
+    SetTimeout(12000, function() if equipmentSearches[id] == search then equipmentSearches[id] = nil end end)
+end)
+
+AddEventHandler("open77:weapons:completed", function(player, request, operation, accepted, _, rows)
+    local key = tostring(request)
+    local search = equipmentSearches[key]
+    if not search or tonumber(player) ~= search.target or operation ~= "gadgets" then return end
+    equipmentSearches[key] = nil
+    if GetPlayerIdentifier(search.officer) ~= search.officerIdentity
+        or GetPlayerIdentifier(search.target) ~= search.targetIdentity
+        or not atPoliceSearchPoint(deskOfficer(search.officer), Open77.players.position(search.target)) then return end
+    if accepted ~= true or type(rows) ~= "table" then
+        return replyOfficer(search.officer, "The player's equipment could not be verified.")
+    end
+    local found = {}
+    for _, row in ipairs(rows) do
+        local label = flaggedSearchItems[row.record]
+        if label and (tonumber(row.quantity) or 0) > 0 then found[label] = true end
+    end
+    local labels = {}
+    for label in pairs(found) do labels[#labels + 1] = label end
+    table.sort(labels)
+    replyOfficer(search.officer, #labels > 0 and ("Player search complete. Flagged equipment: " .. table.concat(labels, ", ") .. ".")
+        or "Player search complete. No flagged equipment found.")
+end)
+
+local function bookPedestrian(hold, point, npc)
+    local player = hold.officer
+    if hold.booking then return end
+    if not hold.arrested or not hold.cuffed or not hold.identified or hold.vehicleId or hold.seatTask then
+        return replyOfficer(player, "Bring an identified, arrested pedestrian to intake on foot.")
+    end
+    if not hold.searched then return replyOfficer(player, "Search the pedestrian for contraband before booking.") end
+    if not prisonReady or not prisonIntake then return replyOfficer(player, "Prison intake is unavailable.") end
+    local inmatePoint = {x=npc.x,y=npc.y,z=npc.z,bucket=hold.walker.bucket}
+    if not withinPoint(point, prisonIntake, prisonIntakeRadius) or not withinPoint(inmatePoint, prisonIntake, prisonIntakeRadius) then
+        return replyOfficer(player, "Both you and the pedestrian must be within 5 m of intake.")
+    end
+    local officerId = GetPlayerIdentifier(player)
+    if not officerId then return replyOfficer(player, "Your officer identity is unavailable.") end
+    hold.booking = true
+    endEscort(hold)
+    local subject = subjectFor(hold.walker)
+    local ok, result = pcall(function()
+        local written = MySQL.update.await([[INSERT INTO ewgc_prison_bookings
+            (subject,subject_name,officer_id,officer_name,booked_at)
+            SELECT w.subject,?,?,?,UTC_TIMESTAMP(3) FROM ncpd_warrants w
+            WHERE w.subject=? AND w.active=1
+            ON DUPLICATE KEY UPDATE subject=VALUES(subject)]],
+            {subject.name,officerId,Open77.players.name(player) or "Unknown officer",subject.subject})
+        if written == nil or written == false then return nil end
+        return MySQL.query.await([[SELECT b.subject FROM ewgc_prison_bookings b
+            JOIN ncpd_warrants w ON w.subject=b.subject AND w.active=1
+            WHERE b.subject=? LIMIT 1]], {subject.subject})
+    end)
+    hold.booking = nil
+    if ncpdHolds[player] ~= hold then return end
+    if not ok or type(result) ~= "table" then
+        return replyOfficer(player, "Booking could not be verified. The pedestrian remains in custody.")
+    end
+    if not result[1] then
+        hold.wanted = false
+        custodyState(hold)
+        return replyOfficer(player, "An active arrest warrant is required for prison intake.")
+    end
+    if api.alive(hold.id) and not api.remove(tonumber(hold.id)) then
+        return replyOfficer(player, "Booking saved, but intake could not collect the pedestrian. Try booking again.")
+    end
+    ncpdHolds[player], hold.walker.ncpdHold = nil, nil
+    replyOfficer(player, subject.name .. " booked into prison (" .. subject.subject .. ").")
+end
 
 RegisterNetEvent(ncpdPrefix .. "streetRequest", function(action, rawId)
     if action ~= "engage" and action ~= "startEscort" and action ~= "stopEscort"
         and action ~= "releaseCustody" and action ~= "release" and action ~= "identify"
-        and action ~= "lookup" and action ~= "menuArrest" and action ~= "cuff" then return end
+        and action ~= "lookup" and action ~= "menuArrest" and action ~= "cuff"
+        and action ~= "placeVehicle" and action ~= "removeVehicle" and action ~= "bookPrison" and action ~= "searchContraband" then return end
     local player, npcId = tonumber(source), math.tointeger(tonumber(rawId))
     if not player or player <= 0 or not npcId or npcId <= 0 then return end
     local id = tostring(npcId)
@@ -618,36 +893,136 @@ RegisterNetEvent(ncpdPrefix .. "streetRequest", function(action, rawId)
         return replyOfficer(player, "Move closer to the pedestrian.")
     end
     local hold = ncpdHolds[player]
+    if hold and hold.booking then return end
     if action == "engage" then
         if hold and hold.id == id then return end
         if walker.ncpdHold or walker.state ~= "walking" then return replyOfficer(player, "This pedestrian cannot be stopped right now.") end
-        if not api.setAiMode(id, "frozen") then return replyOfficer(player, "Could not stop this pedestrian.") end
+        if not Open77.npcs.setAIEnabled(npcId, false) then return replyOfficer(player, "Could not suspend pedestrian AI.") end
+        if not api.setAiMode(id, "frozen") then
+            Open77.npcs.setAIEnabled(npcId, true)
+            return replyOfficer(player, "Could not stop this pedestrian.")
+        end
         if hold then releaseHold(hold) end
         hold = {id=id, officer=player, walker=walker}
         ncpdHolds[player], walker.ncpdHold = hold, hold
+        local replayDisabled, replayReason = Open77.npcs.setBehavior(npcId, {observerReplay = false})
+        if not replayDisabled then print("[NCPD] Could not disable crowd replay: " .. tostring(replayReason)) end
         local task = walker.task
         walker.task, walker.visitsAt = nil, nil
         if task then api.cancel(id, task, "ncpd_hold") end
-        local yaw = math.deg(math.atan(npc.x - point.x, point.y - npc.y))
-        Open77.npcs.setTransform(id, {position={x=npc.x,y=npc.y,z=npc.z}, yaw=yaw})
         custodyState(hold)
         replyOfficer(player, "Pedestrian stopped.")
     elseif hold and hold.id == id then
+        if action == "bookPrison" then return bookPedestrian(hold, point, npc) end
+        if action == "searchContraband" then return searchContraband(hold, point, npc) end
+        if action == "placeVehicle" or action == "removeVehicle" then
+            return changeCustodySeat(hold, point, npc, action == "placeVehicle")
+        end
+        if hold.seatTask or hold.vehicleId then return end
         if action == "identify" or action == "lookup" or action == "menuArrest" or action == "cuff" then
             checkCustody(hold, action)
         elseif action == "startEscort" and not hold.escorting then
-            hold.escorting = true
+            local follow, reason
+            if not hold.escortBody then
+                local subject = subjectFor(walker)
+                local replacement, spawnReason = Open77.npcs.create({
+                    record = npc.record, appearance = npc.appearance,
+                    position = {x=npc.x, y=npc.y, z=npc.z}, yaw = npc.yaw or 0,
+                    bucket = walker.bucket, aiMode = Open77.npcs.ai.tasks,
+                    damagePolicy = npc.damagePolicy or Open77.npcs.damage.mortal,
+                    health = npc.health, maxHealth = npc.maxHealth,
+                    behavior = {aiEnabled=true, combatEnabled=false, perceptionEnabled=false, voiceEnabled=false},
+                })
+                if not replacement then return replyOfficer(player, "Could not prepare escort: " .. tostring(spawnReason)) end
+                follow, reason = Open77.npcs.tasks.follow(replacement, {type="player", id=player},
+                    {speed="walk", distance=1.5, timeoutMs=0, onTargetLost="wait"})
+                if not follow then
+                    api.remove(replacement)
+                    return replyOfficer(player, "Could not start escort: " .. tostring(reason))
+                end
+                local replacementId = tostring(replacement)
+                crowd.walkers[id] = nil
+                if not api.remove(npcId) then
+                    crowd.walkers[id] = walker
+                    api.remove(replacement)
+                    return replyOfficer(player, "Could not replace the crowd body for escort.")
+                end
+                walker.npc, walker.nid, walker.ncpdSubject = replacementId, tonumber(replacement), subject
+                crowd.walkers[replacementId] = walker
+                hold.id, hold.escortBody = replacementId, true
+                api.markStreet(replacementId)
+                if hold.identified then
+                    TriggerClientEvent(ncpdPrefix .. "streetAccess", player, replacementId, true, hold.wanted == true)
+                end
+            else
+                follow, reason = Open77.npcs.tasks.follow(npcId, {type="player", id=player},
+                    {speed="walk", distance=1.5, timeoutMs=0, onTargetLost="wait"})
+                if not follow then return replyOfficer(player, "Could not start escort: " .. tostring(reason)) end
+                if not api.setAiMode(id, "tasks") or not Open77.npcs.setAIEnabled(npcId, true) then
+                    api.cancel(id, follow, "ncpd_escort_failed")
+                    api.setAiMode(id, "frozen")
+                    return replyOfficer(player, "Could not resume pedestrian movement.")
+                end
+            end
+            hold.followTask, hold.escorting = follow, true
             custodyState(hold)
             TriggerClientEvent(ncpdPrefix .. "escortState", player, true)
+            replyOfficer(player, "Escort started. Press E to stop.")
         elseif action == "stopEscort" then endEscort(hold)
         elseif action == "release" or action == "releaseCustody" then releaseHold(hold) end
+    end
+end)
+
+AddEventHandler("onNpcTaskState", function(npcId, taskId, status, reason)
+    if status ~= "success" and status ~= "failure" and status ~= "interrupted" and status ~= "cancelled" then return end
+    local walker = crowd.walkers[tostring(npcId)]
+    local hold = walker and walker.ncpdHold
+    if hold and hold.seatTask and tostring(taskId) == tostring(hold.seatTask) then
+        if status == "success" then
+            hold.vehicleId = hold.seatEntering and hold.seatVehicle or nil
+            replyOfficer(hold.officer, hold.vehicleId and "Pedestrian seated." or "Pedestrian removed from vehicle.")
+        else
+            replyOfficer(hold.officer, "Vehicle interaction failed: " .. tostring(reason or status))
+        end
+        hold.seatTask, hold.seatVehicle, hold.seatEntering = nil, nil, nil
+        if not hold.vehicleId then
+            Open77.npcs.setAIEnabled(tonumber(hold.id), false)
+            api.setAiMode(hold.id, "frozen")
+        end
+        custodyState(hold)
+        return
+    end
+    if status ~= "success" and hold and hold.followTask and tostring(taskId) == tostring(hold.followTask) then
+        hold.followTask = nil
+        if status == "failure" and reason == "path_blocked" and (hold.doorRetries or 0) < 3 then
+            hold.doorRetries = (hold.doorRetries or 0) + 1
+            if hold.doorRetries == 1 then
+                replyOfficer(hold.officer, "Escort waiting for a clear path. Hold the door open and stay nearby.")
+            end
+            SetTimeout(1000, function()
+                if ncpdHolds[hold.officer] ~= hold or not hold.escorting or hold.followTask then return end
+                local task, refusal = Open77.npcs.tasks.follow(tonumber(hold.id), {type="player", id=hold.officer},
+                    {speed="walk", distance=1.5, timeoutMs=0, onTargetLost="wait"})
+                if task then hold.followTask = task
+                else
+                    endEscort(hold)
+                    replyOfficer(hold.officer, "Escort stopped: " .. tostring(refusal))
+                end
+            end)
+            return
+        end
+        endEscort(hold)
+        replyOfficer(hold.officer, "Escort stopped: " .. tostring(reason or status))
     end
 end)
 
 RegisterNetEvent("open77_pedestrians:escortInput", function(_, cancel)
     local player = tonumber(source)
     local hold = player and ncpdHolds[player]
-    if hold and cancel == true then endEscort(hold) end
+    if hold and hold.escorting and cancel == true then
+        endEscort(hold)
+        replyOfficer(player, "Escort ended.")
+    end
 end)
 
 CreateThread(function()
@@ -656,16 +1031,38 @@ CreateThread(function()
         for _, hold in pairs(ncpdHolds) do
             local point = deskOfficer(hold.officer)
             local npc = Open77.npcs.get(hold.id)
-            if not point or not npc or not api.alive(hold.id) or (point.bucket or 0) ~= hold.walker.bucket
-                or (point.x-npc.x)^2 + (point.y-npc.y)^2 + (point.z-npc.z)^2 > 8^2 then
+            local valid = point and npc and api.alive(hold.id) and (point.bucket or 0) == hold.walker.bucket
+            local gap = valid and (point.x-npc.x)^2 + (point.y-npc.y)^2 + (point.z-npc.z)^2
+            if hold.booking then
+                -- Keep custody stable until the database acknowledges intake.
+            elseif not valid or (not hold.escorting and not hold.vehicleId and not hold.seatTask and gap > 8^2) then
                 releaseHold(hold)
             elseif hold.escorting then
-                local yaw = point.yaw or point.heading or npc.yaw or 0
-                local angle = math.rad(yaw)
-                local x, y = point.x - math.sin(angle) * 1.05, point.y + math.cos(angle) * 1.05
-                if (x-npc.x)^2 + (y-npc.y)^2 + (point.z-npc.z)^2 > 0.15^2
-                    or math.abs(((yaw - (npc.yaw or 0) + 180) % 360) - 180) > 8 then
-                    Open77.npcs.setTransform(hold.id, {position={x=x,y=y,z=point.z}, yaw=yaw})
+                local now = Open77.time.monotonic()
+                if gap > 15^2 then
+                    hold.escortFarSince = hold.escortFarSince or now
+                    if now - hold.escortFarSince >= 4 then
+                        releaseHold(hold)
+                        replyOfficer(hold.officer, "Escort ended because the pedestrian fell too far behind.")
+                    end
+                else
+                    hold.escortFarSince = nil
+                end
+            elseif not hold.escortBody and not hold.escorting
+                and Open77.time.monotonic() >= (hold.nextFacingAt or 0) then
+                hold.nextFacingAt = Open77.time.monotonic() + 0.5
+                local dx, dy = point.x - npc.x, point.y - npc.y
+                if dx^2 + dy^2 > 0.01 then
+                    local yaw = math.deg(math.atan(-dx, dy)) % 360
+                    if math.abs((yaw - (npc.yaw or 0) + 180) % 360 - 180) >= 8 then
+                        local applied, reason = Open77.npcs.setTransform(tonumber(hold.id), {
+                            position = {x=npc.x, y=npc.y, z=npc.z}, yaw = yaw,
+                        })
+                        if not applied and not hold.facingRefusal then
+                            hold.facingRefusal = true
+                            print("[NCPD] Stopped pedestrian turn refused: " .. tostring(reason))
+                        end
+                    end
                 end
             end
         end

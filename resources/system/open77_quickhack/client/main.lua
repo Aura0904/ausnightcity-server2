@@ -404,14 +404,7 @@ local function liveOffers()
 end
 
 
-local function requestInteractions()
-    nextInteractionId = (nextInteractionId or 0) + 1
-    interactionId, interactionRows = nextInteractionId, {}
-    UI.setOffers({}, {}, 1, false, true)
-    TriggerEvent("ewgc_scanner:listActions", interactionId, lock and lock.kind, lock and lock.id)
-end
-
-AddEventHandler("ewgc_scanner:actions", function(id, actions)
+local function showInteractions(id, actions)
     if not scanning or id ~= interactionId or (lock and lock.tab == "hacking") then return end
     local offers, defs = {}, {}
     for _, action in ipairs(actions) do
@@ -420,7 +413,35 @@ AddEventHandler("ewgc_scanner:actions", function(id, actions)
     end
     interactionRows = offers
     UI.setOffers(offers, defs, 1, false, true)
-end)
+end
+
+local interactionReports = {}
+local function requestInteractions()
+    nextInteractionId = (nextInteractionId or 0) + 1
+    interactionId, interactionRows = nextInteractionId, {}
+    UI.setOffers({}, {}, 1, false, true)
+    local id, target = interactionId, lock
+    CreateThread(function()
+        local actions, reason
+        for attempt = 1, target and 4 or 1 do
+            if not scanning or id ~= interactionId or lock ~= target or (lock and lock.tab == "hacking") then return end
+            local request, refusal = Open77.exports.call("ewgc_scanner", "listActions", id,
+                target and target.kind or "point", target and target.id or "")
+            if request then actions, reason = request:await()
+            else actions, reason = nil, refusal end
+            if type(actions) == "table" and #actions > 0 then break end
+            if attempt < 4 and target then Wait(300) end
+        end
+        if target and id == interactionId and (type(actions) ~= "table" or #actions == 0) then
+            reason = tostring(reason or "no_action_response")
+            if not interactionReports[reason] then
+                interactionReports[reason] = true
+                print("[scanner] Interact list for " .. target.kind .. ": " .. reason)
+            end
+        end
+        if type(actions) == "table" then showInteractions(id, actions) end
+    end)
+end
 
 local function reveal()
     if not lock or lock.revealed or not lock.data then return end
@@ -464,7 +485,7 @@ local function execute()
     if not lock or lock.tab ~= "hacking" then
         local row = interactionRows and UI.selected()
         if row and row.offer.state == "ready" then
-            TriggerEvent("ewgc_scanner:runAction", interactionId, row.offer.id)
+            Open77.exports.call("ewgc_scanner", "runAction", interactionId, row.offer.id)
         elseif not row then requestInteractions() end
         return
     end

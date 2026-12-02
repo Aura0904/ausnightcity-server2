@@ -231,19 +231,21 @@ local function applyJoinSpawn(playerId)
         print(string.format("[freeroam] join spawn for %d deferred: readiness gate is closed", playerId))
         return
     end
-    local point = Config.spawn.points[1]
-    if point == nil then
+    local defaultPoint = Config.spawn.points[1]
+    if defaultPoint == nil then
         print(string.format("[freeroam] join spawn unavailable for %d: no spawn point", playerId))
         return
     end
 
     joinSpawns[playerId] = "pending"
+    local session = FreeroamReconnect.begin(playerId)
+    local point = defaultPoint
     local startedAt = nowMs()
     local retryMs = math.max(50, tonumber(Config.spawn.joinRetryMs) or 250)
     local timeoutMs = math.max(retryMs, tonumber(Config.spawn.joinTimeoutMs) or 30000)
 
     local function attempt()
-        if joinSpawns[playerId] ~= "pending" then return end
+        if joinSpawns[playerId] ~= "pending" or not FreeroamReconnect.current(playerId, session) then return end
         if FreeroamActivities and FreeroamActivities.ownsPlayer(playerId) then
             joinSpawns[playerId] = "complete"
             if FreeroamCreatorPlaced then FreeroamCreatorPlaced(playerId) end
@@ -253,6 +255,7 @@ local function applyJoinSpawn(playerId)
         if ok then
             joinSpawns[playerId] = "complete"
             if FreeroamCreatorPlaced then FreeroamCreatorPlaced(playerId) end
+            FreeroamReconnect.placed(playerId, session)
             print(string.format(
                 "[freeroam] player %d spawned at %s (%.6f, %.6f, %.6f)",
                 playerId, point.name, point.position.x, point.position.y, point.position.z))
@@ -269,7 +272,10 @@ local function applyJoinSpawn(playerId)
         print(string.format("[freeroam] join spawn for %d rejected: %s", playerId, tostring(reason)))
     end
 
-    attempt()
+    CreateThread(function()
+        point = FreeroamReconnect.load(playerId, session) or defaultPoint
+        attempt()
+    end)
 end
 
 -- Garage: per-player tracking of created vehicles. Vehicles remain canonical

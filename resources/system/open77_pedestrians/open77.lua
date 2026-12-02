@@ -23,4 +23,5 @@ server_scripts {
     "server/main.lua",
 }
 client_scripts { "client/main.lua" }
-permissions { "world.npcs", "world.environment", "players.life.read", "network.events", "local.events", "state.write", "players.read", "database.access", "acl.read" }
+dependency "open77_player_interactions >=1.0.0"
+permissions { "players.interactions.control", "world.vehicles", "world.npcs", "world.environment", "players.life.read", "network.events", "local.events", "state.write", "players.read", "database.access", "acl.read" }

@@ -3,6 +3,7 @@ version "0.7.0"
 open77_version ">=0.0.1"
 auto_start true
 dependency "open77_contextmenu >=1.1.0"
+dependency "ewgc_staff >=1.0.0"
 
 -- Replacing a live CEF surface while gameplay is running has historically
 -- caused unstable transitions, so every resource that owns one declares
@@ -95,6 +96,7 @@ permissions {
     -- Read the server's compiled ACL for per-action availability and revocation.
     -- This is not an ACL writer and never replaces restricted command dispatch.
     "acl.read",
+    "database.access",
     -- Client: the pause key, so the panel closes with everything else.
     "local.events",
 

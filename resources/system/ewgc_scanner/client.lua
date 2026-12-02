@@ -20,8 +20,15 @@ AddEventHandler("ewgc_scanner:interact", function()
             end
             local door = call("open77_doors", "get", aimed.id)
             if not door then return doorNotice("Door state is unavailable.") end
-            if door.lift or door.automatic then return doorNotice("This door opens automatically.") end
-            if door.locked or door.sealed then return doorNotice("Door locked.") end
+            if door.lift or (door.automatic and not door.locked) then return doorNotice("This door opens automatically.") end
+            if door.sealed then return doorNotice("Door locked.") end
+            if door.locked then
+                if call("ewgc_ncpd_precincts", "canOpenPoliceDoor", door.id) then
+                    TriggerServerEvent("ewgc_ncpd_precincts:openPoliceDoor", door.id)
+                    return
+                end
+                return doorNotice("Door locked.")
+            end
             if not call("open77_quickhack", "isScanning") then return end
             local current = Open77.doors.aimed()
             if not current or current.id ~= aimed.id or type(current.distance) ~= "number" or current.distance > 2.5 then return end
@@ -36,20 +43,25 @@ AddEventHandler("ewgc_scanner:interact", function()
     if not ok then Open77.log.warn("Scanner interaction: " .. tostring(reason)) end
 end)
 
-AddEventHandler("ewgc_scanner:listActions", function(scanId, kind, targetId)
+exports("listActions", function(scanId, kind, targetId)
+    if GetInvokingResource() ~= "open77_quickhack" then return {} end
     local aimed = Open77.doors.aimed()
-    local rows = call("open77_contextmenu", "scannerActions", scanId, kind, targetId) or {}
+    local rows, reason = call("open77_contextmenu", "scannerActions", scanId, kind, targetId)
+    rows = rows or {}
     if aimed and (kind == "point" or kind == nil) then
         local door = call("open77_doors", "get", aimed.id)
-        if door and not door.lift and not door.automatic and type(aimed.distance) == "number" and aimed.distance <= 2.5 then
+        if door and not door.lift and (not door.automatic or door.locked) and type(aimed.distance) == "number" and aimed.distance <= 2.5 then
+            local police = door.locked and not door.sealed and call("ewgc_ncpd_precincts", "canOpenPoliceDoor", door.id)
             table.insert(rows, 1, {token="door:" .. aimed.id, label=door.open and "Close door" or "Open door",
-                description=door.locked and "Door locked." or "Operate this door.", blocked=door.locked or door.sealed})
+                description=police and "Relocks after 3 seconds." or (door.locked and "Door locked." or "Operate this door."),
+                blocked=door.sealed or (door.locked and not police)})
         end
     end
-    TriggerEvent("ewgc_scanner:actions", scanId, rows)
+    return rows, reason
 end)
 
-AddEventHandler("ewgc_scanner:runAction", function(scanId, token)
+exports("runAction", function(scanId, token)
+    if GetInvokingResource() ~= "open77_quickhack" then return false end
     if type(token) == "string" and token:sub(1,5) == "door:" then
         local aimed = Open77.doors.aimed()
         if not aimed or token ~= "door:" .. aimed.id then return end

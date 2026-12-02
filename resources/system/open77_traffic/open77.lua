@@ -1,5 +1,6 @@
 resource "open77_traffic"
 version "0.2.0"
+dependency "open77_contextmenu >=1.2.0"
 -- Server-owned population policy, plus one operator panel in front of it.
 --
 -- The span catalog, the population catalog and the controller itself

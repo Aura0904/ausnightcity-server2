@@ -1,0 +1,1 @@
+-- Client dependency entry point. The server owns all staff duty decisions.

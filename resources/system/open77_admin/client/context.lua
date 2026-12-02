@@ -15,6 +15,8 @@ local function available(context)
     if t.kind == "player" then return type(t.playerId) == "number" and t.playerId > 0 end
     if t.kind == "vehicle" then return type(t.vehicleId) == "number" and t.vehicleId > 0 end
     if t.kind == "door" then
+        local duty = Open77.state.localPlayer()
+        if duty and duty:get("ewgcNcpdOnDuty") == true then return false end
         if type(t.engineEntity) ~= "string" then return false end
         local door = Open77.doors.state(t.engineEntity)
         return door ~= nil and not (door.lift and (d.mode == "open" or d.mode == "close"))

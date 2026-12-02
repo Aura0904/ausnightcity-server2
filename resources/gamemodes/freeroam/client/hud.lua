@@ -44,11 +44,11 @@ function H.model(view, previous)
     -- the ghost bar follows a drop of health after a moment (the damage taken stays visible)
     m.hpGhost = previous and previous.hpGhost and math.max(m.hpPct, previous.hpGhost) or m.hpPct
 
-    -- weapons: the drawn ones, at most two (right hand first)
+    -- Weapon and item rows, with the active hands first.
     local list = type(view.weapons) == "table" and view.weapons or { view.weapon }
     local weapons = {}
     for _, w in ipairs(list) do
-        if type(w) == "table" and w.equipped == true and #weapons < 2 then
+        if type(w) == "table" and w.equipped == true then
             local ammoKnown = w.ammoKnown == true and (tonumber(w.capacity) or -1) >= 0
             local magazine, capacity = whole(w.magazine), whole(w.capacity)
             local segs = {}

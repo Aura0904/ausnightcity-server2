@@ -71,18 +71,18 @@ local function refreshDoorDisplays()
             local snapshot, officer = doors, onDuty
             for id, display in pairs(doorDisplays) do
                 local door = snapshot[id]
-                if not door or display.locked ~= doorLocked(id, door) or display.officer ~= officer then
+                if not door or display.locked ~= doorLocked(id, door) or display.officer ~= officer or display.handlePoint ~= door.handle then
                     removeDoorDisplay(display)
                     doorDisplays[id] = nil
                 end
             end
             for id, door in pairs(snapshot) do
                 if not doorDisplays[id] then
-                    local position = {x = door.position.x, y = door.position.y, z = door.position.z + 0.9}
+                    local position = door.handle or {x = door.position.x, y = door.position.y, z = door.position.z + 0.9}
                     local locked = doorLocked(id, door)
                     local status = locked and "Locked" or "Unlocked"
                     local color = locked and "#FF5064" or "#45DCA6"
-                    local display = {locked = locked, officer = officer}
+                    local display = {locked = locked, officer = officer, handlePoint = door.handle}
                     if officer then
                         local result = call("create", {
                             id = "pddoor." .. id,
@@ -116,6 +116,24 @@ end
 AddEventHandler("open77:doors:streamedIn", updateNativeDoorLock)
 AddEventHandler("open77:doors:updated", updateNativeDoorLock)
 AddEventHandler("open77:doors:streamedOut", updateNativeDoorLock)
+
+exports("canOpenPoliceDoor", function(id)
+    if GetInvokingResource() ~= "ewgc_scanner" then return false end
+    local bag = Open77.state.localPlayer()
+    local duty = bag and bag:get("ewgcNcpdOnDuty")
+    if type(duty) ~= "boolean" then duty = onDuty end
+    return duty == true and doors ~= nil and doors[id] ~= nil
+end)
+
+RegisterNetEvent(prefix .. "pickDoorHandle", function()
+    local door = Open77.doors.aimed()
+    local ray = Open77.camera.screenRaycast(0.5, 0.5, 4.0, {self=true})
+    if door and ray and ray.hit == true and ray.position then
+        TriggerServerEvent(prefix .. "saveDoorHandle", door.id, ray.position)
+    else
+        print("[NCPD precincts] Aim at the registered door handle and run /pdhandle again.")
+    end
+end)
 
 RegisterNetEvent(prefix .. "doors", function(snapshot)
     if type(snapshot) ~= "table" then return end
@@ -577,7 +595,39 @@ AddEventHandler("op77_map3d:ready", function()
     drawPdMarker()
 end)
 
+local function scannerDutyOfficer(context)
+    local id = context and context.target and context.target.npcId
+    local action = context and context.action and context.action.data
+    if not id or not action or type(action.onDuty) ~= "boolean" or action.onDuty == onDuty then return end
+    local bag = Open77.state.entity("npc", id)
+    if bag and bag:get("ewgcNcpdDutyOfficer") == true then return id end
+end
+
+exports("canUseScannerDutyOfficer", function(context)
+    return scannerDutyOfficer(context) ~= nil
+end)
+exports("useScannerDutyOfficer", function(context)
+    local id = scannerDutyOfficer(context)
+    if not id then return false end
+    return TriggerServerEvent(prefix .. "useDutyOfficer", tostring(id), context.action.data.onDuty)
+end)
+
+local function registerScannerDutyOfficer()
+    local actions = {
+        {id="duty_officer_sign_on", label="NCPD: Sign on duty", icon="person", distance=3,
+            data={onDuty=true}, canInteract="canUseScannerDutyOfficer", onSelect="useScannerDutyOfficer"},
+        {id="duty_officer_sign_off", label="NCPD: Sign off duty", icon="person", distance=3,
+            data={onDuty=false}, canInteract="canUseScannerDutyOfficer", onSelect="useScannerDutyOfficer"},
+    }
+    local request, reason = Open77.exports.call("open77_contextmenu", "registerNpcs", actions)
+    local registered
+    if request then registered, reason = request:await() end
+    if not registered then print("[NCPD precincts] Duty officer interaction unavailable: " .. tostring(reason)) end
+end
+
 AddEventHandler("onClientResourceStart", function(name)
+    if name ~= GetCurrentResourceName() and name ~= "open77_contextmenu" then return end
+    CreateThread(registerScannerDutyOfficer)
     if name ~= GetCurrentResourceName() then return end
     CreateThread(function()
         for _ = 1, 10 do

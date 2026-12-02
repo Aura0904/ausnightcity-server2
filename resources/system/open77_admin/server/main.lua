@@ -142,16 +142,46 @@ end)
 -- ---------------------------------------------------------------------------
 -- Audit
 --
--- A ring buffer for the current uptime. Warden keeps a durable JSONL trail of
--- everything done through the panel, but Lua has no reader for it, so in-game
--- and panel history are two histories today. `Open77.audit.append` writing into
--- the same file is the small C# change that would make them one.
--- ---------------------------------------------------------------------------
-local audit = { entries = {}, nextSeq = 1 }
+-- The database journal is append-only through this resource. The in-memory
+-- tail remains available if the database cannot be read.
+local audit = { entries = {}, nextSeq = 1, ready = false, pending = {} }
+local kAuditPushed = 40
 
---- Audit entries carried by one `admin:audit` push. See the read handler for
---- why this is not `Config.limits.auditEntries`.
-local kAuditPushed = 50
+CreateThread(function()
+    local ok, result = pcall(function()
+        return MySQL.update.await([[CREATE TABLE IF NOT EXISTS ewgc_admin_audit (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            recorded_at DATETIME(3) NOT NULL,
+            actor INT NOT NULL,
+            actor_name VARCHAR(255) NOT NULL,
+            action_name VARCHAR(128) NOT NULL,
+            detail TEXT NOT NULL,
+            succeeded TINYINT NOT NULL
+        ) CHARACTER SET utf8mb4]])
+    end)
+    audit.ready = ok and result ~= false
+    if not audit.ready then log("Audit storage unavailable: " .. tostring(result)) end
+    while true do
+        local entry = audit.ready and audit.pending[1]
+        if entry then
+            local written, result = pcall(function()
+                return MySQL.update.await([[INSERT INTO ewgc_admin_audit
+                    (recorded_at,actor,actor_name,action_name,detail,succeeded)
+                    VALUES (UTC_TIMESTAMP(3),?,?,?,?,?)]],
+                    {entry.actor,entry.actorName,entry.action,entry.detail,entry.ok and 1 or 0})
+            end)
+            if written and result ~= false and result ~= nil then
+                table.remove(audit.pending, 1)
+            else
+                if not audit.writeError then log("Audit write failed: " .. tostring(result)) end
+                audit.writeError = true
+                Wait(1000)
+            end
+        else
+            Wait(100)
+        end
+    end
+end)
 
 local function record(source, action, detail, ok)
     local entry = {
@@ -165,6 +195,7 @@ local function record(source, action, detail, ok)
     }
     audit.nextSeq = audit.nextSeq + 1
     audit.entries[#audit.entries + 1] = entry
+    audit.pending[#audit.pending + 1] = entry
     local overflow = #audit.entries - Config.limits.auditEntries
     if overflow > 0 then
         -- table.move is the cheap shift; rebuilding the array every call would
@@ -217,6 +248,10 @@ local function allowed(playerId, command)
     return Open77.acl ~= nil and Open77.acl.isAllowed(playerId, "command." .. command) == true
 end
 
+local function onStaffDuty(playerId)
+    return exports.ewgc_staff:isOnDuty(playerId) == true
+end
+
 local function accessSnapshot(playerId)
     local commands = {}
     for command in pairs(registered) do
@@ -241,7 +276,7 @@ local function accessSnapshot(playerId)
         local command = "admin.playtest." .. mode
         commands[command] = GetResourceState("freeroam") == "running" and allowed(playerId, command)
     end
-    return { commands = commands, roles = type(roles) == "table" and roles or {}, available = Open77.acl ~= nil }
+    return { commands = commands, roles = type(roles) == "table" and roles or {}, available = Open77.acl ~= nil, onDuty = onStaffDuty(playerId) }
 end
 
 local function watchAccess(playerId)
@@ -256,6 +291,26 @@ end
 --- @param name    string   without the leading slash; the ACL permission is
 ---                         always `command.<name>`
 --- @param spec    table    { help, params, mutation, requiresPlayer, handler }
+local menuModeration = {}
+local function menuOnly(command)
+    return command == "admin.moderate.kick" or command == "admin.moderate.ban"
+end
+
+RegisterNetEvent("open77_admin:moderate", function(command, values)
+    local player = tonumber(source)
+    local handler = type(command) == "string" and menuModeration[command]
+    if not player or player <= 0 or not handler or type(values) ~= "table" then return end
+    local count = #values
+    if count < 1 or count > 3 then return end
+    for index = 1, count do
+        local token = values[index]
+        if type(token) ~= "string" or #token > 256 or token:find("[%c]") then return end
+    end
+    local args = {n = count}
+    for index = 1, count do args[index] = values[index] end
+    handler(player, args, command .. " " .. table.concat(values, " "), true)
+end)
+
 local function register(name, spec)
     if registered[name] ~= nil then
         log("duplicate command refused: " .. name)
@@ -267,12 +322,18 @@ local function register(name, spec)
     --- written twice so an alias can never end up with different guards --
     --- or, worse, with none.
     local function dispatch(commandName)
-        return function(source, args, raw)
+        return function(source, args, raw, fromMenu)
             -- Recheck at execution, not just receipt: commands are scheduled and
             -- a role can be revoked between packet validation and this coroutine.
             if source > 0 and not allowed(source, commandName) then
                 watchAccess(source)
                 return output(source, raw, false, "permission_denied:command." .. commandName)
+            end
+            if source > 0 and menuOnly(name) and fromMenu ~= true then
+                return output(source, raw, false, "Use /admin → Players for Kick and Ban.")
+            end
+            if source > 0 and spec.mutation and not onStaffDuty(source) then
+                return output(source, raw, false, "Sign on staff duty in /admin first.")
             end
             local record_ = ensurePlayer(source)
             if spec.requiresPlayer and (source == nil or source <= 0) then
@@ -302,9 +363,11 @@ local function register(name, spec)
         end
     end
 
-    RegisterCommand(name, dispatch(name), true) -- <- restricted. Never anything else in this file.
+    local handler = dispatch(name)
+    if menuOnly(name) then menuModeration[name] = handler end
+    RegisterCommand(name, function(source, args, raw) return handler(source, args, raw, false) end, true)
 
-    if spec.help ~= nil then
+    if spec.help ~= nil and not menuOnly(name) then
         suggestions[#suggestions + 1] = {
             command = "/" .. name,
             help = spec.help,
@@ -324,7 +387,8 @@ local function register(name, spec)
         for alias, target in pairs(Config.aliases.map) do
             if target == name and registered[alias] == nil then
                 registered[alias] = spec
-                RegisterCommand(alias, dispatch(alias), true)
+                local aliasHandler = dispatch(alias)
+                RegisterCommand(alias, function(source, args, raw) return aliasHandler(source, args, raw, false) end, true)
             end
         end
     end
@@ -443,10 +507,19 @@ end
 -- acl-roles.example.jsonc has been updated to list both.
 -- ---------------------------------------------------------------------------
 register("admin", {
-    help = "Open the compact keyboard admin menu. Arrows to move, Enter to pick.",
+    help = "Open EWGC Staff Console or use /admin duty on|off.",
     requiresPlayer = true,
     mutation = false,
-    handler = function(source, _, raw)
+    handler = function(source, args, raw)
+        if args[1] == "duty" then
+            if args[2] ~= "on" and args[2] ~= "off" then
+                return output(source, raw, false, "Usage: /admin duty on or /admin duty off")
+            end
+            local ok, result = exports.ewgc_staff:setDuty(source, args[2] == "on")
+            if ok then watchAccess(source) end
+            record(source, "admin.duty", tostring(args[2]), ok)
+            return output(source, raw, ok, result)
+        end
         -- Small on purpose. The menu builds its own screens from the shared
         -- config the client already has; the only thing it cannot know without
         -- being told is which roster row is the operator.
@@ -468,6 +541,7 @@ register("adminfull", {
     requiresPlayer = true,
     mutation = false,
     handler = function(source, _, raw)
+        if not onStaffDuty(source) then return output(source, raw, false, "Sign on staff duty in /admin first.") end
         watchAccess(source)
         push(source, "open", {
             label = Config.label,
@@ -574,24 +648,44 @@ register("admin.read.players", {
 })
 
 register("admin.read.audit", {
-    help = "Recent admin actions for the current server uptime.",
-    handler = function(source, _, _)
-        -- The TAIL, not the ring. An audit entry is seven fields, so sixteen
-        -- value nodes once it is in an array, and the client surface refuses a
-        -- payload over 1024 nodes -- silently, by never delivering it. The full
-        -- 200-entry ring is 3200 and would mean the Audit tab simply stopped
-        -- filling in once the server had been up a while. Fifty is 806.
-        --
-        -- The console branch below still walks every entry: that path writes to
-        -- the log and is not carrying a payload anywhere.
-        local recent, first = {}, math.max(#audit.entries - kAuditPushed + 1, 1)
-        for index = first, #audit.entries do recent[#recent + 1] = audit.entries[index] end
-        push(source, "audit", { entries = recent, atMs = nowMs(), total = #audit.entries })
+    help = "Read the persistent, read-only admin audit log.",
+    handler = function(source, args)
+        local before = math.tointeger(tonumber(args[1]))
+        if before and before <= 0 then before = nil end
+        local recent, older, durable = {}, nil, false
+        if audit.ready then
+            local ok, rows = pcall(function()
+                local sql = [[SELECT id, actor, actor_name, action_name, detail, succeeded,
+                    DATE_FORMAT(recorded_at, '%Y-%m-%d %H:%i:%s') AS utc FROM ewgc_admin_audit]]
+                if before then
+                    return MySQL.query.await(sql .. " WHERE id < ? ORDER BY id DESC LIMIT 41", {before})
+                end
+                return MySQL.query.await(sql .. " ORDER BY id DESC LIMIT 41")
+            end)
+            if ok and type(rows) == "table" then
+                durable = true
+                local count = math.min(#rows, kAuditPushed)
+                if #rows > count then older = tostring(rows[count].id) end
+                for index = count, 1, -1 do
+                    local row = rows[index]
+                    recent[#recent + 1] = {seq=tonumber(row.id), actor=tonumber(row.actor),
+                        actorName=row.actor_name, action=row.action_name, detail=row.detail,
+                        utc=row.utc, ok=tonumber(row.succeeded) == 1 or row.succeeded == true}
+                end
+            end
+        end
+        if not durable and not before then
+            for index = math.max(#audit.entries - kAuditPushed + 1, 1), #audit.entries do
+                recent[#recent + 1] = audit.entries[index]
+            end
+        end
+        if source > 0 and not allowed(source, "admin.read.audit") then return false end
+        push(source, "audit", {entries=recent, older=older, before=before,
+            durable=durable, atMs=nowMs(), total=#recent})
         if source <= 0 then
-            for _, entry in ipairs(audit.entries) do
-                log(string.format("  #%d %s %s %s %s",
-                    entry.seq, entry.actorName, entry.action, entry.detail,
-                    entry.ok and "ok" or "FAILED"))
+            for _, entry in ipairs(recent) do
+                log(("#%d %s %s %s %s %s"):format(entry.seq, entry.utc or "", entry.actorName,
+                    entry.action, entry.detail, entry.ok and "ok" or "FAILED"))
             end
         end
         return true

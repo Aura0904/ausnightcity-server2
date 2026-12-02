@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open77 Admin Menu</title>
+<title>EWGC Staff Console</title>
 <!-- The token file first, always. Never edit the copy in this folder: it is
      mirrored byte-for-byte into every resource that owns a WebUI surface, and
      `Get-FileHash resources\*\web\open77-ui.css` returning one unique hash is
@@ -17,11 +17,11 @@
 <div class="strip" id="strip">
 
   <header class="head">
-    <img class="mark" src="logo.png" alt="Open77">
+    <span class="console-mark" aria-hidden="true">&gt;_</span>
     <span class="title" id="title">ADMIN</span>
   </header>
 
-  <div class="session"><span>// SERVER ADMIN</span><span id="roles"></span></div>
+  <div class="session"><span>EWGC STAFF CONSOLE</span><span id="roles"></span></div>
   <p class="trail" id="trail"></p>
 
   <ul class="list" id="list" role="listbox" aria-label="Admin actions"></ul>
@@ -32,10 +32,14 @@
   <p class="status" id="status"></p>
 
   <footer class="foot">
-    <span><b>&#8593;&#8595;</b> move</span>
-    <span><b>&#9166;</b> select</span>
-    <span><b>&#8592;&#8594;</b> value</span>
-    <span><b>&#9003;</b> back</span>
+    <button type="button" data-menu-nav="back">Back</button>
+    <div class="console-nav">
+      <button type="button" data-menu-nav="up" aria-label="Previous action">↑</button>
+      <button type="button" data-menu-nav="down" aria-label="Next action">↓</button>
+      <button type="button" data-menu-nav="left" aria-label="Decrease value">−</button>
+      <button type="button" data-menu-nav="right" aria-label="Increase value">+</button>
+    </div>
+    <button type="button" data-menu-nav="close">Close</button>
   </footer>
 
 </div>

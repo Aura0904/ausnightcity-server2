@@ -382,3 +382,5 @@ h1 { color: var(--text); font-size: clamp(24px, 3vw, 38px); letter-spacing: .07e
     .implant-overview { grid-template-columns: minmax(0, 1fr); }
     .implant-body { display: none; }
 }
+.inventory-header-actions { display: flex; align-items: center; gap: 18px; }
+#eddies { color: #ffc96c; font: 600 16px var(--mono, monospace); white-space: nowrap; }

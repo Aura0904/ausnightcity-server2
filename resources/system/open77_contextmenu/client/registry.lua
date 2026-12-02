@@ -136,7 +136,7 @@ function ContextMenuRegistry.new(alive)
         if not dataValid(d.data) then return nil,"invalid_data" end
         local ids=ownerIds[owner]
         local previous=ids and ids[d.id] or nil
-        if not previous and (total>=128 or (ownerCount[owner] or 0)>=32) then return nil,"action_limit" end
+        if not previous and (total>=128 or (ownerCount[owner] or 0)>=36) then return nil,"action_limit" end
         local replaced=previous and erase(previous) or nil
         sequence=sequence+1
         local token=tostring(sequence)

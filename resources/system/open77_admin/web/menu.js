@@ -68,12 +68,46 @@
     detail: document.getElementById("detail")
   };
 
+  function navigate(key) {
+    if (document.body.classList.contains("open") && !document.body.classList.contains("typing")) {
+      window.Open77.emit("menu:navigate", { key: key });
+    }
+  }
+
+  elements.list.addEventListener("click", function (event) {
+    var row = event.target.closest(".row");
+    if (row && row.getAttribute("aria-disabled") !== "true") {
+      window.Open77.emit("menu:click", { index: Number(row.dataset.index), revision: Number(row.dataset.revision) });
+    }
+  });
+  elements.list.addEventListener("wheel", function (event) {
+    if (!event.deltaY || elements.list.classList.contains("category-tabs")) return;
+    event.preventDefault();
+    navigate(event.deltaY > 0 ? "down" : "up");
+  }, { passive: false });
+  document.querySelectorAll("[data-menu-nav]").forEach(function (button) {
+    button.addEventListener("click", function () { navigate(button.dataset.menuNav); });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (!document.body.classList.contains("open") || !document.getElementById("input-panel").hidden) return;
+    if ((event.key === "Enter" || event.key === " ") && event.target instanceof HTMLButtonElement) return;
+    var key = { ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right",
+      Enter:"enter", Backspace:"back", Escape:"back" }[event.key];
+    if (!key) return;
+    event.preventDefault();
+    navigate(key);
+  });
+
   /* Rows are rebuilt rather than diffed. Nine <li> elements at a keypress is
      nothing, and a diff would need a stable key per row that Lua does not
      send -- the same label can appear in two frames meaning two things. */
   function render(payload) {
     payload = payload || {};
     var rows = list(payload.rows);
+    var first = Number(payload.first) || 1;
+    var root = payload.root === true;
+    elements.list.classList.toggle("category-tabs", root);
+    elements.list.setAttribute("aria-label", root ? "Admin categories" : "Admin actions");
 
     elements.title.textContent = text(payload.title) || "ADMIN";
     elements.roles.textContent = text(payload.roles) || "Direct grants";
@@ -87,8 +121,28 @@
       item.className = row.on ? "row on" : "row";
       if (row.disabled) item.classList.add("disabled");
       item.setAttribute("role", "option");
+      item.dataset.index = String(first + index);
+      item.dataset.revision = String(payload.revision);
       item.setAttribute("aria-selected", String(!!row.on));
       item.setAttribute("aria-disabled", String(!!row.disabled));
+
+      if (root) {
+        var tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "category-tab";
+        tab.disabled = row.disabled === true;
+        tab.textContent = text(row.label);
+        if (index === 0 || index === rows.length - 1) item.classList.add("wide");
+        if (row.value !== undefined && row.value !== null) {
+          var detail = document.createElement("span");
+          detail.className = "tab-value";
+          detail.textContent = text(row.value);
+          tab.appendChild(detail);
+        }
+        item.appendChild(tab);
+        fragment.appendChild(item);
+        continue;
+      }
 
       var label = document.createElement("span");
       label.className = "label";
@@ -117,7 +171,6 @@
     elements.list.appendChild(fragment);
 
     var total = Number(payload.total) || 0;
-    var first = Number(payload.first) || 1;
     var index2 = Number(payload.index) || 0;
     // Only when the window is actually hiding something. On a five-item menu
     // the counter is noise.

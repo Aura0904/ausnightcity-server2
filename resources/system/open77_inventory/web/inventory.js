@@ -125,7 +125,9 @@
         get("implant-detail-name").textContent = implant
             ? implantProfiles[implant.profile] || readable(implant.definition)
             : installedImplants ? "Empty slot" : "Implant data unavailable";
-        get("implant-detail-grade").textContent = implant?.grade ? readable(implant.grade) : "";
+        get("implant-detail-grade").textContent = implant
+            ? [implant.grade && readable(implant.grade), implant.active ? "Active" : "Installed · inactive"].filter(Boolean).join(" · ")
+            : "";
         for (const button of get("implant-slots").children) {
             button.setAttribute("aria-pressed", String(button.dataset.slot === slot));
         }
@@ -155,9 +157,11 @@
         drawImplants();
         bridge.emit("inventory:requestImplants", {});
     }
-    bridge.on("inventory:implants", implants => {
-        installedImplants = implants && typeof implants === "object" ? implants : null;
-        get("implant-status").textContent = installedImplants ? "" : "Implant data unavailable.";
+    bridge.on("inventory:implants", response => {
+        installedImplants = response?.available === true ? response.slots ?? {} : null;
+        const reason = response?.reason;
+        get("implant-status").textContent = installedImplants ? "" : reason
+            ? `Implant data unavailable (${reason}).` : "Implant data unavailable.";
         drawImplants();
     });
 
@@ -268,7 +272,12 @@
             close();
         }
     });
-    bridge.on("inventory:open", () => { ui.hidden = false; mapStatus.hidden = true; if (tab === "cyberware") requestImplants(); draw(); get("close").focus(); });
+    bridge.on("inventory:balance", balance => {
+        const amount = balance?.amount;
+        get("eddies").textContent = "€$ " + (typeof amount === "string" && /^\d+$/.test(amount)
+            ? amount.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "—");
+    });
+    bridge.on("inventory:open", () => { get("eddies").textContent = "€$ —"; ui.hidden = false; mapStatus.hidden = true; if (tab === "cyberware") requestImplants(); draw(); get("close").focus(); });
     bridge.on("inventory:close", () => {
         ui.hidden = true;
         previewRequested = false;

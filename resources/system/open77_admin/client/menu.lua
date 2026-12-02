@@ -122,7 +122,14 @@ local function execute(...)
         expectMs = nowMs()
         return false
     end
-    local sent, reason = TriggerServerEvent("open77:command:execute", table.unpack(clean))
+    local sent, reason
+    if clean[1] == "admin.moderate.kick" or clean[1] == "admin.moderate.ban" then
+        local args = {}
+        for index = 2, #clean do args[#args + 1] = clean[index] end
+        sent, reason = TriggerServerEvent("open77_admin:moderate", clean[1], args)
+    else
+        sent, reason = TriggerServerEvent("open77:command:execute", table.unpack(clean))
+    end
     if not sent then
         status = { text = tostring(reason or "not sent"), ok = false }
         expectMs = nowMs()
@@ -340,6 +347,7 @@ local nodePermissions = {
     players = "admin.read.players", player = "admin.read.players",
     vehicles = "admin.veh.*", vehicleFamily = "admin.veh.spawn", vehicleMakers = "admin.veh.spawn", vehicleMaker = "admin.veh.spawn",
     weapons = "admin.weap.*", weaponClass = "admin.weap.give",
+    itemRecipients = "admin.weap.giveitem", giveItem = "admin.weap.giveitem",
     props = {"admin.props.*", "admin.fx.*"}, propFamily = "admin.props.spawn",
     effects = "admin.fx.play", effectFamily = "admin.fx.play", shows = "admin.fx.show",
     drones = "droneshow",
@@ -377,7 +385,7 @@ local formLimits = { ["admin.moderate.kick"] = 127, ["admin.moderate.ban"] = 200
 local function cancelInput()
     -- Release this surface even without a live form (e.g. focus acquired by
     -- clicking the panel). Otherwise tick() sees its own capture and stops.
-    if page then page:setFocus(false, false) end
+    if page then page:setFocus(open, open) end
     if not form then return end
     form = nil
     page:send("menu:input:close", {})
@@ -562,10 +570,14 @@ local function meRow()
 end
 
 builders.root = function()
-    return "ADMIN", {
+    local onDuty = data.access.onDuty == true
+    return "EWGC STAFF CONSOLE", {
+        action(onDuty and "Sign off staff duty" or "Sign on staff duty",
+            onDuty and "ON DUTY" or "OFF DUTY", "admin", "duty", onDuty and "off" or "on"),
         opener("Players", "players", nil, tostring(#data.players)),
         opener("Vehicles", "vehicles"),
         opener("Weapons", "weapons", nil, "me"),
+        opener("Give item", "itemRecipients"),
         opener("Props", "props"),
         opener("Self", "self"),
         opener("World", "world"),
@@ -574,8 +586,28 @@ builders.root = function()
             hint = "Shown to every connected player. Confirm before broadcasting.", confirm = true }),
         opener("Server actions", "bulk"),
         opener("Freeroam playtest", "playtest"),
-        opener("Recent actions", "audit"),
+        opener("Admin audit log", "audit"),
         { label = "Close", run = function() closeMenu("item") end },
+    }
+end
+
+builders.itemRecipients = function()
+    local items = {}
+    for _, row in ipairs(data.players) do
+        items[#items + 1] = opener(playerLabel(row), "giveItem", row.playerId)
+    end
+    if #items == 0 then items[1] = {label="No players available"} end
+    return "GIVE ITEM · SELECT PLAYER", items
+end
+
+builders.giveItem = function(playerId)
+    local row = playerRow(playerId)
+    if not row then return "GIVE ITEM", {{label="Player disconnected"}} end
+    local target = tostring(playerId)
+    return "GIVE ITEM · " .. playerLabel(row), {
+        action("Frag grenade", nil, "admin.weap.giveitem", target, "Items.GrenadeFragRegular"),
+        inputItem("Enter item record…", {tokens={"admin.weap.giveitem", target},
+            label="Equipment record", hint="Enter the exact Items.* record ID.", maxBytes=200}),
     }
 end
 
@@ -657,6 +689,7 @@ builders.player = function(playerId)
         -- of `me`. One builder, so the class list and the slot policy cannot
         -- drift between "arm myself" and "arm them".
         opener("Weapons", "weapons", playerId, target),
+        opener("Give item", "giveItem", playerId),
         opener("Kill", "confirm", { label = "Kill " .. title, tokens = { "admin.player.kill", target } }),
         inputItem("Kick " .. title, { label = "Kick reason", tokens = {"admin.moderate.kick", target}, confirm = true }),
         opener("Ban", "ban", playerId),
@@ -698,10 +731,14 @@ builders.audit = function()
     for index = #(data.audit or {}), 1, -1 do
         local entry = data.audit[index]
         items[#items + 1] = {label = tostring(entry.actorName) .. " / " .. tostring(entry.action),
-            value = entry.ok and "OK" or "FAILED", detail = tostring(entry.detail or "")}
+            value = (entry.utc and entry.utc .. " UTC · " or "") .. (entry.ok and "OK" or "FAILED"),
+            detail = tostring(entry.detail or "")}
     end
-    if #items == 0 then items[1] = {label = "No recent actions"} end
-    return "RECENT ACTIONS", items
+    if #items == 0 then items[1] = {label = "No audit entries"} end
+    if data.auditBefore then items[#items + 1] = action("Newest entries", nil, "admin.read.audit") end
+    if data.auditOlder then items[#items + 1] = action("Older entries", nil, "admin.read.audit", data.auditOlder) end
+    if data.auditDurable == false then items[#items + 1] = {label = "Persistent history unavailable"} end
+    return "ADMIN AUDIT LOG", items
 end
 
 builders.vehicles = function()
@@ -1324,6 +1361,9 @@ local function rebuild()
         return
     end
     local title, items = builder(top.arg)
+    if data.access.onDuty ~= true and top.node == "root" then
+        items = {items[1], items[#items]}
+    end
     for _, item in ipairs(items or {}) do item.disabled = not anyPermission(item.permission) end
     current = { title = title, items = items or {} }
     if top.index > #current.items then top.index = #current.items end
@@ -1350,6 +1390,7 @@ local function windowFirst(index, total)
     return first
 end
 
+local menuRevision = 0
 local function draw()
     if page == nil or not pageReady then return end
     if not open then
@@ -1359,9 +1400,11 @@ local function draw()
     local top = frame()
     if top == nil then return end
     local total = #current.items
-    local first = windowFirst(top.index, total)
+    local root = top.node == "root"
+    local first = root and 1 or windowFirst(top.index, total)
+    local last = root and total or math.min(first + kWindow - 1, total)
     local rows = {}
-    for index = first, math.min(first + kWindow - 1, total) do
+    for index = first, last do
         local item = current.items[index]
         rows[#rows + 1] = {
             label = tostring(item.label or ""),
@@ -1376,7 +1419,9 @@ local function draw()
     -- of ten of the limit -- which is the whole reason the menu sends a WINDOW
     -- and not a list. The 183 prop aliases would be ~1100 nodes on their own and
     -- would be dropped in silence.
+    menuRevision = menuRevision + 1
     page:send("menu:frame", {
+        revision = menuRevision, root = root,
         title = tostring(current.title or ""),
         trail = trail(),
         rows = rows,
@@ -1498,6 +1543,7 @@ function closeMenu(why)
     cancelInput()
     if not open then return end
     open = false
+    if page then page:setFocus(false, false) end
     stack = {}
     status = { text = "", ok = true }
     draw()
@@ -1508,6 +1554,7 @@ local function openMenu()
     if open then closeMenu("toggle") return end
     cancelInput()
     open = true
+    if pageReady and page then page:setFocus(true, true) end
     stack = {}
     pushNode("root")
     status = { text = "", ok = true }
@@ -1526,9 +1573,10 @@ end
 -- Targets and command tokens stay in Lua, never in browser-provided payloads.
 Open77AdminContextMenu = {}
 function Open77AdminContextMenu.open(mode, target)
-    if not permitted("admin") or not pageReady then return false end
+    if not permitted("admin") or data.access.onDuty ~= true or not pageReady then return false end
     cancelInput()
     open, stack = true, {}
+    if page then page:setFocus(true, true) end
     pushNode("root")
     status = {text="",ok=true}
     if mode == "time" or mode == "weather" then pushNode(mode)
@@ -1639,7 +1687,10 @@ RegisterNetEvent("open77_admin:data", function(channel, payload)
         if not permitted("admin.read.world") then data.locations = {} end
         if not permitted("admin.read.audit") then data.audit = {} end
         if open and not permitted("admin") then closeMenu("ACL revoked")
-        elseif open then rebuild() draw() end
+        elseif open then
+            if data.access.onDuty ~= true then stack = {}; pushNode("root") end
+            rebuild() draw()
+        end
     elseif channel == "players" and permitted("admin.read.players") then
         -- Lua sends an empty array as `{}`; `ipairs` over it is simply empty,
         -- which is the behaviour we want here. The trap that costs a render is
@@ -1655,6 +1706,7 @@ RegisterNetEvent("open77_admin:data", function(channel, payload)
         if open then rebuild() draw() end
     elseif channel == "audit" and permitted("admin.read.audit") then
         data.audit = type(payload.entries) == "table" and payload.entries or {}
+        data.auditBefore, data.auditOlder, data.auditDurable = payload.before, payload.older, payload.durable
         if open then rebuild() draw() end
     elseif channel == "morphCatalogue" and permitted("admin.self.morph.search") then
         if payload.category ~= morphRequest.category or payload.query ~= morphRequest.query
@@ -1775,6 +1827,7 @@ AddEventHandler("onClientResourceStart", function(name)
 
     page:on("menu:ready", function()
         pageReady = true
+        if open then page:setFocus(true, true) end
         draw()
     end)
 
@@ -1820,6 +1873,29 @@ AddEventHandler("onClientResourceStart", function(name)
         if open then rebuild() draw() end
     end)
 
+    page:on("menu:click", function(payload)
+        if not open or form or type(payload) ~= "table" or payload.revision ~= menuRevision then return end
+        local top = frame()
+        local index = math.tointeger(tonumber(payload.index))
+        if not top or not index or not current.items[index] then return end
+        top.index = index
+        activate()
+        draw()
+    end)
+    page:on("menu:navigate", function(payload)
+        if not open or form or type(payload) ~= "table" then return end
+        local key = payload.key
+        if key == "close" then closeMenu("button"); return end
+        if key == "up" then move(-1)
+        elseif key == "down" then move(1)
+        elseif key == "enter" then activate()
+        elseif key == "left" then if not adjust(-1) and popNode() then rebuild() end
+        elseif key == "right" then if not adjust(1) then local item = currentItem(); if item and item.arrow then activate() end end
+        elseif key == "back" then if popNode() then rebuild() else closeMenu("back"); return end
+        else return end
+        draw()
+    end)
+
     page:on("menu:input:cancel", function() cancelInput() primeKeys() end)
     page:on("menu:input:submit", function(payload)
         if not form or type(payload) ~= "table" or payload.id ~= form.id then return end
@@ -1860,7 +1936,7 @@ AddEventHandler("onClientResourceStart", function(name)
                     nextRosterAtMs = atMs + kRosterRefreshMs
                     if node ~= "targetDoor" and node ~= "targetVehicle" and node ~= "time" and node ~= "weather"
                         and permitted("admin.read.players") then execute("admin.read.players") end
-                    if frame() and frame().node == "audit" and permitted("admin.read.audit") then execute("admin.read.audit") end
+                    if frame() and frame().node == "audit" and not data.auditBefore and permitted("admin.read.audit") then execute("admin.read.audit") end
                 end
                 -- The footer keeps the last result for a few seconds and then
                 -- clears, so a stale "vehicle 4 spawned" does not sit under an

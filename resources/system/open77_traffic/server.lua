@@ -3232,7 +3232,7 @@ AddEventHandler("onResourceStop", function(name)
 end)
 
 -- NCPD vehicle stops are tied to the active traffic entry and its duty officer.
-do
+;(function()
     local prefix = "open77_traffic:ncpd:"
     local stops, lastRequest = {}, {}
     local supported = {plate=true, plateview=true, stop=true, status=true, release=true,
@@ -3366,4 +3366,4 @@ do
             end
         end
     end)
-end
+end)()

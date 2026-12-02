@@ -358,6 +358,28 @@ end
 -- ---------------------------------------------------------------------------
 -- Commands
 -- ---------------------------------------------------------------------------
+Admin.register("admin.weap.giveitem", {
+    help = "Give one supported equipment item to a connected player.",
+    params = {{name="playerId|me"}, {name="Items.record"}},
+    mutation = true,
+    handler = function(source, args, raw)
+        if not weaponsReady() or type(Open77.weapons.giveGadget) ~= "function" then
+            return unavailable(source, raw)
+        end
+        local playerId, targetError = resolveTarget(source, args[1])
+        if not playerId then return output(source, raw, false, targetError) end
+        local live, lifeError = actionable(playerId)
+        if not live then return output(source, raw, false, lifeError) end
+        local record = args[2]
+        if args.n ~= 2 or type(record) ~= "string" or #record > 200 or not record:match("^Items%.[%w_]+$") then
+            return output(source, raw, false, "Enter a valid Items.* equipment record.")
+        end
+        local requestId, reason = Open77.weapons.giveGadget(playerId, record, 1, {equip=false})
+        if not requestId then return output(source, raw, false, tostring(reason or "Item grant refused.")) end
+        remember(requestId, {kind="giveItem", source=source, raw=raw, playerId=playerId, record=record})
+    end,
+})
+
 Admin.register("admin.weap.give", {
     help = "Give a weapon -- loaded -- to yourself or another player.",
     params = {
@@ -702,6 +724,13 @@ AddEventHandler("open77:weapons:completed", function(
     -- accepted, because it is the only reading of the loadout that exists.
     if operation == "snapshot" and accepted == true and type(result) == "table" then
         verified[playerId] = { atMs = Admin.nowMs(), slots = result }
+    end
+
+    if entry.kind == "giveItem" then
+        local ok = operation == "giveGadget" and accepted == true
+        return output(entry.source, entry.raw, ok, ok
+            and ("Gave " .. entry.record .. " to player " .. playerId .. ".")
+            or ("Item grant failed: " .. tostring(reason or operation)))
     end
 
     if not accepted then

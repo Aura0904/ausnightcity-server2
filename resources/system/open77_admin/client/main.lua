@@ -203,7 +203,14 @@ local function execute(tokens, tag)
     local raw = table.concat(clean, " ")
     if tag ~= nil then pending[raw] = tag end
 
-    local sent, reason = TriggerServerEvent("open77:command:execute", table.unpack(clean))
+    local sent, reason
+    if clean[1] == "admin.moderate.kick" or clean[1] == "admin.moderate.ban" then
+        local args = {}
+        for index = 2, #clean do args[#args + 1] = clean[index] end
+        sent, reason = TriggerServerEvent("open77_admin:moderate", clean[1], args)
+    else
+        sent, reason = TriggerServerEvent("open77:command:execute", table.unpack(clean))
+    end
     if not sent then
         send("admin:result", { raw = raw, ok = false, message = tostring(reason or "not sent") })
         return false
